@@ -340,5 +340,22 @@ $ cp -f CommandLineTool /usr/local/bin/commandlinetool
 
 ![640-3](https://user-images.githubusercontent.com/17972497/187639596-7eec4680-5ce7-48af-b780-cc411fbbe99e.jpeg)
 
+# 发布到Mint
+* 首先你需要安装 Mint
+```
+brew install mint
+```
+* 只需要在 Package.swift中添加以下代码
+
+```
+// 添加下面9-10行
+    products: [
+        .executable(name: "CommandLineTool", targets: ["CommandLineTool"])
+    ],
+```
+然后再运行下面命令
+```
+sudo  mint install BMWB/Commandlinetool@0.0.3
+```
 参考：
 [使用 Swift 编写 CLI 工具的入门教程](https://mp.weixin.qq.com/s/tX8LPjmGLEV9IT1_smMQBw)
