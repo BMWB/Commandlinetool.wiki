@@ -46,3 +46,49 @@ $ swift package init --type executable
 $ cd Sources
 $ mkdir CommandLineToolCore
 ```
+SPM 的一个非常好的方面是，它使用文件系统作为它的处理依据，也就是说，只要采用上述操作提供的文件结构，就等于定义了两个模块。
+紧接着，我们在 Package.swift 里定义了两个target， 一个是 CommandLineTool 模块，一个是 CommandLineToolCore
+
+```
+import PackageDescription
+
+let package = Package(
+    name: "CommandLineTool",
+    platforms: [
+        .macOS(.v10_12)
+    ],
+    // 添加下面9-10行
+    products: [
+        .executable(name: "CommandLineTool", targets: ["CommandLineTool"])
+    ],
+    
+    dependencies: [
+        .package(
+            url: "https://github.com/johnsundell/files.git",
+            from: "4.2.0"
+        ),
+        .package(url: "https://github.com/JohnSundell/Releases.git", from: "5.0.0"),
+        .package(url: "https://github.com/JohnSundell/ShellOut.git", from: "2.0.0"),
+        .package(url: "https://github.com/JohnSundell/Require.git", from: "2.0.0"),
+//        .package(url: "https://github.com/Alamofire/Alamofire.git",
+//                         from: "5.6.2")
+    ],
+    targets: [
+        // Targets are the basic building blocks of a package. A target can define a module or a test suite.
+        // Targets can depend on other targets in this package, and on products in packages this package depends on.
+        .executableTarget(
+            name: "CommandLineTool",
+            dependencies: ["CommandLineToolCore","SwiftIpaTool"]),
+        .target(name: "SwiftIpaTool"),
+        .target(name: "CommandLineToolCore",
+                dependencies: [.product(name: "Files", package: "files"),
+                               "Releases",
+                               "ShellOut",
+                               "Require"]),
+        .testTarget(
+            name: "CommandLineToolTests",
+            dependencies: ["CommandLineTool","CommandLineToolCore",.product(name: "Files", package: "files")]),
+    ]
+)
+
+```
