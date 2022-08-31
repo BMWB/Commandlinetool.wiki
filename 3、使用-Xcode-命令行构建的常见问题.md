@@ -253,6 +253,7 @@ arch | 测试使用的架构 | i386 或 x86_64
 ```
 xcodebuild test -scheme macOS -destination 'platform=macOS,arch=x86_64'```
 对于 iOS 和 tvOS 应用，destinationspecifier 用 platform、name 和 id 表示，name 和 id 只能指定其中一个
+```
 
 Key | Description | Value
 -- | -- | --
@@ -479,7 +480,57 @@ Available keys for -exportOptionsPlist:
          ...
     uploadSymbols : Bool
 ```
+![fd04416a1d4a4733a81a6521ec30d4e2~tplv-k3u1fbpfcp-zoom-in-crop-mark-3024-0-0-0 image](https://user-images.githubusercontent.com/17972497/187675628-7d04a7e5-19dd-49b9-8980-9b239da05a5b.png)
 
+
+## 如何归档并导出应用？
+
+```
+xcodebuild -project <xcodeprojpath> -scheme <scheme_name> -archivePath <xcarchivepath> archive
+```
+
+> <xcodeprojpath> 指向工程的 .xcodeproj 文件路径。如果操作的是工作空间，将 -project 替换为 -workspace 即可。
+<scheme_name> 是工程中定义的 scheme 名称，它确定了具体要操作的 target 和 configuration 等信息。
+<xcarchivepath> 是导出的归档文件路径，包含 .app 和 dSYM 等文件，它也是下一步操作的参数。
+
+示例：
+```
+$ xcodebuild -project iOSApp.xcodeproj -scheme iOSApp -archivePath iOSApp.xcarchive archive
+
+Command line invocation:
+   /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -project iOSApp.xcodeproj -scheme iOSApp -archivePath iOSApp.xcarchive archive
+
+User defaults from command line:
+   IDEArchivePathOverride = /Users/username/iOSApp/iOSApp.xcarchive
+   IDEPackageSupportUseBuiltinSCM = YES
+
+note: Using new build system
+note: Building targets in parallel
+note: Planning build
+note: Analyzing workspace
+note: Constructing build description
+note: Build preparation complete
+...
+
+** ARCHIVE SUCCEEDED **
+```
+
+## 导出
+```
+xcodebuild -exportArchive -archivePath <xcarchivepath> -exportPath <destinationpath> -exportOptionsPlist <path>
+```
+> <xcarchivepath> 指向第一步中归档后的文件。
+<destinationpath> 指向即将导出的 .ipa 文件路径。
+<path> 指向 ExportOptions.plist 文件路径。ExportOptions.plist 文件可以在 Xcode 中手动 Archive 并 Export 一次获得。
+
+示例：
+```
+$ xcodebuild -exportArchive -archivePath iOSApp.xcarchive -exportPath Release/MyApp -exportOptionsPlist ExportOptions.plist
+...
+Exported iOSApp to: /Users/virusbee/Desktop/iOSApp/Release/MyApp
+
+** EXPORT SUCCEEDED **
+```
 
 参考：
 [使用 Xcode 命令行构建的常见问题](https://juejin.cn/post/7021080341892841508)
