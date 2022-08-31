@@ -160,5 +160,81 @@ $ xcodebuild -scheme tvOS build
 ```
 
 > 注意：xcodebuild 支持编译、分析、测试和归档等操作，当不指定任何操作时，默认执行编译操作
+
+## 构建时指定 configuration 文件
+
+```
+xcodebuild -target <your_target_name> -xcconfig <your_configuration_file>.xcconfig
+```
+
+示例：
+
+```
+$ xcodebuild -target iOS -xcconfig configuration.xcconfig
+Build settings from configuration file 'configuration.xcconfig':
+   IPHONEOS_DEPLOYMENT_TARGET = 10
+   SWIFT_TREAT_WARNINGS_AS_ERRORS = YES
+=== BUILD TARGET watchOS Extension OF PROJECT MyProject WITH THE DEFAULT CONFIGURATION (Debug) ===
+...
+=== BUILD TARGET watchOS App OF PROJECT MyProject WITH THE DEFAULT CONFIGURATION (Debug) ===
+...
+=== BUILD TARGET iOS OF PROJECT MyProject WITH THE DEFAULT CONFIGURATION (Debug) ===
+...
+```
+
+## 修改 xcodebuild 的输出位置
+
+可以在命令行中指定 SYMROOT（构建路径，存放 debug 包和 .dSYM 文件）和 DSTROOT（安装位置，存放 release 包和 .dSYM 文件）的值来达到修改目的。
+
+## 修改 debug 版本的输出位置：
+
+```
+$ xcodebuild -scheme iOS SYMROOT="/Users/username/Desktop/DebugLocation"
+Build settings from command line:
+    SYMROOT = "/Users/username/Desktop/DebugLocation"
+=== BUILD TARGET watchOS Extension OF PROJECT MyProject WITH CONFIGURATION Debug ===
+...
+=== BUILD TARGET watchOS App OF PROJECT MyProject WITH CONFIGURATION Debug ===
+...
+=== BUILD TARGET iOS OF PROJECT MyProject WITH CONFIGURATION Debug ===
+...
+```
+## 修改 release 版本的输出位置：
+
+```
+$ xcodebuild -scheme iOS  DSTROOT="/Users/username/Desktop/ReleaseLocation" archive
+Build settings from command line:
+    DSTROOT = /Users/username/Desktop/ReleaseLocation
+=== BUILD TARGET watchOS Extension OF PROJECT MyProject WITH CONFIGURATION Release ===
+...
+=== BUILD TARGET watchOS App OF PROJECT MyProject WITH CONFIGURATION Release ===
+...
+=== BUILD TARGET iOS OF PROJECT MyProject WITH CONFIGURATION Release ===
+...
+```
+## 如果有多个 Configurations ，如何给 xcodebuild 设置一个默认的 Configuration ？
+
+导航到 Project > Info > Configurations ，选择一个 configuration 即可：
+
+![c2aa066e1aea41eabaedfd145055bf44~tplv-k3u1fbpfcp-zoom-in-crop-mark-3024-0-0-0 image](https://user-images.githubusercontent.com/17972497/187658084-c529f75e-8c09-4cf7-a018-2479f279e8ff.png)
+
+## 如何利用命令行实施单元测试？
+xcodebuild 也支持单元测试，使用如下命令实现：
+
+```
+xcodebuild test [-workspace <your_workspace_name>]
+                [-project <your_project_name>]
+                -scheme <your_scheme_name>
+                -destination <destination-specifier>
+                [-only-testing:<test-identifier>]
+                [-skip-testing:<test-identifier>]
+```
+
+> test 操作需要同时指定 scheme 和 destination。
+-workspace 指向 .xcworkspace 文件路径。
+-project 指向 .xcodeproj 文件路径。
+-destination 确定了单元测试的运行环境， <destination-specifier> 是对用于测试的设备、模拟器或 Mac 的描述，用 key=value 来确定，多个键值对以逗号分隔。
+-only-testing 是可选的，指定了只测试哪些用例，-skip-testing 也是可选的，指定了跳过测试哪些用例，<test-identifier> 是对测试用例的描述，格式为：
+
 参考：
 [使用 Xcode 命令行构建的常见问题](https://juejin.cn/post/7021080341892841508)
