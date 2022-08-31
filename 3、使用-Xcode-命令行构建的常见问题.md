@@ -27,7 +27,7 @@ Xcode 已经包含命令行工具，因此只要安装了 Xcode，就无需额�
 
 ![e005f233741d40f684cb255863d7b667~tplv-k3u1fbpfcp-zoom-in-crop-mark-3024-0-0-0 image](https://user-images.githubusercontent.com/17972497/187654435-6ea0d2cb-07e0-45d4-b3f6-2fa8f6a038c6.png)
 
-在 macOS 10.9 及以后，当有新的命令行版本可用时，将会收到软件更新的通知。
+> 在 macOS 10.9 及以后，当有新的命令行版本可用时，将会收到软件更新的通知。 
 
 ## 通过 Terminal 安装
 在 Terminal 中执行如下命令进行安装：
@@ -36,3 +36,33 @@ xcode-select --install
 ```
 
 > macOS 自带 xcode-select 命令，在 /usr/bin 目录下。
+
+## 如何卸载命令行工具？
+* 删除 Xcode 应用
+* 删除 /Library/Developer/CommandLineTools 目录
+
+## 多个 Xcode 并存的情况下，如何查看命令行工具使用的 Xcode 版本？
+在 Terminal 中执行如下命令：
+```
+xcode-select --print-path
+```
+
+示例：
+```
+$ xcode-select --print-path
+/Applications/Xcode.app/Contents/Developer
+```
+
+表示当前命令行工具使用的Xcode位于 /Applications/Xcode.app
+
+## 如何修改命令行工具使用的 Xcode 版本？
+在 Terminal 中执行如下命令：
+```
+sudo xcode-select -switch <path/to/>Xcode.app
+```
+示例：
+
+```
+$ sudo xcode-select -switch /Applications/Xcode.app
+```
+表示当前命令行工具使用的Xcode位于 /Applications/Xcode.app
