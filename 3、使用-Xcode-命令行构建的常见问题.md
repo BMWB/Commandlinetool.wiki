@@ -1,7 +1,5 @@
 # 内容概览
 
-***
-
 命令行工具包是什么？
 * macOS 10.9 及以后的版本上的 Xcode 不再提供命令行工具下载入口，应该如何安装？
 * 如何卸载命令行工具？
@@ -16,11 +14,8 @@
 
 ## 命令行工具包是什么？
 
-***
 命令行工具包是一个小型的自包含工具包，可以独立下载，可以在 macOS 上进行命令行开发。它由 macOS SDK 和命令行工具（例如 Clang，位于 /Library/Developer/CommandLineTools）组成。
 macOS 10.9 及以后的版本上的 Xcode 不再提供命令行工具下载入口，应该如何安装？
-
-***
 
 在 macOS 10.9 及以后的版本上，Xcode 的偏好设置中的下载面板不再支持命令行工具直接下载，可以使用下面任意一种方式来安装：
 
@@ -45,7 +40,6 @@ xcode-select --install
 
 ## 如何卸载命令行工具？
 
-***
 
 * 删除 Xcode 应用
 * 删除 /Library/Developer/CommandLineTools 目录
@@ -65,8 +59,6 @@ $ xcode-select --print-path
 表示当前命令行工具使用的Xcode位于 /Applications/Xcode.app
 
 ## 如何修改命令行工具使用的 Xcode 版本？
-
-***
 
 在 Terminal 中执行如下命令：
 ```
@@ -93,7 +85,6 @@ $ sudo xcode-select -switch /Applications/Xcode.app
 
 ## 如何使用命令行构建 Xcode 项目？
 
-***
 
 使用 xcodebuild 命令，它可以对 Xcode 项目和工作空间进行编译、查询、分析、测试和归档。如果操作的是 Xcode 项目，需要指定至少一个 target 或一个 scheme，而如果是工作空间，则只需指定一个 scheme。在 Terminal 中执行 man xcodebuild 可以查看 xcodebuild 使用手册。xcodebuild 执行的结果默认存储位置定义在：Xcode > Preferences > Locations。
 
@@ -101,5 +92,73 @@ $ sudo xcode-select -switch /Applications/Xcode.app
 
 ## 列出工作空间包含的所有 scheme
 
+```
+xcodebuild -list -workspace <your_workspace_name>.xcworkspace
+```
+示例：
+
+```
+$ cd /Users/username/Desktop/MyApplication
+$ xcodebuild -list -workspace MyApplication.xcworkspace
+Information about workspace "MyApplication":
+    Schemes:
+        iOSApp
+        tvOSApp
+        macOSApp
+        iOSWithWatchApp
+        iOSWithWatchApp WatchKit App
+```
+
+## 列出项目包含的所有 target 、configuration 和 scheme
+
+```
+xcodebuild -list -project MyProject.xcodeproj
+```
+
+示例：
+```
+$ cd /Users/username/Desktop/MyProject
+$ xcodebuild -list -project MyProject.xcodeproj
+Information about project "MyProject":
+    Targets:
+        iOS
+        iOSTests
+        iOSUITests
+        watchOS App
+        watchOS App Extension
+        tvOS
+        tvOSTests
+        tvOSUITests
+        macOS
+        macOSTests
+        macOSUITests
+
+    Build Configurations:
+        Debug
+        Release
+
+ If no build configuration is specified and -scheme is not passed then "Debug" is used.
+
+    Schemes:
+        iOS
+        watchOS App
+        tvOS
+        macOS
+```
+
+编译项目中的一个 scheme
+
+```
+xcodebuild -scheme <your_scheme_name> build
+```
+
+示例：
+```
+$ xcodebuild -scheme tvOS build
+=== BUILD TARGET tvOS OF PROJECT MyProject WITH CONFIGURATION Debug ===
+...
+```
+
+> 注意：xcodebuild 支持编译、分析、测试和归档等操作，当不指定任何操作时，默认执行编译操作
 参考：
 [使用 Xcode 命令行构建的常见问题](https://juejin.cn/post/7021080341892841508)
