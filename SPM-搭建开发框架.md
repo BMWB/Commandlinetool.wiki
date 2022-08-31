@@ -10,14 +10,14 @@
 
 在 SPM 初始化项目后，我们会得到如下的一个文件夹结构
 
- .
- ├── Package.swift  
- ├── README.md  
- ├── Sources  
- │   └── CommandLineTool  
- │       └── main.swift  
- └── Tests  
-     ├── CommandLineToolTests  
-     │   ├── CommandLineToolTests.swift  
-     │   └── XCTestManifests.swift  
-     └── LinuxMain.swift  
+` .`
+ `├── Package.swift  `
+ `├── README.md  `
+ `├── Sources  `
+ `│   └── CommandLineTool  `
+ `│       └── main.swift  `
+ `└── Tests  `
+     `├── CommandLineToolTests  `
+     `│   ├── CommandLineToolTests.swift  `
+     `│   └── XCTestManifests.swift  `
+     `└── LinuxMain.swift  `
