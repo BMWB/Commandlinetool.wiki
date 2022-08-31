@@ -11,3 +11,15 @@
 ## 项目里的文件
 
 在 SPM 初始化项目后，我们会得到如下的一个文件夹结构
+
+.
+├── Package.swift\n
+├── README.md\n
+├── Sources\n
+│   └── CommandLineTool\n
+│       └── main.swift\n
+└── Tests\n
+    ├── CommandLineToolTests\n
+    │   ├── CommandLineToolTests.swift\n
+    │   └── XCTestManifests.swift\n
+    └── LinuxMain.swift\n
