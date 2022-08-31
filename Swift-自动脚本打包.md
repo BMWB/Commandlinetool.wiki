@@ -103,8 +103,6 @@ xcodebuild
 
 # 可选命令
 
-<br class="Apple-interchange-newline">
-
 可选命令 | 说明 | 谷歌翻译
 -- | -- | --
 -usage | print brief usage | 查看xcodebuild简洁的用法
@@ -147,5 +145,3 @@ xcodebuild
 -importLocalizations | imports localizations for a project, assuming any necessary localized resources have been created in Xcode | 进口本地化项目，假设任何必要的本地化资源在Xcode中已创建
 -localizationPath | specifies a path to XLIFF localization files | 指定XLIFF本地化文件路径
 -exportLanguage | specifies multiple optional ISO 639-1 languages included in a localization export | 规定包括在本地化出口多个可选ISO 639-1语言
-
-<p style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;"><br></p><br class="Apple-interchange-newline">
