@@ -4,7 +4,7 @@
 $ mkdir CommandLineTool 
 $ cd CommandLineTool  
 $ swift package init --type executable
-
+```
 最后一行的 type executable 参数将告诉 SPM，我们想创建一个 CLI，而不是一个 Framework。
 
 ## 项目里的文件
