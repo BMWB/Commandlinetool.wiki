@@ -103,12 +103,12 @@ xcodebuild
 
 # 可选命令
 
-可选命令	说明	谷歌翻译
--usage	print brief usage	查看xcodebuild简洁的用法
--help	print complete usage	查看帮助
--verbose	provide additional status output	提供额外的状态输出
--license	show the Xcode and SDK license agreements	显示Xcode和SDK许可协议
--checkFirstLaunchStatus	Check if any First Launch tasks need to be performed	检查是否有任何初启动任务需要执行
+| 可选命令	| 说明	| 谷歌翻译
+| -usage	| print brief usage	| 查看xcodebuild简洁的用法
+| -help	        | print complete usage	| 查看帮助
+|-verbose	|provide additional status output	|提供额外的状态输出
+|-license	|show the Xcode and SDK license agreements	|显示Xcode和SDK许可协议
+|-checkFirstLaunchStatus	C|heck if any First Launch tasks need to be performed	|检查是否有任何初启动任务需要执行
 -project NAME	build the project NAME	编译项目名称，例如:xcodebuild -project XXX.xcodeproj
 -target NAME	build the target NAME	编译目标名称
 -targets	build all targets	编译全部目标
