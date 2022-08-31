@@ -236,5 +236,29 @@ xcodebuild test [-workspace <your_workspace_name>]
 -destination 确定了单元测试的运行环境， <destination-specifier> 是对用于测试的设备、模拟器或 Mac 的描述，用 key=value 来确定，多个键值对以逗号分隔。
 -only-testing 是可选的，指定了只测试哪些用例，-skip-testing 也是可选的，指定了跳过测试哪些用例，<test-identifier> 是对测试用例的描述，格式为：
 
+```
+TestTarget[/TestClass[/TestMethod]]
+```
+
+TestTarget 是测试 Target 的名称，必须要指定。TestClass 和 TestMethod 都是可选的，表示要进行测试的类和方法。
+
+## 对于 macOS 应用，destinationspecifier 用 platform 和 arch 两个值表示
+
+Key | Description | Value
+-- | -- | --
+platform | 测试运行的平台 | macOS
+arch | 测试使用的架构 | i386 或 x86_64
+
+示例，在 macOS 平台的 x86_64 架构上进行测试：
+```
+xcodebuild test -scheme macOS -destination 'platform=macOS,arch=x86_64'```
+对于 iOS 和 tvOS 应用，destinationspecifier 用 platform、name 和 id 表示，name 和 id 只能指定其中一个
+
+Key | Description | Value
+-- | -- | --
+platform | 测试运行的平台 | iOS（针对 iOS 应用），tvOS（针对 tvOS 应用）
+name | 测试使用的设备全称 | Xcode 设备管理器中显示的设备名称
+id | 测试使用的设备ID | Xcode 设备管理器中显示的设备ID
+
 参考：
 [使用 Xcode 命令行构建的常见问题](https://juejin.cn/post/7021080341892841508)
