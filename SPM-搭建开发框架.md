@@ -24,3 +24,25 @@ $ swift package init --type executable
     │   └── XCTestManifests.swift  
     └── LinuxMain.swift
 ```
+
+## 其中有几个需要关心的文件
+* Package.swift 文件：用于描述当前 Package 的信息及其依赖，需要记住的是，在 SPM 的世界里，不再有 Pod 的概念，与之对应概念是 Package，而 CLI 本身也是一个 Package
+* main.swift 文件：这个文件在 Sources 目录下，它代表整个命令行工具的入口，另外记住不要更换这个文件的名字！
+* Tests 文件夹：这个文件夹是用于放置测试代码的。
+* .gitignore 文件：通过这个文件，git 会自动忽略 SPM 生成的 build 文件夹（.build 目录）以及 Xcode Project
+
+## 将代码划分为 framework 和 executable
+
+我的一个个人建议是，在一开始就最好将源代码分成两个模块，一个是 framework 模块，一个是 executable 模块。
+这样做的原因有 2 点：
+
+* 会让测试变得更加容易
+* 让你的命令行工具也可以作为其他工具依赖的 Package
+
+## 具体怎么做呢？
+首先，我们要保证 Sources 目录下有两个文件夹，一个用于存放 executable 相关的逻辑，一个用于存放 framework 相关的逻辑，就像下面一样：
+
+```
+$ cd Sources
+$ mkdir CommandLineToolCore
+```
