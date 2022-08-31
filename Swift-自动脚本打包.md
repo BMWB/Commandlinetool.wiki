@@ -101,7 +101,7 @@ xcodebuild
 -project <projectname>
 ```
 
-# 可选命令
+## 可选命令
 
 可选命令 | 说明 | 谷歌翻译
 -- | -- | --
