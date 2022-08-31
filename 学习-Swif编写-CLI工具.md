@@ -108,7 +108,9 @@ $ swift package generate-xcodeproj
 
 记得需要在根目录下执行上面的命令，另外在执行过程中会得到一个 warning，让我们暂且忽略它，在后面我们会将其修复！
 
-# 定义程序入口
+# 开始动手
+
+## 定义程序入口
 
 为了能够在命令行和测试用例中方便的运行我们的代码，我们最好不要在 main.swift 中添加过多的逻辑，而是通过程序调用的方式唤起 framework 中的主逻辑。
 为了实现这样的目的，我们需要创建一个名为 CommandLineTool.swift 的文件，将其放在 framework 模块中（Sources/CommandLineToolCore），它里面的内容如下
@@ -143,7 +145,7 @@ do {
 }
 ```
 
-# Hello，World
+## Hello，World
 
 让我们用命令行看看执行效果吧！不在在真正的运行前，我们还需要完成编译工作，让我们在根目录下执行 swift build 吧，然后再执行 swift run 命令。
 
@@ -153,7 +155,7 @@ $ swift run
 > Hello world
 ```
 
-# 增加依赖
+## 增加依赖
 
 除非你正在构建一些十分“特殊”的东西，否则你会发现自己需要为你的命令行工具添加一些依赖关系，毕竟有好用的轮子为啥不用呢？
 任何 Swift Package 都可以被添加为依赖项，只需在 Package.swift 中指定它。
@@ -206,7 +208,7 @@ let package = Package(
 ```
 上面我添加了对 Files 组件的依赖，它可以让我们在 Swift 中轻松处理文件和文件夹的相关操作。在后面的教程中，我们将使用它在当前文件夹中创建一个文件。
 
-# 安装/更新依赖
+## 安装/更新依赖
 
 一旦我们声明了新的依赖关系，只需要求 SPM 解析新的依赖关系并安装它们，然后重新生成 Xcode 项目即可。
 
@@ -215,7 +217,7 @@ $ swift package update
 $ swift package generate-xcodeproj
 ```
 
-# 参数解析
+## 参数解析
 
 让我们修改一下 CommandLineTool.swift 里的内容。
 将其从打印 Hello, World 的逻辑变为根据命令行参数创建文件的逻辑
