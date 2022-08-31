@@ -15,9 +15,15 @@
 * 如何归档并导出应用？
 
 ## 命令行工具包是什么？
+
+***
 命令行工具包是一个小型的自包含工具包，可以独立下载，可以在 macOS 上进行命令行开发。它由 macOS SDK 和命令行工具（例如 Clang，位于 /Library/Developer/CommandLineTools）组成。
 macOS 10.9 及以后的版本上的 Xcode 不再提供命令行工具下载入口，应该如何安装？
+
+***
+
 在 macOS 10.9 及以后的版本上，Xcode 的偏好设置中的下载面板不再支持命令行工具直接下载，可以使用下面任意一种方式来安装：
+
 
 ## 安装 Xcode
 Xcode 已经包含命令行工具，因此只要安装了 Xcode，就无需额外安装命令行工具。
@@ -38,6 +44,9 @@ xcode-select --install
 > macOS 自带 xcode-select 命令，在 /usr/bin 目录下。
 
 ## 如何卸载命令行工具？
+
+***
+
 * 删除 Xcode 应用
 * 删除 /Library/Developer/CommandLineTools 目录
 
@@ -56,6 +65,9 @@ $ xcode-select --print-path
 表示当前命令行工具使用的Xcode位于 /Applications/Xcode.app
 
 ## 如何修改命令行工具使用的 Xcode 版本？
+
+***
+
 在 Terminal 中执行如下命令：
 ```
 sudo xcode-select -switch <path/to/>Xcode.app
@@ -66,3 +78,28 @@ sudo xcode-select -switch <path/to/>Xcode.app
 $ sudo xcode-select -switch /Applications/Xcode.app
 ```
 表示当前命令行工具使用的Xcode位于 /Applications/Xcode.app
+
+## 如何修改命令行工具使用的 Xcode 版本？
+
+在 Terminal 中执行如下命令：
+```
+sudo xcode-select -switch <path/to/>Xcode.app
+```
+
+实例：
+```
+$ sudo xcode-select -switch /Applications/Xcode.app
+```
+
+## 如何使用命令行构建 Xcode 项目？
+
+***
+
+使用 xcodebuild 命令，它可以对 Xcode 项目和工作空间进行编译、查询、分析、测试和归档。如果操作的是 Xcode 项目，需要指定至少一个 target 或一个 scheme，而如果是工作空间，则只需指定一个 scheme。在 Terminal 中执行 man xcodebuild 可以查看 xcodebuild 使用手册。xcodebuild 执行的结果默认存储位置定义在：Xcode > Preferences > Locations。
+
+> 注意：在执行命令前，要先切换到包含项目或工作空间的目录下，或指定完整的项目或工作空间的路径。
+
+## 列出工作空间包含的所有 scheme
+
+参考：
+[使用 Xcode 命令行构建的常见问题](https://juejin.cn/post/7021080341892841508)
