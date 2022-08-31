@@ -92,3 +92,16 @@ let package = Package(
 )
 
 ```
+
+通过上面这种方式，我们让 executable 模块依赖了 framework 模块。
+
+## 构建 Xcode 项目
+
+为了能方便的运行和调试代码，我们还需要使用配套的开发工具！
+好消息是 SPM 可以根据文件信息自动创建 Xcode 工程，这意味着我们可以使用 Xcode 来开发 CLI 了。
+而且在 .gitignore 中会自动忽略这个工程项目，这同时意味着，我们不需要更新 Xcode Project 文件，也不需要担心这类文件的冲突问题，只需要通过下面的命令即可完成工程文件的生成。
+```
+$ swift package generate-xcodeproj
+```
+
+记得需要在根目录下执行上面的命令，另外在执行过程中会得到一个 warning，让我们暂且忽略它，在后面我们会将其修复！
