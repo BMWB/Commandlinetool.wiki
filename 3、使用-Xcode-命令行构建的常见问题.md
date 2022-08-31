@@ -260,5 +260,82 @@ platform | 测试运行的平台 | iOS（针对 iOS 应用），tvOS（针对 tv
 name | 测试使用的设备全称 | Xcode 设备管理器中显示的设备名称
 id | 测试使用的设备ID | Xcode 设备管理器中显示的设备ID
 
+示例，在 ID 为 965058a1c30d845d0dcec81cd6b908650a0d701c 的 iOS 设备上进行测试：
+
+```
+xcodebuild test -workspace MyApplication.xcworkspace -scheme iOSApp -destination 'platform=iOS,id=965058a1c30d845d0dcec81cd6b908650a0d701c'
+```
+
+示例，在名为 iPhone 的 iOS 设备上进行测试：
+```
+
+$ xcodebuild test -workspace MyApplication.xcworkspace -scheme iOSApp -destination 'platform=iOS,name=iPhone'
+...
+=== BUILD TARGET iOSApp OF PROJECT iOSApp WITH CONFIGURATION Debug ===
+...
+=== BUILD TARGET iOSAppTests OF PROJECT iOSApp WITH CONFIGURATION Debug ===
+...
+=== BUILD TARGET iOSAppUITests OF PROJECT iOSApp WITH CONFIGURATION Debug ===
+...
+Test Suite 'All tests' started at ...
+Test Suite 'iOSAppTests.xctest' started at ...
+Test Suite 'SecondTestClass' started at ...
+Test Case '-[iOSAppTests.SecondTestClass testExampleA]' started.
+Test Case '-[iOSAppTests.SecondTestClass testExampleB]' started.
+Test Suite 'SecondTestClass' passed at ...
+...
+Test Suite 'iOSAppTests' started at ...
+Test Case '-[iOSAppTests.iOSAppTests testExample]' started.
+Test Case '-[iOSAppTests.iOSAppTests testPerformanceExample]' started.
+Test Suite 'iOSAppTests' passed at ...
+...
+Test Suite 'iOSAppUITests.xctest' started at ...
+Test Suite 'iOSAppUITests' started at ...
+Test Case '-[iOSAppUITests.iOSAppUITests testLabels]' started.
+Test Case '-[iOSAppUITests.iOSAppUITests testToolbar]' started.
+...
+** TEST SUCCEEDED **
+```
+
+示例，在名为 iPhone 的 iOS 设备上进行测试，但跳过对 iOSAppUITests 的测试：
+
+```
+xcodebuild test -workspace MyApplication.xcworkspace -scheme iOSApp -destination 'platform=iOS,name=iPhone' -skip-testing:iOSAppUITests
+```
+
+示例，在名为 iPhone 的 iOS 设备上进行测试，但只测试 iOSAppTests 中的 SecondTestClass 类的 testExampleB 方法：
+
+```
+$ xcodebuild test -workspace MyApplication.xcworkspace -scheme iOSApp -destination 'platform=iOS,name=iPhone' -only-testing:iOSAppTests/SecondTestClass/testExampleB
+...
+=== BUILD TARGET iOSApp OF PROJECT iOSApp WITH CONFIGURATION Debug ===
+...
+=== BUILD TARGET iOSAppTests OF PROJECT iOSApp WITH CONFIGURATION Debug ===
+...
+=== BUILD TARGET iOSAppUITests OF PROJECT iOSApp WITH CONFIGURATION Debug ===
+...
+Test Suite 'Selected tests' started at ...
+Test Suite 'iOSAppTests.xctest' started at ...
+Test Suite 'SecondTestClass' started at ...
+Test Case '-[iOSAppTests.SecondTestClass testExampleB]' started.
+Test Case '-[iOSAppTests.SecondTestClass testExampleB]' passed (0.007 seconds).
+Test Suite 'SecondTestClass' passed at ...
+    ...
+** TEST SUCCEEDED **
+```
+
+对于 iOS 模拟器和 tvOS 模拟器应用，destinationspecifier 用 platform、name、id 和 OS 表示，name 和 id 只能指定其中一个，OS 是可选的
+
+```
+
+Key | Description | Value
+-- | -- | --
+platform | 测试运行的平台 | iOS Simulator（针对 iOS 应用），tvOS Simulator（针对 tvOS 应用）
+name | 测试使用的模拟器全称 | Xcode 设备管理器中显示的模拟器名称
+id | 测试使用的模拟器ID | Xcode 设备管理器中显示的模拟器ID
+OS | iOS 或 tvOS 的版本号，或 latest 字符串 | 具体的 iOS 版本、 tvOS 版本，或者是 latest
+
+```
+
 参考：
 [使用 Xcode 命令行构建的常见问题](https://juejin.cn/post/7021080341892841508)
