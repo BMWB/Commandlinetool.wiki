@@ -3,13 +3,28 @@
 ***
 
 命令行工具包是什么？
+* macOS 10.9 及以后的版本上的 Xcode 不再提供命令行工具下载入口，应该如何安装？
+* 如何卸载命令行工具？
+* 多个 Xcode 并存的情况下，如何查看命令行工具使用的 Xcode 版本？
+* 如何修改命令行工具使用的 Xcode 版本？
+* 如何使用命令行构建 Xcode 项目？
+* 如果有多个 Configurations ，如何给 xcodebuild 设置一个默认的 Configuration ？
+* 如何利用命令行实施单元测试？
+* 如何利用命令行实现 Xcode 中的 Build For Testing 和 Test Without Building 功能？
+* exportOptionsPlist 文件可以包含哪些配置？
+* 如何归档并导出应用？
+
+## 命令行工具包是什么？
+命令行工具包是一个小型的自包含工具包，可以独立下载，可以在 macOS 上进行命令行开发。它由 macOS SDK 和命令行工具（例如 Clang，位于 /Library/Developer/CommandLineTools）组成。
 macOS 10.9 及以后的版本上的 Xcode 不再提供命令行工具下载入口，应该如何安装？
-如何卸载命令行工具？
-多个 Xcode 并存的情况下，如何查看命令行工具使用的 Xcode 版本？
-如何修改命令行工具使用的 Xcode 版本？
-如何使用命令行构建 Xcode 项目？
-如果有多个 Configurations ，如何给 xcodebuild 设置一个默认的 Configuration ？
-如何利用命令行实施单元测试？
-如何利用命令行实现 Xcode 中的 Build For Testing 和 Test Without Building 功能？
-exportOptionsPlist 文件可以包含哪些配置？
-如何归档并导出应用？
+在 macOS 10.9 及以后的版本上，Xcode 的偏好设置中的下载面板不再支持命令行工具直接下载，可以使用下面任意一种方式来安装：
+
+## 安装 Xcode
+Xcode 已经包含命令行工具，因此只要安装了 Xcode，就无需额外安装命令行工具。
+
+## 从 Apple 开发者网站下载
+下载地址：[developer.apple.com/download/al…](https://link.juejin.cn/?target=https%3A%2F%2Fdeveloper.apple.com%2Fdownload%2Fall%2F) ，需要使用 Membership Account 登录，搜索并下载和系统版本匹配的命令行工具版本。
+
+![e005f233741d40f684cb255863d7b667~tplv-k3u1fbpfcp-zoom-in-crop-mark-3024-0-0-0 image](https://user-images.githubusercontent.com/17972497/187654435-6ea0d2cb-07e0-45d4-b3f6-2fa8f6a038c6.png)
+
+在 macOS 10.9 及以后，当有新的命令行版本可用时，将会收到软件更新的通知。
