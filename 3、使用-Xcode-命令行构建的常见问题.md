@@ -451,10 +451,9 @@ xcodebuild test-without-building -xctestrun iOSApp_iphonesimulator.xctestrun�
 
 ```
 xcodebuild -help
+
 ```
-
 示例：
-
 ```
 $ xcodebuild -help
 Usage: xcodebuild [-project <projectname>] [[-target <targetname>]...|-alltargets] [-configuration <configurationname>] [-arch <architecture>]
@@ -480,9 +479,6 @@ Available keys for -exportOptionsPlist:
          ...
     uploadSymbols : Bool
 ```
-示例：
-![fd04416a1d4a4733a81a6521ec30d4e2~tplv-k3u1fbpfcp-zoom-in-crop-mark-3024-0-0-0 image](https://user-images.githubusercontent.com/17972497/187674394-6710f572-151b-455d-9a06-53dbce831206.png)
-
 
 
 参考：
