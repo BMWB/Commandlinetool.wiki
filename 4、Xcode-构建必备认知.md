@@ -362,5 +362,3 @@ note: Build preparation complete
 > Clean 操作指定的 -destination 可以是 iOS 平台，也可以是 iOS Simulator 平台，任选一种，都可以将 Build 目录删除。选择后者的写法为：-destination "generic/platform=iOS Simulator"
 
 
-
-[Xcode构建必备认知](https://juejin.cn/post/7024326946406268959)
