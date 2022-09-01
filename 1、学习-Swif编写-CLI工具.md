@@ -357,5 +357,3 @@ brew install mint
 ```
 sudo  mint install BMWB/Commandlinetool@0.0.3
 ```
-参考：
-[使用 Swift 编写 CLI 工具的入门教程](https://mp.weixin.qq.com/s/tX8LPjmGLEV9IT1_smMQBw)
