@@ -531,6 +531,3 @@ Exported iOSApp to: /Users/virusbee/Desktop/iOSApp/Release/MyApp
 
 ** EXPORT SUCCEEDED **
 ```
-
-参考：
-[使用 Xcode 命令行构建的常见问题](https://juejin.cn/post/7021080341892841508)
