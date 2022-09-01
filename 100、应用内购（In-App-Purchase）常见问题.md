@@ -376,3 +376,6 @@ App 审核通过后，还需经开发者批准才能发布到 App Store。一旦
 }
 
 ```
+
+参考：
+[In-App Purchase FAQ](https://developer.apple.com/library/archive/technotes/tn2413/_index.html)
