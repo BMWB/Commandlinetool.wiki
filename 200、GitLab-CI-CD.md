@@ -56,6 +56,8 @@ test2:
 
 # GitLab Runner
 
+> 针对iOS项目，准备一台空闲(团队使用)Mac OS电脑当做服务器，内网服务器能访问外网即可，在此服务器上安装Runner，后续ci/cd相关脚本亦在此运行
+
 下文操作基于 macOS 系统
 ![Snip20180718_1](https://user-images.githubusercontent.com/17972497/188089424-3e9800ff-e59f-432b-984b-310ec439e0be.png)
 
@@ -71,9 +73,11 @@ GitLab Runner 按服务对象可划分 shared runner 和 specific runner ，10.8
 
 因为团队内部对工程进行了组件化，所以 specific runner 是比较合适的选择，也利于后期向其他业务线推广 CI 。 specific runner 注册需要 shared-runner token ，这个 token 只有 admin 账户可见，一般找 GitLab 的管理人员获取即可。以下为注册成功页（工程页 -> CI / CD -> Runners setting）：
 
-==============================
+因为团队内部对工程进行了组件化，所以 specific runner 是比较合适的选择，也利于后期向其他业务线推广 CI 。 specific runner 注册需要 shared-runner token ，这个 token 只有 admin 账户可见，一般找 GitLab 的管理人员获取即可。以下为注册成功页（工程页 -> CI / CD -> Runners setting）：
+![Snip20180712_4](https://user-images.githubusercontent.com/17972497/188105870-2e250a75-9fa9-4b56-b234-6f9096e47fdf.png)
 
-## 安装 Gitlab Runner
+
+# 安装 Gitlab Runner
 
 * 通过 homebrew 安装：
 ```
@@ -83,9 +87,10 @@ brew install gitlab-runner
 
 Install [Docker.app](https://docs.docker.com/docker-for-mac/install/) before registering a runner under macOS.
 
-## 注册 Gitlab Runner
-### 1、注册 runner
+# 注册 Gitlab Runner
+## 1、交互式注册 runner
 
+### 1、输入
 ```
 gitlab-runner register
 ```
@@ -157,7 +162,106 @@ alpine:latest
 
 非 docker 执行者，没有这一步。
 
+## 2、命令式注册 runner
 
+### 1、请运行以下命令
+```
+gitlab-runner register -h
+```
+
+### 2、常用的注册命令
+```
+sudo gitlab-runner register \
+  --non-interactive \
+  --url "https://gitlab.com/" \
+  --registration-token "PROJECT_REGISTRATION_TOKEN" \
+  --executor "docker" \
+  --docker-image alpine:latest \
+  --description "docker-runner" \
+  --maintenance-note "Free-form maintainer notes about this runner" \
+  --tag-list "docker,aws" \
+  --run-untagged="true" \
+  --locked="false" \
+  --access-level="not_protected"
+```
+
+## 3、启动/关闭 Gitlab Runner
+执行以下命令安装 runner 服务，并且启动它：
+
+```
+gitlab-runner install [--working-directory]
+gitlab-runner start
+```
+如已经启动 runner 服务，添加了新的 runner ，直接执行 gitlab-runner start 即可。
+
+关闭操作：
+```
+gitlab-runner stop
+gitlab-runner uninstall
+
+```
+
+需要注意的是， 在不加 --working-directory 参数的情况下，runner 工作目录默认为执行 install 命令目录 ，触发了任务后，runner 会在此目录下创建 builds 文件夹 。
+
+更多关于 runner 的命令，可以查看 [GitLab Runner Commands](https://docs.gitlab.com/runner/commands/README.html)
+
+## 配置GitLab Runner
+注册后 runner 的配置信息默认保存在 ~/.gitlab-runner/config.toml 文件中，其文件格式如下：
+
+```
+concurrent = 1
+check_interval = 0
+
+[[runners]]
+  name = "iOS & Android CI Runner on packboy"
+  url = "http://git.2dfire-inc.com/"
+  token = "1ff160dc4d8f9c36e9b138adc4712a"
+  executor = "shell"
+  output_limit = 4096
+  [runners.cache]
+  
+[[runners]]
+  name = "xxxx"
+  ...
+  [runners.cache]
+
+```
+文件分为 Global Section 和 [[runners]] Section 两部分，这里只说下常用字段，想要了解更多信息，可以查看 [GitLab Runner advanced configuration](https://docs.gitlab.com/runner/configuration/advanced-configuration.html) 。
+
+Global Section 常用部分：
+
+
+Setting | Description
+-- | --
+concurrent | 可并发执行的最大任务数，0 不代表无限制
+log_level | Log 等级 (可选择: debug, info, warn, error, fatal, panic)。优先级比通过命令行 —debug， -l 或 –log-level 设置低
+check_interval | 设置轮询新任务的周期，单位（秒）。默认值为 3 秒，如果设置为 0 或者比 3 小，此字段使用默认值。
+
+这里需要注意的是， [CocoaPods 1.3.0 Release Blog](http://blog.cocoapods.org/CocoaPods-1.3.0/) 在 [Notable Enhancements](http://blog.cocoapods.org/CocoaPods-1.3.0/) 一节指出：
+
+Each lint execution now runs in a unique temp folder. This allows for running multiple lint processes in parallel, for example within a CI environment.
+
+也就是说， 在 1.3.0 版本之前，由于共用了承载 lint 操作的文件夹， CocoaPods 并不支持多个组件同时进行 lint。这就需要我们在设置 runner 的 concurrenct 配置时，确认实际使用的 CocoaPods 版本，如果低于 1.3.0 ，concurrenct 必须设置成 1 。
+
+[[runners]] Section 常用部分
+
+
+
+Setting | Description
+-- | --
+name | runner 名称
+url | GitLab URL
+token | runner 专有 token (不是注册 runner 时输入的 GitLab token)，unregister 时可以使用
+limit | 这个 token 下可并发执行的最大任务数，默认 0 ，表示无限制（需要结合上述 CocoaPods 1.3.0 版本以下的限制考虑）
+builds_dir | runner 工作目录，默认会在 install 目录下创建 builds 文件夹
+cache_dir | cache 保存目录
+environment | 添加/覆盖环境变量，如 environment = ["ENV=value", "LC_ALL=en_US.UTF-8"]
+output_limit | 输出 log 大小限制，默认 4096 (4M)，建议设置成 4096000pre_clone_script | clone 之前执行的脚本，可以用来调整 Git 客户端配置
+pre_build_script | clone 之后，build 之前执行的脚本
+post_build_script | build 之后，after_script 之前执行的脚本
+clone_url | 自定义 clone 仓库的 url
 
 参考：
-[火掌柜 iOS 团队 GitLab CI 集成实践](https://triplecc.github.io/2018/06/23/2018-06-23-ji-gitlabcide-ci-shi-jian/)
+1、[火掌柜 iOS 团队 GitLab CI 集成实践](https://triplecc.github.io/2018/06/23/2018-06-23-ji-gitlabcide-ci-shi-jian/)
+2、[runners_scope](https://docs.gitlab.com/ee/ci/runners/runners_scope.html)
+3、[runners register](https://docs.gitlab.com/runner/register/index.html)
