@@ -265,5 +265,7 @@ clone_url | 自定义 clone 仓库的 url
 
 参考：
 1、[火掌柜 iOS 团队 GitLab CI 集成实践](https://triplecc.github.io/2018/06/23/2018-06-23-ji-gitlabcide-ci-shi-jian/)
+
 2、[runners_scope](https://docs.gitlab.com/ee/ci/runners/runners_scope.html)
+
 3、[runners register](https://docs.gitlab.com/runner/register/index.html)
