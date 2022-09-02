@@ -71,5 +71,17 @@ GitLab Runner 按服务对象可划分 shared runner 和 specific runner ，10.8
 
 因为团队内部对工程进行了组件化，所以 specific runner 是比较合适的选择，也利于后期向其他业务线推广 CI 。 specific runner 注册需要 shared-runner token ，这个 token 只有 admin 账户可见，一般找 GitLab 的管理人员获取即可。以下为注册成功页（工程页 -> CI / CD -> Runners setting）：
 
+==============================
+
+## 安装 Gitlab Runner
+
+* 通过 homebrew 安装：
+```
+brew install gitlab-runner
+```
+* 手动安装
+
+Install [Docker.app](https://docs.docker.com/docker-for-mac/install/) before registering a runner under macOS.
+
 参考：
 [火掌柜 iOS 团队 GitLab CI 集成实践](https://triplecc.github.io/2018/06/23/2018-06-23-ji-gitlabcide-ci-shi-jian/)
