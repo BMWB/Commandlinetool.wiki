@@ -269,3 +269,5 @@ clone_url | 自定义 clone 仓库的 url
 2、[runners_scope](https://docs.gitlab.com/ee/ci/runners/runners_scope.html)
 
 3、[runners register](https://docs.gitlab.com/runner/register/index.html)
+
+4、[GitLab CI/CD，iOS项目管控实战应用](https://www.jianshu.com/p/0ef58d4f6806)
