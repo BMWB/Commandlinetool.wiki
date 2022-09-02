@@ -277,8 +277,10 @@ clone_url | 自定义 clone 仓库的 url
 参考：
 1、[火掌柜 iOS 团队 GitLab CI 集成实践](https://triplecc.github.io/2018/06/23/2018-06-23-ji-gitlabcide-ci-shi-jian/)
 
-2、[runners_scope](https://docs.gitlab.com/ee/ci/runners/runners_scope.html)
+2、[runners 范围](https://docs.gitlab.com/ee/ci/runners/runners_scope.html)
 
-3、[runners register](https://docs.gitlab.com/runner/register/index.html)
+3、[runners 注册](https://docs.gitlab.com/runner/register/index.html)
 
-4、[GitLab CI/CD，iOS项目管控实战应用](https://github.com/o2space/gitlab_cicd)
+4、[在 macOS 上安装 GitLab Runner](https://docs.gitlab.com/runner/install/osx.html)
+
+5、[GitLab CI/CD，iOS项目管控实战应用](https://github.com/o2space/gitlab_cicd)
