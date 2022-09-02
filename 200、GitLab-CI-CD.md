@@ -270,4 +270,4 @@ clone_url | 自定义 clone 仓库的 url
 
 3、[runners register](https://docs.gitlab.com/runner/register/index.html)
 
-4、[GitLab CI/CD，iOS项目管控实战应用](https://www.jianshu.com/p/0ef58d4f6806)
+4、[GitLab CI/CD，iOS项目管控实战应用](https://github.com/o2space/gitlab_cicd)
