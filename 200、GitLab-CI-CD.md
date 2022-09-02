@@ -95,6 +95,11 @@ brew install gitlab-runner
 * 对于基于 Apple Silicon 的系统：
 > sudo curl --output /usr/local/bin/gitlab-runner "https://gitlab-runner-downloads.s3.amazonaws.com/latest/binaries/gitlab-runner-darwin-arm64"
 
+* 授予它执行权限：
+
+> sudo chmod +x /usr/local/bin/gitlab-runner
+
+
 # 注册 Gitlab Runner
 ## 1、交互式注册 runner
 
