@@ -83,5 +83,81 @@ brew install gitlab-runner
 
 Install [Docker.app](https://docs.docker.com/docker-for-mac/install/) before registering a runner under macOS.
 
+## 注册 Gitlab Runner
+### 1、注册 runner
+
+```
+gitlab-runner register
+```
+对应的反向操作：
+```
+gitlab-runner unregister -u url -t token
+
+# url 为下一个步骤输入值
+# token 可以从网页端或者配置文件中查看
+```
+截止到 GitLab Runner 10， MacOS 中已验证可行的运行模式是用户模式，使用系统模式 (sudo) 注册的 Runner 会一直处于 Stuck 状态。
+
+### 2、输入 GitLab URL 地址
+
+```
+Please enter the gitlab-ci coordinator URL (e.g. https://gitlab.com/ )
+> GitLab URL 地址
+```
+
+### 3、输入注册 Runner 需要的 Token
+
+```
+Please enter the gitlab-ci token for this runner
+> Token
+```
+Token 分为 special token 和 shared token，前者在项目设置页可以拿到，后者只能联系 GitLab 管理员或者有 Admin 权限的情况下获得。注册后，会分别成为 special runner 和 shared runner。
+
+### 4、输入标志 Runner 的 Tags
+
+```
+Please enter the gitlab-ci tags for this runner (comma separated):
+iOS,Andriod
+```
+
+.gitlab-ci.yml 中可以设置 tags 字段来声明，当前任务只在拥有匹配 Tags 的 Runner 上运行。比如 iOS 编译阶段只能在 Mac Runner 上运行，那么就可以设置这个 Runner 的 Tags 为 ‘iOS’，并且在 iOS 工程中在字段 tags 中，添加‘iOS’ 值。 Tags 最好不要随便命名，遵循适当的命名规则会让后期 CI 的维护轻松许多。
+
+### 5、是否允许运行没有设置 tags 的任务
+
+```
+Whether to run untagged jobs [true/false]:
+[false]: false
+
+```
+可以在 GitLab 界面上更改 ，一般为 false
+
+### 6、是否锁定当前工程
+
+```
+Whether to lock Runner to current project [true/false]:
+[true]: true
+```
+在 Runner 是 special 的情况下比较有用，可以在 GitLab 界面上更改。
+
+###7、Runner 执行者
+
+```
+Please enter the executor: ssh, docker+machine, docker-ssh+machine, kubernetes, docker, parallels, virtualbox, docker-ssh, shell:
+shell
+```
+
+一般为 shell。
+
+8、选择 docker 为执行者时，需要设置默认的 docker image
+```
+Please enter the Docker image (eg. ruby:2.1):
+alpine:latest
+
+```
+
+非 docker 执行者，没有这一步。
+
+
+
 参考：
 [火掌柜 iOS 团队 GitLab CI 集成实践](https://triplecc.github.io/2018/06/23/2018-06-23-ji-gitlabcide-ci-shi-jian/)
