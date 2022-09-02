@@ -81,13 +81,19 @@ GitLab Runner 按服务对象可划分 shared runner 和 specific runner ，10.8
 接下来看下如何在 macOS 上安装注册 GitLab Runner。
 # 安装 Gitlab Runner
 
+> Install [Docker.app](https://docs.docker.com/docker-for-mac/install/) before registering a runner under macOS.
+
 * 通过 homebrew 安装：
 ```
 brew install gitlab-runner
 ```
 * 手动安装
+为您的系统下载二进制文件：
+* 对于基于 Intel 的系统：
+> sudo curl --output /usr/local/bin/gitlab-runner "https://gitlab-runner-downloads.s3.amazonaws.com/latest/binaries/gitlab-runner-darwin-amd64"
 
-Install [Docker.app](https://docs.docker.com/docker-for-mac/install/) before registering a runner under macOS.
+* 对于基于 Apple Silicon 的系统：
+> sudo curl --output /usr/local/bin/gitlab-runner "https://gitlab-runner-downloads.s3.amazonaws.com/latest/binaries/gitlab-runner-darwin-arm64"
 
 # 注册 Gitlab Runner
 ## 1、交互式注册 runner
