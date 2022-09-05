@@ -1,6 +1,16 @@
 # 一、基本概念
 
 
+## 1.1. CI/CD
+CI，Continuous Integration，为持续集成。即在代码构建过程中持续地进行代码的集成、构建、以及自动化测试等；有了 CI 工具，我们可以在代码提交的过程中通过单元测试等尽早地发现引入的错误；
+
+CD，Continuous Deployment，为持续交付。在代码构建完毕后，可以方便地将新版本部署上线，这样有利于快速迭代并交付产品。
+
+## 1.2. GitLab CI/CD
+GitLab CI/CD（后简称 GitLab CI）是一套基于 GitLab 的 CI/CD 系统，可以让开发人员通过 .gitlab-ci.yml 在项目中配置 CI/CD 流程，在提交后，系统可以自动/手动地执行任务，完成 CI/CD 操作。而且，它的配置非常简单，CI Runner 由 Go 语言编写，最终打包成单文件，所以只需要一个 Runner 程序、以及一个用于运行 jobs 的执行平台（如裸机+SSH，Docker 或 Kubernetes 等，我推荐用 Docker，因为搭建相当容易）即可运行一套完整的 CI/CD 系统。
+
+![cicd_pipeline_infograph](https://user-images.githubusercontent.com/17972497/188087145-23d40aa4-51e8-4342-b647-656e0fe9843e.png)
+
 
 概念 | 描述
 -- | --
@@ -12,19 +22,6 @@ Cache dependencies | 缓存您的依赖项以加快执行速度。
 GitLab Runner | 配置您自己的运行器以执行您的脚本。
 Pipeline efficiency | 配置您的管道以快速高效地运行。
 Test cases | 创建测试场景。
-
-
-## 1.1. CI/CD
-CI，Continuous Integration，为持续集成。即在代码构建过程中持续地进行代码的集成、构建、以及自动化测试等；有了 CI 工具，我们可以在代码提交的过程中通过单元测试等尽早地发现引入的错误；
-
-CD，Continuous Deployment，为持续交付。在代码构建完毕后，可以方便地将新版本部署上线，这样有利于快速迭代并交付产品。
-
-## 1.2. GitLab CI/CD
-GitLab CI/CD（后简称 GitLab CI）是一套基于 GitLab 的 CI/CD 系统，可以让开发人员通过 .gitlab-ci.yml 在项目中配置 CI/CD 流程，在提交后，系统可以自动/手动地执行任务，完成 CI/CD 操作。而且，它的配置非常简单，CI Runner 由 Go 语言编写，最终打包成单文件，所以只需要一个 Runner 程序、以及一个用于运行 jobs 的执行平台（如裸机+SSH，Docker 或 Kubernetes 等，我推荐用 Docker，因为搭建相当容易）即可运行一套完整的 CI/CD 系统。
-
-![cicd_pipeline_infograph](https://user-images.githubusercontent.com/17972497/188087145-23d40aa4-51e8-4342-b647-656e0fe9843e.png)
-
-首先需要明确的是和 GitLab CI 任务相关的几个概念： pipeline、stage、job。
 
 ## pipeline
 pipeline 实际是一组 stages 中执行 job 的集合，代表着使用者触发的一次构建 。任何提交，包括 MR 在符合配置文件要求的情况下都可以触发 pipeline，其在网页中的体现如下：
