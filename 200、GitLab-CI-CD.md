@@ -1,5 +1,19 @@
 # 一、基本概念
 
+
+
+概念 | 描述
+-- | --
+Pipelines | 通过管道构建您的 CI/CD 流程。
+CI/CD variables | 基于变量/值键对重用值。
+Environments | 将您的应用程序部署到不同的环境（例如，登台、生产）。
+Job artifacts | 输出、使用和重用作业工件。
+Cache dependencies | 缓存您的依赖项以加快执行速度。
+GitLab Runner | 配置您自己的运行器以执行您的脚本。
+Pipeline efficiency | 配置您的管道以快速高效地运行。
+Test cases | 创建测试场景。
+
+
 ## 1.1. CI/CD
 CI，Continuous Integration，为持续集成。即在代码构建过程中持续地进行代码的集成、构建、以及自动化测试等；有了 CI 工具，我们可以在代码提交的过程中通过单元测试等尽早地发现引入的错误；
 
