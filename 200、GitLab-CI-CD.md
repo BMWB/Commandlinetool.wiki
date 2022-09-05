@@ -4,7 +4,7 @@
 
 概念 | 描述
 -- | --
-Pipelines | 通过管道构建您的 CI/CD 流程。
+[Pipelines](https://docs.gitlab.com/ee/ci/pipelines/index.html) | 通过管道构建您的 CI/CD 流程。
 CI/CD variables | 基于变量/值键对重用值。
 Environments | 将您的应用程序部署到不同的环境（例如，登台、生产）。
 Job artifacts | 输出、使用和重用作业工件。
