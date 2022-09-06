@@ -451,7 +451,7 @@ job3:
 如果job1失败，deploy阶段中的作业将不会启动。
 如果job2失败，deploy阶段中的作业仍然可以启动。
 
-## 2.1 allow_failure:exit_codes
+###  2.1 allow_failure:exit_codes
 
 用于allow_failure:exit_codes控制何时允许作业失败。该作业适用allow_failure: true于任何列出的退出代码，而allow_failure: false 则适用于任何其他退出代码。
 
