@@ -43,3 +43,16 @@ pipelines 包括：
 * [每个项目的管道设置](https://docs.gitlab.com/ee/ci/pipelines/settings.html)。
 * [管道计划](https://docs.gitlab.com/ee/ci/pipelines/schedules.html)。
 * [自定义 CI/CD 变量](https://docs.gitlab.com/ee/ci/variables/index.html#custom-cicd-variables)。
+
+## 跑步者参考规格
+当跑步者选择一个管道作业时，GitLab 会提供该作业的元数据。这包括[Git refspecs](https://git-scm.com/book/en/v2/Git-Internals-The-Refspec)，它指示从项目存储库中签出的 ref（分支、标签等）和提交 (SHA1)。
+
+下表列出了为每种管道类型注入的 refspec：
+
+管道类型 | 参考规格
+-- | --
+分支管道 | +<sha>:refs/pipelines/<id>和+refs/heads/<name>:refs/remotes/origin/<name>
+标签的管道 | +<sha>:refs/pipelines/<id>和+refs/tags/<name>:refs/tags/<name>
+合并请求管道 | +<sha>:refs/pipelines/<id>
+
+refsrefs/heads/<name>和refs/tags/<name>存在于您的项目存储库中。GitLabrefs/pipelines/<id>在运行管道作业期间生成特殊 ref。即使在关联的分支或标签已被删除之后，也可以创建此 ref。因此，它在某些功能中很有用，例如[自动停止环境](https://docs.gitlab.com/ee/ci/environments/index.html#stop-an-environment)，以及[合并](https://docs.gitlab.com/ee/ci/pipelines/merge_trains.html) 可能在删除分支后运行管道的列车。
