@@ -18,3 +18,14 @@ pipelines 包括：
 * 一个test阶段，有两个作业称为test1和test2。
 * 一个staging舞台，有一个工作叫做deploy-to-stage.
 * 一个production舞台，有一个工作叫做deploy-to-prod.
+
+## 管道类型
+管道可以通过许多不同的方式进行配置：
+
+* [基本管道](https://docs.gitlab.com/ee/ci/pipelines/pipeline_architectures.html#basic-pipelines)同时运行每个阶段中的所有内容，然后是下一个阶段。
+* [有向无环图管道 (DAG) 管道](https://docs.gitlab.com/ee/ci/directed_acyclic_graph/index.html)基于作业之间的关系，可以比基本管道运行得更快。
+* [合并请求管道](https://docs.gitlab.com/ee/ci/pipelines/merge_request_pipelines.html)仅针对合并请求运行（而不是针对每次提交）。
+* [合并结果管道](https://docs.gitlab.com/ee/ci/pipelines/merged_results_pipelines.html) 是合并请求管道，其行为就像来自源分支的更改已经合并到目标分支中一样。
+* [合并列车](https://docs.gitlab.com/ee/ci/pipelines/merge_trains.html) 使用合并的结果管道将合并一个接一个地排队。
+* [父子流水线](https://docs.gitlab.com/ee/ci/pipelines/downstream_pipelines.html#parent-child-pipelines)将复杂的流水线分解为一个父流水线，可以触发多个子子流水线，这些子流水线都在同一个项目中运行，具有相同的 SHA。这种管道架构通常用于单一存储库。
+* [多项目管道](https://docs.gitlab.com/ee/ci/pipelines/downstream_pipelines.html#multi-project-pipelines)将不同项目的管道组合在一起。
