@@ -309,6 +309,85 @@ stages:
 
 用于[workflow](https://docs.gitlab.com/ee/ci/yaml/workflow.html)控制管道行为。
 
+### 4.1 workflow:rules
+
+rulesin 关键字workflow类似于[rulesjobs 中的定义](https://docs.gitlab.com/ee/ci/yaml/index.html#rules)，但控制是否创建整个管道。
+
+当没有规则评估为真时，管道不会运行。
+
+示例workflow:rules：
+
+```
+workflow:
+  rules:
+    - if: $CI_COMMIT_TITLE =~ /-draft$/
+      when: never
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+``` 
+在此示例中，如果提交标题（提交消息的第一行）没有以以下方式结束-draft 并且管道用于以下任一情况，则管道将运行：
+
+合并请求
+默认分支。
+
+### 4.2 workflow:rules:variables
+
+您可以使用[variables](https://docs.gitlab.com/ee/ci/yaml/index.html#variables)inworkflow:rules为特定管道条件定义变量。
+
+当条件匹配时，变量被创建并且可以被管道中的所有作业使用。如果变量已在全局级别定义，则该workflow 变量优先并覆盖全局变量。 
+
+* 名称只能使用数字、字母和下划线 ( _)。
+* 该值必须是字符串。
+
+示例workflow:rules:variables：
+
+```
+variables:
+  DEPLOY_VARIABLE: "default-deploy"
+
+workflow:
+  rules:
+    - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
+      variables:
+        DEPLOY_VARIABLE: "deploy-production"  # Override globally-defined DEPLOY_VARIABLE
+    - if: $CI_COMMIT_REF_NAME =~ /feature/
+      variables:
+        IS_A_FEATURE: "true"                  # Define a new variable.
+    - when: always                            # Run the pipeline in other cases
+
+job1:
+  variables:
+    DEPLOY_VARIABLE: "job1-default-deploy"
+  rules:
+    - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
+      variables:                                   # Override DEPLOY_VARIABLE defined
+        DEPLOY_VARIABLE: "job1-deploy-production"  # at the job level.
+    - when: on_success                             # Run the job in other cases
+  script:
+    - echo "Run script with $DEPLOY_VARIABLE as an argument"
+    - echo "Run another script if $IS_A_FEATURE exists"
+
+job2:
+  script:
+    - echo "Run script with $DEPLOY_VARIABLE as an argument"
+    - echo "Run another script if $IS_A_FEATURE exists"
+```
+
+当分支是默认分支时：
+
+* job1DEPLOY_VARIABLE是job1-deploy-production.
+* job2DEPLOY_VARIABLE是deploy-production.
+
+当分支是feature：
+
+* job1DEPLOY_VARIABLE是job1-default-deploy，并且IS_A_FEATURE是true。
+* job2DEPLOY_VARIABLE是default-deploy，并且IS_A_FEATURE是true。
+
+当分支是别的东西时：
+
+* job1DEPLOY_VARIABLE是job1-default-deploy.
+* job2DEPLOY_VARIABLE是default-deploy.
 
 
 参考：
