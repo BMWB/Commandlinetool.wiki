@@ -82,9 +82,7 @@ GitLab Runner 按服务对象可划分 shared runner 和 specific runner ，10.8
 * specific runner 主要针对要求特殊配置的工程，只能运行特定仓库上的任务。
 * group runner 主要针对某个分组下的所有工程（10.8 及以后版本才有）。
 
-因为团队内部对工程进行了组件化，所以 specific runner 是比较合适的选择，也利于后期向其他业务线推广 CI 。 specific runner 注册需要 shared-runner token ，这个 token 只有 admin 账户可见，一般找 GitLab 的管理人员获取即可。以下为注册成功页（工程页 -> CI / CD -> Runners setting）：
-
-因为团队内部对工程进行了组件化，所以 specific runner 是比较合适的选择，也利于后期向其他业务线推广 CI 。 specific runner 注册需要 shared-runner token ，这个 token 只有 admin 账户可见，一般找 GitLab 的管理人员获取即可。以下为注册成功页（工程页 -> CI / CD -> Runners setting）：
+因为团队内部对工程进行了组件化，所以 specific runner 是比较合适的选择，也利于后期向其他业务线推广 CI 。 specific runner 注册需要 shared-runner token ，这个 token 只有 admin 账户可见，一般找 GitLab 的管理人员获取即可。以下为注册成功页（工程页 -> Settings -> CI / CD -> Runners -> Expand）：
 ![Snip20180712_4](https://user-images.githubusercontent.com/17972497/188105870-2e250a75-9fa9-4b56-b234-6f9096e47fdf.png)
 
 左边为注册的 specific runner ，使用上方显示的 npeoZhFa1nHYvTAsf7f_ token 即可，右边即是注册成功的 shared runner，运行状态为绿色表示正在运行。
