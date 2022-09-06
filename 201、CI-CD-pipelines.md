@@ -29,3 +29,17 @@ pipelines 包括：
 * [合并列车](https://docs.gitlab.com/ee/ci/pipelines/merge_trains.html) 使用合并的结果管道将合并一个接一个地排队。
 * [父子流水线](https://docs.gitlab.com/ee/ci/pipelines/downstream_pipelines.html#parent-child-pipelines)将复杂的流水线分解为一个父流水线，可以触发多个子子流水线，这些子流水线都在同一个项目中运行，具有相同的 SHA。这种管道架构通常用于单一存储库。
 * [多项目管道](https://docs.gitlab.com/ee/ci/pipelines/downstream_pipelines.html#multi-project-pipelines)将不同项目的管道组合在一起。
+
+## 配置管道
+管道及其组件作业和阶段在每个项目的 CI/CD 管道配置文件中定义。
+
+* [作业](https://docs.gitlab.com/ee/ci/jobs/index.html)是基本的配置组件。
+* 阶段是使用[stages](https://docs.gitlab.com/ee/ci/yaml/index.html#stages)关键字定义的。
+
+有关 CI 管道文件中的配置选项列表，请参阅[GitLab CI/CD 管道配置参考](https://docs.gitlab.com/ee/ci/yaml/index.html)。
+
+您还可以通过 GitLab UI 配置管道的特定方面。例如：
+
+* [每个项目的管道设置](https://docs.gitlab.com/ee/ci/pipelines/settings.html)。
+* [管道计划](https://docs.gitlab.com/ee/ci/pipelines/schedules.html)。
+* [自定义 CI/CD 变量](https://docs.gitlab.com/ee/ci/variables/index.html#custom-cicd-variables)。
