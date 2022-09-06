@@ -389,6 +389,170 @@ job2:
 * job1DEPLOY_VARIABLE是job1-default-deploy.
 * job2DEPLOY_VARIABLE是default-deploy.
 
+# 工作关​​键词
+
+## 1. after_script
+用于after_script定义在每个作业之后运行的命令数组，包括失败的作业。
+
+示例after_script：
+
+```
+job:
+  script:
+    - echo "An example script section."
+  after_script:
+    - echo "Execute this command after the `script` section completes."
+
+```
+
+## 2. allow_failure
+
+用于allow_failure确定当作业失败时管道是否应继续运行。
+
+* 要让管道继续运行后续作业，请使用allow_failure: true.
+* 要停止管道运行后续作业，请使用allow_failure: false.
+
+当允许作业失败 ( allow_failure: true) 时，橙色警告 ( ) 表示作业失败。但是，管道是成功的，并且关联的提交被标记为通过，没有任何警告。
+
+在以下情况下会显示相同的警告：
+
+* 阶段中的所有其他作业均成功。
+* 管道中的所有其他作业均成功。
+
+默认值为allow_failure：
+
+* true对于[手工作业](https://docs.gitlab.com/ee/ci/jobs/job_control.html#create-a-job-that-must-be-run-manually)。
+* false对于使用when: manualinside的作业[rules](https://docs.gitlab.com/ee/ci/yaml/index.html#rules)。
+* false在所有其他情况下。
+
+示例allow_failure：
+
+```
+job1:
+  stage: test
+  script:
+    - execute_script_1
+
+job2:
+  stage: test
+  script:
+    - execute_script_2
+  allow_failure: true
+
+job3:
+  stage: deploy
+  script:
+    - deploy_to_staging
+  environment: staging
+```
+
+在此示例中，job1并job2并行运行：
+
+如果job1失败，deploy阶段中的作业将不会启动。
+如果job2失败，deploy阶段中的作业仍然可以启动。
+
+## 3. allow_failure:exit_codes
+
+用于allow_failure:exit_codes控制何时允许作业失败。该作业适用allow_failure: true于任何列出的退出代码，而allow_failure: false 则适用于任何其他退出代码。
+
+```
+test_job_1:
+  script:
+    - echo "Run a script that results in exit code 1. This job fails."
+    - exit 1
+  allow_failure:
+    exit_codes: 137
+
+test_job_2:
+  script:
+    - echo "Run a script that results in exit code 137. This job is allowed to fail."
+    - exit 137
+  allow_failure:
+    exit_codes:
+      - 137
+      - 255
+```
+
+## 3、artifacts
+
+用于artifacts指定要保存为[作业工件](https://docs.gitlab.com/ee/ci/pipelines/job_artifacts.html)的文件。[作业工件是作业成功、失败或总是](https://docs.gitlab.com/ee/ci/yaml/index.html#artifactswhen)附加到作业的文件和目录列表。
+
+作业完成后，工件将发送到 GitLab。如果大小小于[最大工件大小](https://docs.gitlab.com/ee/user/gitlab_com/index.html#gitlab-cicd)，则可以在 GitLab UI 中下载它们。
+
+默认情况下，后期阶段的作业会自动下载早期阶段作业创建的所有工件。您可以使用 [dependencies](https://docs.gitlab.com/ee/ci/yaml/index.html#dependencies).
+
+使用[needs](https://docs.gitlab.com/ee/ci/yaml/index.html#needs)关键字时，作业只能从needs配置中定义的作业下载工件。
+
+默认情况下，仅收集成功作业的作业工件，并在[缓存](https://docs.gitlab.com/ee/ci/yaml/index.html#cache)后恢复工件。
+
+[阅读有关工件](https://docs.gitlab.com/ee/ci/pipelines/job_artifacts.html)的更多信息。
+
+### 3.1 artifacts:paths
+ 
+路径是相对于项目目录 ( $CI_PROJECT_DIR) 的，不能直接链接到项目目录之外。
+
+示例artifacts:paths：
+
+```
+job:
+  artifacts:
+    paths:
+      - binaries/
+      - .config
+
+```
+.config此示例使用目录中的所有文件创建一个工件binaries。
+
+### 3.2 artifacts:exclude
+
+用于artifacts:exclude防止将文件添加到工件存档中。
+
+示例artifacts:exclude：
+
+```
+artifacts:
+  paths:
+    - binaries/
+  exclude:
+    - binaries/**/*.o
+
+``` 
+此示例将所有文件存储在 中binaries/，但不*.o存储位于 的子目录中的文件binaries/。
+
+### 3.3 artifacts:expire_in
+
+用于expire_in指定[作业工件](https://docs.gitlab.com/ee/ci/pipelines/job_artifacts.html)在过期和被删除之前存储多长时间。
+
+示例artifacts:expire_in：
+
+```
+job:
+  artifacts:
+    expire_in: 1 week
+
+```
+
+### 3.4 artifacts:expose_as
+
+使用artifacts:expose_as关键字 [在合并请求 UI 中公开作业工件](https://docs.gitlab.com/ee/ci/pipelines/job_artifacts.html#expose-job-artifacts-in-the-merge-request-ui)。
+
+示例artifacts:expose_as：
+
+```
+test:
+  script: ["echo 'test' > file.txt"]
+  artifacts:
+    expose_as: 'artifact 1'
+    paths: ['file.txt']
+```
+
+### 3.5 artifacts:name
+
+使用artifacts:name关键字来定义创建的工件存档的名称。您可以为每个档案指定一个唯一的名称。
+
+如果未定义，则默认名称为artifacts，下载时将变为artifacts.zip。
+
+
 
 参考：
 
