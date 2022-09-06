@@ -148,3 +148,53 @@ build ruby 3/3:
 * 带有[inherit:default](https://docs.gitlab.com/ee/ci/yaml/index.html#inheritdefault).的[默认关键字](https://docs.gitlab.com/ee/ci/yaml/index.html#default)
 * [全局](https://docs.gitlab.com/ee/ci/yaml/index.html#default)[inherit:variables](https://docs.gitlab.com/ee/ci/yaml/index.html#inheritvariables)变量。
 
+For example:
+
+```
+default:
+  image: 'ruby:2.4'
+  before_script:
+    - echo Hello World
+
+variables:
+  DOMAIN: example.com
+  WEBHOOK_URL: https://my-webhook.example.com
+
+rubocop:
+  inherit:
+    default: false
+    variables: false
+  script: bundle exec rubocop
+
+rspec:
+  inherit:
+    default: [image]
+    variables: [WEBHOOK_URL]
+  script: bundle exec rspec
+
+capybara:
+  inherit:
+    variables: false
+  script: bundle exec capybara
+
+karma:
+  inherit:
+    default: true
+    variables: [DOMAIN]
+  script: karma
+```
+在这个例子中：
+
+rubocop：
+继承：没有。
+rspec：
+继承：默认值image和WEBHOOK_URL变量。
+不继承：默认值before_script和DOMAIN变量。
+capybara：
+继承：默认before_script和image.
+不继承：DOMAINandWEBHOOK_URL变量。
+karma：
+继承：默认值imageandbefore_script和DOMAIN变量。
+不继承：WEBHOOK_URL变量。
+
+[Jobs](https://docs.gitlab.com/ee/ci/jobs/)
