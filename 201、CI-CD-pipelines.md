@@ -56,3 +56,11 @@ pipelines 包括：
 合并请求管道 | +<sha>:refs/pipelines/<id>
 
 refsrefs/heads/<name>和refs/tags/<name>存在于您的项目存储库中。GitLabrefs/pipelines/<id>在运行管道作业期间生成特殊 ref。即使在关联的分支或标签已被删除之后，也可以创建此 ref。因此，它在某些功能中很有用，例如[自动停止环境](https://docs.gitlab.com/ee/ci/environments/index.html#stop-an-environment)，以及[合并](https://docs.gitlab.com/ee/ci/pipelines/merge_trains.html) 可能在删除分支后运行管道的列车。
+
+## 查看管道
+您可以在项目的 CI/CD > 管道页面下找到当前和历史管道运行。您还可以通过导航到管道选项卡来访问合并请求的管道。
+
+<img width="635" alt="pipelines_index_v13_0" src="https://user-images.githubusercontent.com/17972497/188533196-6102f2be-d132-490f-93db-5c3bf5ef07af.png">
+
+选择一个管道以打开“管道详细信息”页面并显示为该管道运行的作业。从这里您可以取消正在运行的管道、在失败的管道上重试作业或[删除管道](https://docs.gitlab.com/ee/ci/pipelines/#delete-a-pipeline)。
+
