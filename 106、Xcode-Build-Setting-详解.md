@@ -78,6 +78,8 @@ VALID_ARCHS = arm64 x86_64
 
 将所有构建的资产包嵌入到产品包中。由于这抵消了 On Demand Resources 功能的性能优势，因此它仅在无法使用资产包服务器时用于测试目的。
 
+例子：
+
 ```
 EMBED_ASSET_PACKS_IN_PRODUCT_BUNDLE = NO
 
@@ -86,6 +88,8 @@ EMBED_ASSET_PACKS_IN_PRODUCT_BUNDLE = NO
 ### Enable On Demand Resources (ENABLE_ON_DEMAND_RESOURCES)
 
 如果启用，标记的资产（文件和资产目录条目）将根据其标签组合内置到资产包中。未标记的资源被正常处理。
+
+例子：
 
 ```
 ENABLE_ON_DEMAND_RESOURCES = YES
@@ -103,6 +107,64 @@ ENABLE_ON_DEMAND_RESOURCES = YES
 
 ```
 
+## Build Locations(编译路径配置)
+
+### Build Products Path (SYMROOT)
+执行构建时放置所有产品的路径。通常，此路径不是针对每个目标设置的，而是针对每个项目或每个用户设置的。默认情况下，此设置为$(PROJECT_DIR)/build。
+
+```
+SYMROOT = /Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Products
+
+```
+
+### Intermediate Build Files Path (OBJROOT)
+
+在构建期间将放置中间文件的路径。中间文件包括生成的源文件、目标文件等。Shell 脚本构建阶段也可以在此处放置和访问文件。通常，此路径不是针对每个目标设置的，而是针对每个项目或每个用户设置的。默认情况下，此设置为$(PROJECT_DIR)/build。
+
+```
+OBJROOT = /Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Intermediates.noindex
+
+```
+
+
+### Precompiled Headers Cache Path (SHARED_PRECOMPS_DIR)
+
+在构建期间放置预编译前缀头文件的路径。默认为$(OBJROOT)/SharedPrecompiledHeaders. 使用公共位置允许在多个项目之间共享预编译的头文件。
+
+```
+SHARED_PRECOMPS_DIR = /Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Intermediates.noindex/PrecompiledHeaders
+
+```
+
+## Build Options(编译配置)
+
+### 
+
+### 
+
+### 
+
+### 
+
+### 
+
+### 
+
+### 
+
+### 
+
+### 
+
+### 
+
+### 
+
+### 
+
+### 
+
+### 
 
 ##  查看 Build Settings 信息
 
