@@ -519,3 +519,7 @@ Build settings for action build and target ManagerZP:
 参考：
 
 [Xcode Build Setting 整理](https://blog.csdn.net/zhhelnice/article/details/106891643)
+
+[xcode 1](https://help.apple.com/xcode/mac/10.0/#/dev382dac089)
+
+[xcode 2](https://help.apple.com/xcode/mac/10.0/#/itcaec37c2a6)
