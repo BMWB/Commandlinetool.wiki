@@ -552,6 +552,165 @@ test:
 
 如果未定义，则默认名称为artifacts，下载时将变为artifacts.zip。
 
+### 3.6 artifacts:public
+
+于artifacts:public确定作业工件是否应公开可用。
+
+什么时候artifacts:public是true（默认），公共管道中的工件可供匿名用户和来宾用户下载。
+
+要拒绝匿名用户和来宾用户对公共管道中的工件的读取访问权限，请设置artifacts:public为false：
+
+示例artifacts:public：
+
+```
+job:
+  artifacts:
+    public: false
+``` 
+
+### 3.7 artifacts:reports
+
+用于[artifacts:reports](https://docs.gitlab.com/ee/ci/yaml/artifacts_reports.html)收集作业中包含的模板生成的工件。
+
+示例artifacts:reports：
+
+```
+rspec:
+  stage: test
+  script:
+    - bundle install
+    - rspec --format RspecJunitFormatter --out rspec.xml
+  artifacts:
+    reports:
+      junit: rspec.xml
+
+```
+
+### 3.8 artifacts:untracked
+
+用于artifacts:untracked将所有 Git 未跟踪文件添加为工件（连同定义在 中的路径artifacts:paths）。artifacts:untracked忽略存储库中的配置.gitignore，因此包含匹配的工件.gitignore。
+
+示例artifacts:untracked：
+
+保存所有 Git 未跟踪的文件：
+
+```
+job:
+  artifacts:
+    untracked: true
+``` 
+
+### 3.9 artifacts:when
+
+用于artifacts:when在作业失败或失败时上传工件。
+
+示例artifacts:when：
+
+```
+job:
+  artifacts:
+    when: on_failure
+``` 
+
+### 3.10 before_script
+
+用于定义应在每个作业的命令之前但在[工件](https://docs.gitlab.com/ee/ci/yaml/index.html#artifacts)恢复之后before_script运行的命令数组 。script
+
+示例before_script：
+
+```
+job:
+  before_script:
+    - echo "Execute this command before any 'script:' commands."
+  script:
+    - echo "This command executes after the job's 'before_script' commands."
+```
+ 
+### 3.11 cache
+
+用于cache指定要在作业之间缓存的文件和目录列表。您只能使用本地工作副本中的路径。
+
+缓存在管道和作业之间共享。[缓存在工件](https://docs.gitlab.com/ee/ci/yaml/index.html#artifacts)之前恢复。
+
+### 3.12 cache:paths
+
+使用cache:paths关键字选择要缓存的文件或目录。
+
+示例cache:paths：
+
+缓存binaries该端的所有文件.apk和.config文件：
+
+```
+rspec:
+  script:
+    - echo "This job uses a cache."
+  cache:
+    key: binaries-cache
+    paths:
+      - binaries/*.apk
+      - .config
+```
+
+### 3.13 cache:key
+
+使用cache:key关键字给每个缓存一个唯一的标识键。所有使用相同缓存键的作业都使用相同的缓存，包括在不同的管道中。
+
+如果未设置，则默认键为default。所有带有cache关键字但不cache:key共享default缓存的作业。
+
+必须与 一起使用cache: path，否则不会缓存任何内容。
+
+示例cache:key：
+```
+cache-job:
+  script:
+    - echo "This job uses a cache."
+  cache:
+    key: binaries-cache-$CI_COMMIT_REF_SLUG
+    paths:
+      - binaries/
+```
+
+### 3.14 cache:key:files
+
+当一个或两个特定文件更改时，使用cache:key:files关键字生成新密钥。cache:key:files允许您重用一些缓存，并减少重建它们的频率，从而加快后续管道运行。
+示例cache:key:files：
+
+```
+cache-job:
+  script:
+    - echo "This job uses a cache."
+  cache:
+    key:
+      files:
+        - Gemfile.lock
+        - package.json
+    paths:
+      - vendor/ruby
+      - node_modules
+```
+
+此示例为 Ruby 和 Node.js 依赖项创建缓存。Gemfile.lock缓存与和package.json文件的当前版本相关联。当其中一个文件发生更改时，将计算一个新的缓存键并创建一个新的缓存。任何将来运行的作业都使用相同的缓存Gemfile.lock并package.json使用cache:key:files 新的缓存，而不是重建依赖项。
+
+### 3.15 cache:key:prefix
+
+用于cache:key:prefix将前缀与为 计算的 SHA 组合[cache:key:files](https://docs.gitlab.com/ee/ci/yaml/index.html#cachekeyfiles)。
+
+示例cache:key:prefix：
+
+```
+rspec:
+  script:
+    - echo "This rspec job uses a cache."
+  cache:
+    key:
+      files:
+        - Gemfile.lock
+      prefix: $CI_JOB_NAME
+    paths:
+      - vendor/ruby
+
+```
+例如，添加prefixof$CI_JOB_NAME会使键看起来像rspec-feef9576d21ee9b6a32e30c5c79d0a0ceb68d1e5。如果分支发生更改Gemfile.lock，则该分支具有新的 SHA 校验和cache:key:files。生成一个新的缓存键，并为该键创建一个新的缓存。如果Gemfile.lock 未找到，则将前缀添加到default，因此示例中的键为rspec-default。
 
 
 参考：
