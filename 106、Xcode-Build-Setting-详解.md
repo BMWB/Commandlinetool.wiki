@@ -2,6 +2,21 @@
 
 ![bs_search](https://user-images.githubusercontent.com/17972497/188878506-a39fdf07-515d-497d-8466-eb2afaa0f846.png)
 
+## Architectures (ARCHS)
+
+将为其构建产品的体系结构列表。这通常设置为平台提供的预定义构建设置。如果指定了多个架构，则会生成通用二进制文件。
+
+例子：
+```
+    ARCHS = arm64
+    ARCHS_STANDARD = arm64 armv7
+    ARCHS_STANDARD_32_64_BIT = armv7 arm64
+    ARCHS_STANDARD_32_BIT = armv7
+    ARCHS_STANDARD_64_BIT = arm64
+    ARCHS_STANDARD_INCLUDING_64_BIT = arm64 armv7
+    ARCHS_UNIVERSAL_IPHONE_OS = armv7 arm64
+```
+
 ##  查看 Build Settings 信息
 
 ```
