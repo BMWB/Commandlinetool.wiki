@@ -2144,7 +2144,7 @@ variables:
 
 ```
 
-### 30 when
+## 30 when
 
 用于when配置作业运行的条件。如果未在作业中定义，则默认值为when: on_success.
 
