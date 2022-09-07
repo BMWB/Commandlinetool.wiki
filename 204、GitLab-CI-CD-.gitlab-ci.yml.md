@@ -977,6 +977,65 @@ deploy as review app:
 
 该deploy as review app作业被标记为部署以动态创建review/$CI_COMMIT_REF_SLUG环境。$CI_COMMIT_REF_SLUG 是跑步者设置的[CI/CD 变量。](https://docs.gitlab.com/ee/ci/variables/index.html)该 $CI_ENVIRONMENT_SLUG变量基于环境名称，但适合包含在 URL 中。如果deploy as review app作业在名为 的分支中运行 pow，则可以使用类似的 URL 访问此环境https://review-pow.example.com/。
 
+## 10. extends
+
+用于extends重用配置部分。[它是YAML 锚点](https://docs.gitlab.com/ee/ci/yaml/yaml_optimization.html#anchors)的替代品， 并且更加灵活和可读。
+
+示例extends：
+
+```
+.tests:
+  script: rake test
+  stage: test
+  only:
+    refs:
+      - branches
+
+rspec:
+  extends: .tests
+  script: rake rspec
+  only:
+    variables:
+      - $RSPEC
+
+```
+在此示例中，rspec作业使用.tests模板作业中的配置。创建管道时，GitLab：
+
+* 基于键执行反向深度合并。
+* .tests将内容与rspec作业合并。
+* 不合并键的值。
+
+结果是这个rspec工作：
+```
+rspec:
+  script: rake rspec
+  stage: test
+  only:
+    refs:
+      - branches
+    variables:
+      - $RSPEC
+
+```
+
+## 11. image
+用于image指定作业在其中运行的 Docker 映像。
+
+示例image：
+
+```
+default:
+  image: ruby:3.0
+
+rspec:
+  script: bundle exec rspec
+
+rspec 2.7:
+  image: registry.example.com/my-group/my-project/ruby:2.7
+  script: bundle exec rspec
+
+```
+
 参考：
 
 [查看.gitlab-ci.yml文件](https://docs.gitlab.com/ee/ci/yaml/index.html)的完整语法。
