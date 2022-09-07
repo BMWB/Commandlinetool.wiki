@@ -961,7 +961,7 @@ deploy:
 
 ```
 
-## 9.8 Dynamic environments
+###  9.8 Dynamic environments
 使用 CI/CD[变量](https://docs.gitlab.com/ee/ci/variables/index.html)动态命名环境。
 例如：
 
@@ -1035,6 +1035,430 @@ rspec 2.7:
   script: bundle exec rspec
 
 ```
+
+### 11.1 image:name
+作业运行所在的 Docker 镜像的名称。类似于单独[image](https://docs.gitlab.com/ee/ci/yaml/index.html#image)使用。
+示例image:name：
+```
+image:
+  name: "registry.example.com/my/image:latest"
+
+```
+
+### 11.2 image:entrypoint
+
+作为容器入口点执行的命令或脚本。
+示例image:entrypoint：
+```
+image:
+  name: super/sql:experimental
+  entrypoint: [""]
+
+```
+### 11.3 image:pull_policy
+
+运行程序用于获取 Docker 映像的拉取策略。
+```
+job1:
+  script: echo "A single pull policy."
+  image:
+    name: ruby:3.0
+    pull_policy: if-not-present
+
+job2:
+  script: echo "Multiple pull policies."
+  image:
+    name: ruby:3.0
+    pull_policy: [always, if-not-present]
+```
+
+附加细节：
+
+如果运行器不支持定义的拉取策略，则作业将失败并出现类似于以下内容的错误： ERROR: Job failed (system failure): the configured PullPolicies ([always]) are not allowed by AllowedPullPolicies ([never])。
+
+## 12 inherit
+用于控制默认关键字和变量inherit的[继承](https://docs.gitlab.com/ee/ci/jobs/index.html#control-the-inheritance-of-default-keywords-and-global-variables)。
+
+### 12.1 inherit:default
+用于控制[默认关键字](https://docs.gitlab.com/ee/ci/yaml/index.html#default)inherit:default的继承。
+
+```
+default:
+  retry: 2
+  image: ruby:3.0
+  interruptible: true
+
+job1:
+  script: echo "This job does not inherit any default keywords."
+  inherit:
+    default: false
+
+job2:
+  script: echo "This job inherits only the two listed default keywords. It does not inherit 'interruptible'."
+  inherit:
+    default:
+      - retry
+      - image
+```
+ 
+### 12.2 inherit:variables
+用于控制[全局变量](https://docs.gitlab.com/ee/ci/yaml/index.html#variables)关键字inherit:variables的继承。
+
+```
+variables:
+  VARIABLE1: "This is variable 1"
+  VARIABLE2: "This is variable 2"
+  VARIABLE3: "This is variable 3"
+
+job1:
+  script: echo "This job does not inherit any global variables."
+  inherit:
+    variables: false
+
+job2:
+  script: echo "This job inherits only the two listed global variables. It does not inherit 'VARIABLE3'."
+  inherit:
+    variables:
+      - VARIABLE1
+      - VARIABLE2
+
+```
+
+## 13. interruptible
+
+interruptible如果在作业完成之前启动较新的管道时应取消作业，则使用此选项。
+
+```
+stages:
+  - stage1
+  - stage2
+  - stage3
+
+step-1:
+  stage: stage1
+  script:
+    - echo "Can be canceled."
+  interruptible: true
+
+step-2:
+  stage: stage2
+  script:
+    - echo "Can not be canceled."
+
+step-3:
+  stage: stage3
+  script:
+    - echo "Because step-2 can not be canceled, this step can never be canceled, even though it's set as interruptible."
+  interruptible: true
+
+```
+
+在此示例中，新管道导致正在运行的管道为：
+
+取消，如果只是step-1正在运行或挂起。
+未取消，step-2开始后。
+
+## 14. needs 
+
+用于needs乱序执行作业。使用的作业之间的关系needs可以可视化为有[向无环图](https://docs.gitlab.com/ee/ci/directed_acyclic_graph/index.html)。
+
+您可以忽略阶段排序并运行一些作业，而无需等待其他作业完成。多个阶段的作业可以同时运行。
+
+```
+linux:build:
+  stage: build
+  script: echo "Building linux..."
+
+mac:build:
+  stage: build
+  script: echo "Building mac..."
+
+lint:
+  stage: test
+  needs: []
+  script: echo "Linting..."
+
+linux:rspec:
+  stage: test
+  needs: ["linux:build"]
+  script: echo "Running rspec on linux..."
+
+mac:rspec:
+  stage: test
+  needs: ["mac:build"]
+  script: echo "Running rspec on mac..."
+
+production:
+  stage: deploy
+  script: echo "Running production..."
+  environment: production
+```
+这个例子创建了四个执行路径：
+
+Linter：lint作业立即运行，无需等待build阶段完成，因为它不需要 ( needs: [])。
+Linux 路径：作业完成后linux:rspec立即运行linux:build ，无需等待mac:build完成。
+macOS 路径：作业完成后mac:rspec立即运行mac:build ，无需等待linux:build完成。
+该production作业会在所有先前的作业完成后立即运行： linux:build、linux:rspec、mac:build、mac:rspec。
+
+### 14.1 needs:artifacts
+当作业使用needs时，默认情况下它不再从先前阶段下载所有工件，因为作业needs可以在早期阶段完成之前开始。needs您只能从配置中列出的作业下载工件 needs。
+
+使用artifacts: true（默认）或artifacts: false控制何时在使用needs.
+
+```
+test-job1:
+  stage: test
+  needs:
+    - job: build_job1
+      artifacts: true
+
+test-job2:
+  stage: test
+  needs:
+    - job: build_job2
+      artifacts: false
+
+test-job3:
+  needs:
+    - job: build_job1
+      artifacts: true
+    - job: build_job2
+    - build_job3
+
+```
+
+在这个例子中：
+
+作业test-job1下载build_job1工件
+该test-job2作业不会下载build_job2工件。
+该test-job3作业从所有三个 下载工件build_jobs，因为 对于所有三个所需的作业，artifacts是true或默认为。true
+
+### 14.2 needs:project 
+
+用于needs:project从其他管道中的最多五个作业下载工件。工件是从指定 ref 的最新成功管道下载的。needs要指定多个作业，请将每个作业添加为关键字下的单独数组项。
+
+如果有指定 ref 的管道正在运行，则作业needs:project 不会等待管道完成。相反，该作业从成功完成的最新管道下载工件。
+
+```
+build_job:
+  stage: build
+  script:
+    - ls -lhR
+  needs:
+    - project: namespace/group/project-name
+      job: build-1
+      ref: main
+      artifacts: true
+    - project: namespace/group/project-name-2
+      job: build-2
+      ref: main
+      artifacts: true
+
+```
+
+### 14.3 needs:pipeline:job 
+子[管道](https://docs.gitlab.com/ee/ci/pipelines/downstream_pipelines.html#parent-child-pipelines)可以从其父管道中的作业或同一父子管道层次结构中的另一个子管道下载工件。
+
+* 父管道 ( .gitlab-ci.yml)：
+
+```
+create-artifact:
+  stage: build
+  script: echo "sample artifact" > artifact.txt
+  artifacts:
+    paths: [artifact.txt]
+
+child-pipeline:
+  stage: test
+  trigger:
+    include: child.yml
+    strategy: depend
+  variables:
+    PARENT_PIPELINE_ID: $CI_PIPELINE_ID
+
+```
+
+* 子管道 ( child.yml)：
+```
+use-artifact:
+  script: cat artifact.txt
+  needs:
+    - pipeline: $PARENT_PIPELINE_ID
+      job: create-artifact
+```
+
+
+
+### 14.4 needs:optional 
+要需要管道中有时不存在的作业，请添加optional: true 到needs配置中。如果未定义，optional: false则为默认值。
+
+使用[rules](https://docs.gitlab.com/ee/ci/yaml/index.html#rules)、[only或except](https://docs.gitlab.com/ee/ci/yaml/index.html#only--except)的作业可能并不总是添加到管道中。GitLabneeds在启动管道之前检查关系：
+
+如果有需求条目optional: true并且管道中存在所需的作业，则作业会在开始之前等待它完成。
+如果所需的工作不存在，则可以在满足所有其他需求要求时开始该工作。
+如果该needs部分仅包含可选作业，并且没有将任何作业添加到管道，则作业将立即启动（与空needs条目相同：） needs: []。
+如果需要的作业有optional: false，但未添加到管道中，则管道无法启动，并出现类似于以下内容的错误：'job1' job needs 'job2' job, but it was not added to the pipeline。
+
+```
+build-job:
+  stage: build
+
+test-job1:
+  stage: test
+
+test-job2:
+  stage: test
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+deploy-job:
+  stage: deploy
+  needs:
+    - job: test-job2
+      optional: true
+    - job: test-job1
+  environment: production
+
+review-job:
+  stage: deploy
+  needs:
+    - job: test-job2
+      optional: true
+  environment: review
+
+```
+
+在这个例子中：
+
+build-job, test-job1, 并按test-job2阶段顺序开始。
+当分支是默认分支时，test-job2被添加到管道中，所以：
+deploy-job等待两者test-job1并test-job2完成。
+review-job等待test-job2完成。
+当分支不是默认分支时，test-job2不会添加到管道中，所以：
+deploy-job只等待test-job1完成，不等待丢失的test-job2.
+review-job没有其他需要的工作并立即开始（与build-job），例如needs: []。
+
+
+### 14.5 needs:pipeline
+
+needs:pipeline您可以使用关键字将管道状态从上游管道镜像到桥接作业。默认分支的最新管道状态被复制到桥接作业。
+
+```
+upstream_bridge:
+  stage: test
+  needs:
+    pipeline: other/project
+
+```
+
+### 15. only/except
+
+> only并且except没有被积极开发。[rules](https://docs.gitlab.com/ee/ci/yaml/index.html#rules)是控制何时向管道添加作业的首选关键字。
+
+您可以使用only和except控制何时将作业添加到管道。
+
+* 用于only定义作业何时运行。
+* 用于except定义作业何时不运行。
+
+### 15.1 only:refs/except:refs 
+
+使用only:refsandexcept:refs关键字来控制何时根据分支名称或管道类型将作业添加到管道。
+
+only:refs并且except:refs没有被积极开发。[rules:if](https://docs.gitlab.com/ee/ci/yaml/index.html#rulesif) 是使用 refs、正则表达式或变量来控制何时将作业添加到管道时的首选关键字。
+
+```
+job1:
+  script: echo
+  only:
+    - main
+    - /^issue-.*$/
+    - merge_requests
+
+job2:
+  script: echo
+  except:
+    - main
+    - /^stable-branch.*$/
+    - schedules
+
+```
+ 
+### 15.2 only:variables/except:variables
+
+[根据CI/CD 变量](https://docs.gitlab.com/ee/ci/variables/index.html)的状态，使用only:variablesorexcept:variables关键字控制何时将作业添加到管道。
+
+only:variables并且except:variables没有被积极开发。[rules:if](https://docs.gitlab.com/ee/ci/yaml/index.html#rulesif) 是使用 refs、正则表达式或变量来控制何时将作业添加到管道时的首选关键字。
+
+```
+deploy:
+  script: cap staging deploy
+  only:
+    variables:
+      - $RELEASE == "staging"
+      - $STAGING
+
+```
+
+### 15.3 only:changes/except:changes
+
+当 Git 推送事件修改文件时，使用changes关键字 withonly运行作业或except跳过作业。
+
+changes在具有以下引用的管道中使用：
+
+* branches
+* external_pull_requests
+* merge_requests（请参阅有关[使用only:changes合并请求管道的](https://docs.gitlab.com/ee/ci/jobs/job_control.html#use-onlychanges-with-merge-request-pipelines)其他详细信息）
+
+only:changes并且except:changes没有被积极开发。[rules:changes](https://docs.gitlab.com/ee/ci/yaml/index.html#ruleschanges) 是使用更改的文件来控制何时将作业添加到管道时的首选关键字。
+
+```
+docker build:
+  script: docker build -t my-image:$CI_COMMIT_REF_SLUG .
+  only:
+    refs:
+      - branches
+    changes:
+      - Dockerfile
+      - docker/scripts/*
+      - dockerfiles/**/*
+      - more_scripts/*.{rb,py,sh}
+      - "**/*.json"
+
+```
+
+### 15.4 only:kubernetes/except:kubernetes
+当 Kubernetes 服务在项目中处于活动状态时，使用only:kubernetes或except:kubernetes控制是否将作业添加到管道中。
+
+only:refs并且except:refs没有被积极开发。[rules:if](https://docs.gitlab.com/ee/ci/yaml/index.html#rulesif) 与预定义的 CI/CD 变量一起使用，[CI_KUBERNETES_ACTIVE](https://docs.gitlab.com/ee/ci/variables/predefined_variables.html)以控制当 Kubernetes 服务在项目中处于活动状态时是否将作业添加到管道中。
+
+```
+deploy:
+  only:
+    kubernetes: active
+
+``` 
+
+## 16. pages
+
+用于pages定义将静态内容上传到 GitLab的[GitLab Pages作业。](https://docs.gitlab.com/ee/user/project/pages/index.html)然后将内容作为网站发布。
+
+```
+pages:
+  stage: deploy
+  script:
+    - mkdir .public
+    - cp -r * .public
+    - mv .public public
+  artifacts:
+    paths:
+      - public
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  environment: production
+
+```
+
+此示例将所有文件从项目的根目录移动到该public/目录。.public解决方法是因此不会cp在public/无限循环中复制到自身。
 
 参考：
 
