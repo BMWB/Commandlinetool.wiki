@@ -1076,7 +1076,7 @@ job2:
 
 如果运行器不支持定义的拉取策略，则作业将失败并出现类似于以下内容的错误： ERROR: Job failed (system failure): the configured PullPolicies ([always]) are not allowed by AllowedPullPolicies ([never])。
 
-## 12 inherit
+## 12. inherit
 用于控制默认关键字和变量inherit的[继承](https://docs.gitlab.com/ee/ci/jobs/index.html#control-the-inheritance-of-default-keywords-and-global-variables)。
 
 ### 12.1 inherit:default
