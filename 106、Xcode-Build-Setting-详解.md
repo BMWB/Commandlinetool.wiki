@@ -68,6 +68,41 @@ VALID_ARCHS = arm64 x86_64
 
 ```
 
+## Assets(按需加载资源配置)
+
+### Asset Pack Manifest URL Prefix (ASSET_PACK_MANIFEST_URL_PREFIX)
+
+如果设置为空字符串以外的任何内容，则AssetPackManifest.plist文件中的每个 URL 都将包含此字符串，并附加资产包的名称。如果未设置，AssetPackManifest.plist则将根据资产包的构建位置形成适当的 URL。前缀字符串不会以任何方式转义或引用，因此任何必要的转义都必须是 URL 字符串的一部分。此设置仅影响AssetPackManifest.plist文件中的 URL — 它不影响资产包在本地文件系统中的构建位置。
+
+### Embed Asset Packs In Product Bundle (EMBED_ASSET_PACKS_IN_PRODUCT_BUNDLE)
+
+将所有构建的资产包嵌入到产品包中。由于这抵消了 On Demand Resources 功能的性能优势，因此它仅在无法使用资产包服务器时用于测试目的。
+
+```
+EMBED_ASSET_PACKS_IN_PRODUCT_BUNDLE = NO
+
+```
+
+### Enable On Demand Resources (ENABLE_ON_DEMAND_RESOURCES)
+
+如果启用，标记的资产（文件和资产目录条目）将根据其标签组合内置到资产包中。未标记的资源被正常处理。
+
+```
+ENABLE_ON_DEMAND_RESOURCES = YES
+```
+
+
+### On Demand Resources Initial Install Tags (ON_DEMAND_RESOURCES_INITIAL_INSTALL_TAGS)
+
+定义了一组初始 On Demand Resources 标签，这些标签将与您的应用程序一起下载和安装。
+
+### On Demand Resources Prefetch Order (ON_DEMAND_RESOURCES_PREFETCH_ORDER)
+
+```
+安装您的应用程序后，这定义了一组应下载的按需资源标签。这些标签是在您的应用程序初始安装后下载的，并将按照列表中提供的标签从第一个到最后的顺序下载。
+
+```
+
 
 ##  查看 Build Settings 信息
 
