@@ -1,4 +1,8 @@
-# 查看 Build Settings 信息
+要更改构建系统的行为，请在[项目编辑器](https://help.apple.com/xcode/mac/10.0/#/devdab46c612)的 Build Settings 窗格中配置[构建设置](https://help.apple.com/xcode/mac/10.0/#/dev382dac089)。Xcode 根据您的项目配置提供默认构建设置，因此仅在必要时更改构建设置。
+
+![bs_search](https://user-images.githubusercontent.com/17972497/188878506-a39fdf07-515d-497d-8466-eb2afaa0f846.png)
+
+##  查看 Build Settings 信息
 
 ```
 xcodebuild -project App/App.xcodeproj -showBuildSettings -destination "generic/platform=iOS"
