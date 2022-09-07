@@ -2104,6 +2104,108 @@ child3:
 
 ```
 
+## 29. variables
+
+[CI/CD 变量](https://docs.gitlab.com/ee/ci/variables/index.html)是传递给作业的可配置值。用于variables创建[自定义变量](https://docs.gitlab.com/ee/ci/variables/index.html#custom-cicd-variables)。
+
+变量始终在script、before_script和after_script命令中可用。您还可以在某些工作关键字中使用变量作为输入。
+
+```
+variables:
+  DEPLOY_SITE: "https://example.com/"
+
+deploy_job:
+  stage: deploy
+  script:
+    - deploy-script --url $DEPLOY_SITE --path "/"
+  environment: production
+
+deploy_review_job:
+  stage: deploy
+  variables:
+    REVIEW_PATH: "/review"
+  script:
+    - deploy-review-script --url $DEPLOY_SITE --path $REVIEW_PATH
+  environment: production
+
+```
+
+### 29.1 variables:description
+
+使用description关键字定义[手动运行管道](https://docs.gitlab.com/ee/ci/pipelines/index.html#run-a-pipeline-manually) 时[预填充的管道级（全局）变量](https://docs.gitlab.com/ee/ci/pipelines/index.html#prefill-variables-in-manual-pipelines)。
+
+必须与value, 一起用于变量值。
+
+```
+variables:
+  DEPLOY_ENVIRONMENT:
+    value: "staging"
+    description: "The deployment target. Change this variable to 'canary' or 'production' if needed."
+
+```
+
+### 30 when
+
+用于when配置作业运行的条件。如果未在作业中定义，则默认值为when: on_success.
+
+可能的输入：
+
+* on_success（默认）：仅在早期阶段的所有作业都成功或具有allow_failure: true.
+* manual[：仅在手动触发](https://docs.gitlab.com/ee/ci/jobs/job_control.html#create-a-job-that-must-be-run-manually)时运行作业。
+* always：无论早期阶段的作业状态如何，都运行作业。也可用于workflow:rules.
+* on_failure：仅当至少一个早期阶段的作业失败时才运行作业。
+* delayed：[将作业的执行延迟](https://docs.gitlab.com/ee/ci/jobs/job_control.html#run-a-job-after-a-delay) 指定的持续时间。
+* never: 不要运行作业。只能在[rules](https://docs.gitlab.com/ee/ci/yaml/index.html#rules)部分或中使用workflow: rules。
+
+```
+stages:
+  - build
+  - cleanup_build
+  - test
+  - deploy
+  - cleanup
+
+build_job:
+  stage: build
+  script:
+    - make build
+
+cleanup_build_job:
+  stage: cleanup_build
+  script:
+    - cleanup build when failed
+  when: on_failure
+
+test_job:
+  stage: test
+  script:
+    - make test
+
+deploy_job:
+  stage: deploy
+  script:
+    - make deploy
+  when: manual
+  environment: production
+
+cleanup_job:
+  stage: cleanup
+  script:
+    - cleanup after jobs
+  when: always
+
+```
+
+在此示例中，脚本：
+
+* cleanup_build_job仅在build_job失败时执行。
+* cleanup_job无论成功或失败，始终作为管道中的最后一步执行。
+* deploy_job在 GitLab UI 中手动运行时执行。
+附加细节：
+
+* 在[GitLab 13.5 及更高版本](https://gitlab.com/gitlab-org/gitlab/-/issues/201938)中，您可以when:manual在同一作业中使用[trigger](https://docs.gitlab.com/ee/ci/yaml/index.html#trigger). 在 GitLab 13.4 及更早版本中，将它们一起使用会导致错误jobs:#{job-name} when should be on_success, on_failure or always。
+* allow_failure更改为truewith的默认行为when: manual。但是，如果您使用when: manualwith [rules](https://docs.gitlab.com/ee/ci/yaml/index.html#rules)，则allow_failure默认为false.
+
 参考：
 
 [查看.gitlab-ci.yml文件](https://docs.gitlab.com/ee/ci/yaml/index.html)的完整语法。
