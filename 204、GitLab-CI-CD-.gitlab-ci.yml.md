@@ -1898,6 +1898,212 @@ job:
 
 如果您的软件不能使用file类型 CI/CD 变量，请设置file: false为将秘密值直接存储在变量中。
 
+## 24. services
+
+用于services指定要在其中运行脚本的附加 Docker 映像。该[services映像](https://docs.gitlab.com/ee/ci/services/index.html)链接到[image](https://docs.gitlab.com/ee/ci/yaml/index.html#image)关键字中指定的映像。
+
+### 24.1 service:pull_policy
+
+运行程序用于获取 Docker 映像的拉取策略。
+
+## 25. stage
+
+用于stage定义作业在哪个阶段运行。同一阶段的作业 [可以](https://docs.gitlab.com/ee/ci/yaml/index.html#stages)stage并行执行（请参阅其他详细信息）。
+
+如果stage未定义，则作业test默认使用阶段。
+
+```
+
+stages:
+  - build
+  - test
+  - deploy
+
+job1:
+  stage: build
+  script:
+    - echo "This job compiles code."
+
+job2:
+  stage: test
+  script:
+    - echo "This job tests the compiled code. It runs when the build stage completes."
+
+job3:
+  script:
+    - echo "This job also runs in the test stage".
+
+job4:
+  stage: deploy
+  script:
+    - echo "This job deploys the code. It runs when the test stage completes."
+  environment: production
+
+```
+
+### 25.1 stage: .pre
+
+使用.pre阶段使作业在管道开始时运行。.pre始终是管道中的第一阶段。用户定义的阶段在.pre. 您不必在 中.pre定义[stages](https://docs.gitlab.com/ee/ci/yaml/index.html#stages)。
+
+如果管道仅包含.preor.post阶段中的作业，则它不会运行。在不同的阶段必须至少有一项其他工作。
+
+### 25.2 stage: .post
+
+使用.post阶段使作业在管道末端运行。.post 始终是管道中的最后一个阶段。用户定义的阶段在.post. 您不必在 中.post定义[stages](https://docs.gitlab.com/ee/ci/yaml/index.html#stages)。
+
+如果管道仅包含.preor.post阶段中的作业，则它不会运行。在不同的阶段必须至少有一项其他工作。
+
+```
+stages:
+  - build
+  - test
+
+job1:
+  stage: build
+  script:
+    - echo "This job runs in the build stage."
+
+last-job:
+  stage: .post
+  script:
+    - echo "This job runs in the .post stage, after all other stages."
+
+job2:
+  stage: test
+  script:
+    - echo "This job runs in the test stage."
+
+```
+
+## 26. tags
+用于tags从项目可用的所有运行器列表中选择特定运行器。
+
+注册跑步者时，您可以指定跑步者的标签，例如ruby、postgres或development。要拿起并运行一项工作，必须为工作中列出的每个标签分配一个跑步者。
+
+```
+job:
+  tags:
+    - ruby
+    - postgres
+
+```
+## 27. timeout
+
+用于timeout为特定作业配置超时。如果作业运行时间超过超时，则作业失败。
+
+作业级超时可以长于[项目级超时](https://docs.gitlab.com/ee/ci/pipelines/settings.html#set-a-limit-for-how-long-jobs-can-run)。但不能超过[跑步者的超时时间](https://docs.gitlab.com/ee/ci/runners/configure_runners.html#set-maximum-job-timeout-for-a-runner)。
+
+```
+build:
+  script: build.sh
+  timeout: 3 hours 30 minutes
+
+test:
+  script: rspec
+  timeout: 3h 30m
+
+```
+
+## 28. trigger
+
+用于trigger声明作业是“触发作业”，它启动 [下游管道](https://docs.gitlab.com/ee/ci/pipelines/downstream_pipelines.html)，该管道是：
+
+* [多项目管道](https://docs.gitlab.com/ee/ci/pipelines/downstream_pipelines.html#multi-project-pipelines)。
+* [一个子管道](https://docs.gitlab.com/ee/ci/pipelines/downstream_pipelines.html#parent-child-pipelines)。
+触发作业只能使用一组有限的 GitLab CI/CD 配置关键字。可用于触发作业的关键字是：
+
+* [trigger](https://docs.gitlab.com/ee/ci/yaml/index.html#trigger).
+* [stage](https://docs.gitlab.com/ee/ci/yaml/index.html#stage).
+* [allow_failure](https://docs.gitlab.com/ee/ci/yaml/index.html#allow_failure).
+* [rules](https://docs.gitlab.com/ee/ci/yaml/index.html#rules).
+* [only和except](https://docs.gitlab.com/ee/ci/yaml/index.html#only--except)。
+* [when](https://docs.gitlab.com/ee/ci/yaml/index.html#when)（仅具有 、 或 的on_success值on_failure）always。
+* [extends](https://docs.gitlab.com/ee/ci/yaml/index.html#extends).
+* [needs](https://docs.gitlab.com/ee/ci/yaml/index.html#needs)，但不是[needs:project](https://docs.gitlab.com/ee/ci/yaml/index.html#needsproject)。
+
+```
+trigger-multi-project-pipeline:
+  trigger: my-group/my-project
+
+```
+
+### 28.1 trigger:include
+
+用于trigger:include声明作业是启动 [子管道](https://docs.gitlab.com/ee/ci/pipelines/downstream_pipelines.html#parent-child-pipelines)的“触发作业” 。
+
+用于trigger:include:artifact触发[动态子管道](https://docs.gitlab.com/ee/ci/pipelines/downstream_pipelines.html#dynamic-child-pipelines)。
+
+```
+trigger-child-pipeline:
+  trigger:
+    include: path/to/child-pipeline.gitlab-ci.yml
+
+```
+
+### 28.2 trigger:project
+
+用于trigger:project声明作业是启动 [多项目管道](https://docs.gitlab.com/ee/ci/pipelines/downstream_pipelines.html#multi-project-pipelines)的“触发作业” 。
+
+默认情况下，多项目管道会触发默认分支。用于trigger:branch 指定不同的分支。
+
+```
+trigger-multi-project-pipeline:
+  trigger:
+    project: my-group/my-project
+
+```
+
+### 28.3 trigger:strategy
+
+用于trigger:strategy强制作业在标记为成功trigger之前等待下游管道完成。
+
+此行为与默认行为不同，默认行为是在创建下游管道后立即将trigger作业标记为 成功。
+
+此设置使您的管道执行线性而不是并行。
+
+```
+trigger_job:
+  trigger:
+    include: path/to/child-pipeline.yml
+    strategy: depend
+
+```
+
+###  28.4 trigger:forward
+
+用于trigger:forward指定要转发到下游管道的内容。您可以控制转发到[父子管道](https://docs.gitlab.com/ee/ci/pipelines/downstream_pipelines.html#parent-child-pipelines) 和[多项目管道的内容](https://docs.gitlab.com/ee/ci/pipelines/downstream_pipelines.html#multi-project-pipelines)。
+
+```
+variables: # default variables for each job
+  VAR: value
+
+# Default behavior:
+# - VAR is passed to the child
+# - MYVAR is not passed to the child
+child1:
+  trigger:
+    include: .child-pipeline.yml
+
+# Forward pipeline variables:
+# - VAR is passed to the child
+# - MYVAR is passed to the child
+child2:
+  trigger:
+    include: .child-pipeline.yml
+    forward:
+      pipeline_variables: true
+
+# Do not forward YAML variables:
+# - VAR is not passed to the child
+# - MYVAR is not passed to the child
+child3:
+  trigger:
+    include: .child-pipeline.yml
+    forward:
+      yaml_variables: false
+
+```
+
 参考：
 
 [查看.gitlab-ci.yml文件](https://docs.gitlab.com/ee/ci/yaml/index.html)的完整语法。
