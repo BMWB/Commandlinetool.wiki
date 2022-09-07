@@ -793,6 +793,190 @@ job1:
   coverage: '/Code coverage: \d+\.\d+/'
 ```
 
+## 7. dast_configuration
+
+使用dast_configuration关键字指定要在 CI/CD 配置中使用的站点配置文件和扫描程序配置文件。必须首先在项目中创建这两个配置文件。作业的阶段必须是dast。
+
+示例dast_configuration：
+
+```
+stages:
+  - build
+  - dast
+
+include:
+  - template: DAST.gitlab-ci.yml
+
+dast:
+  dast_configuration:
+    site_profile: "Example Co"
+    scanner_profile: "Quick Passive Test"
+
+``` 
+
+## 8. dependencies
+
+使用dependencies关键字定义要从中获取[工件](https://docs.gitlab.com/ee/ci/yaml/index.html#artifacts)的作业列表。您还可以设置一个作业以完全不下载任何工件。
+
+如果您不使用dependencies，则之前阶段的所有工件都将传递给每个作业。
+
+示例dependencies：
+
+```
+build osx:
+  stage: build
+  script: make build:osx
+  artifacts:
+    paths:
+      - binaries/
+
+build linux:
+  stage: build
+  script: make build:linux
+  artifacts:
+    paths:
+      - binaries/
+
+test osx:
+  stage: test
+  script: make test:osx
+  dependencies:
+    - build osx
+
+test linux:
+  stage: test
+  script: make test:linux
+  dependencies:
+    - build linux
+
+deploy:
+  stage: deploy
+  script: make deploy
+  environment: production
+
+``` 
+
+在此示例中，两个作业具有工件：build osx和build linux. 执行时，会在构建的上下文中下载并提取test osx来自的工件。build osx同样的事情也发生test linux在build linux.
+
+## 9. environment
+
+用于environment定义作业部署到的[环境](https://docs.gitlab.com/ee/ci/environments/index.html)。
+
+示例environment：
+
+```
+deploy to production:
+  stage: deploy
+  script: git push production HEAD:main
+  environment: production
+
+```
+### 9.1 environment:name
+为[环境](https://docs.gitlab.com/ee/ci/environments/index.html)设置名称。
+
+常见的环境名称是qa、staging和production，但您可以使用任何名称。
+
+示例environment:name：
+
+```
+deploy to production:
+  stage: deploy
+  script: git push production HEAD:main
+  environment:
+    name: production
+
+```
+
+### 9.2  environment:url
+为[环境](https://docs.gitlab.com/ee/ci/environments/index.html)设置 URL 。
+
+示例environment:url：
+
+```
+deploy to production:
+  stage: deploy
+  script: git push production HEAD:main
+  environment:
+    name: production
+    url: https://prod.example.com
+```
+附加细节：
+
+作业完成后，您可以通过选择合并请求、环境或部署页面中的按钮来访问 URL。
+
+### 9.3 environment:on_stop
+关闭（停止）环境可以使用on_stop定义的关键字来实现environment。它声明了一个运行以关闭环境的不同作业。
+
+### 9.4 environment:action
+使用action关键字指定作业与环境的交互方式。
+
+价值 | 描述
+-- | --
+start | 默认值。指示作业启动环境。部署是在作业开始后创建的。
+prepare | 表示作业只是准备环境。它不会触发部署。阅读有关准备环境的更多信息。
+stop | 指示作业停止部署。有关更多详细信息，请阅读停止环境。
+verify | 表示作业仅验证环境。它不会触发部署。阅读有关验证环境的更多信息。
+access | 表示作业仅访问环境。它不会触发部署。阅读有关访问环境的更多信息。
+
+### 9.5 environment:auto_stop_in
+关键字指定环境的auto_stop_in生命周期。当环境过期时，GitLab 会自动停止它。
+示例environment:auto_stop_in：
+
+```
+review_app:
+  script: deploy-review-app
+  environment:
+    name: review/$CI_COMMIT_REF_SLUG
+    auto_stop_in: 1 day
+```
+创建环境时review_app，环境的生命周期设置为1 day。每次部署评论应用程序时，该生命周期也会重置为1 day.
+
+
+### 9.6 environment:kubernetes
+使用kubernetes关键字将部署配置到 与您的项目关联的[Kubernetes 集群。](https://docs.gitlab.com/ee/user/infrastructure/clusters/index.html)
+
+示例environment:kubernetes：
+
+```
+deploy:
+  stage: deploy
+  script: make deploy-app
+  environment:
+    name: production
+    kubernetes:
+      namespace: production
+
+```
+
+### 9.7 environment:deployment_tier
+使用deployment_tier关键字指定部署环境的层。
+示例environment:deployment_tier：
+
+```
+deploy:
+  script: echo
+  environment:
+    name: customer-portal
+    deployment_tier: production
+
+```
+
+## 9.8 Dynamic environments
+使用 CI/CD[变量](https://docs.gitlab.com/ee/ci/variables/index.html)动态命名环境。
+例如：
+
+```
+deploy as review app:
+  stage: deploy
+  script: make deploy
+  environment:
+    name: review/$CI_COMMIT_REF_SLUG
+    url: https://$CI_ENVIRONMENT_SLUG.example.com/
+
+```
+
+该deploy as review app作业被标记为部署以动态创建review/$CI_COMMIT_REF_SLUG环境。$CI_COMMIT_REF_SLUG 是跑步者设置的[CI/CD 变量。](https://docs.gitlab.com/ee/ci/variables/index.html)该 $CI_ENVIRONMENT_SLUG变量基于环境名称，但适合包含在 URL 中。如果deploy as review app作业在名为 的分支中运行 pow，则可以使用类似的 URL 访问此环境https://review-pow.example.com/。
+
 参考：
 
 [查看.gitlab-ci.yml文件](https://docs.gitlab.com/ee/ci/yaml/index.html)的完整语法。
