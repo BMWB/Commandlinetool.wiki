@@ -1351,7 +1351,7 @@ upstream_bridge:
 
 ```
 
-### 15. only/except
+## 15. only/except
 
 > only并且except没有被积极开发。[rules](https://docs.gitlab.com/ee/ci/yaml/index.html#rules)是控制何时向管道添加作业的首选关键字。
 
@@ -1459,6 +1459,444 @@ pages:
 ```
 
 此示例将所有文件从项目的根目录移动到该public/目录。.public解决方法是因此不会cp在public/无限循环中复制到自身。
+
+## 17. parallel
+
+用于parallel在单个管道中并行运行作业多次。
+
+必须存在多个运行器，或者必须将单个运行器配置为同时运行多个作业。
+
+并行作业从job_name 1/N到依次命名job_name N/N。
+
+```
+test:
+  script: rspec
+  parallel: 5
+
+```
+### 17.1 parallel:matrix
+
+用于parallel:matrix在单个管道中并行运行多个作业，但每个作业实例具有不同的变量值。
+
+必须存在多个运行器，或者必须将单个运行器配置为同时运行多个作业。
+
+```
+deploystacks:
+  stage: deploy
+  script:
+    - bin/deploy
+  parallel:
+    matrix:
+      - PROVIDER: aws
+        STACK:
+          - monitoring
+          - app1
+          - app2
+      - PROVIDER: ovh
+        STACK: [monitoring, backup, app]
+      - PROVIDER: [gcp, vultr]
+        STACK: [data, processing]
+  environment: $PROVIDER/$STACK
+
+```
+
+## 18. release
+
+用于release创建[发布](https://docs.gitlab.com/ee/user/project/releases/index.html)。
+
+发布作业必须有权访问[release-cli](https://gitlab.com/gitlab-org/release-cli/-/tree/master/docs)，它必须位于$PATH.
+
+如果你使用[Docker executor](https://docs.gitlab.com/runner/executors/docker.html)，你可以使用 GitLab Container Registry 中的这个镜像：registry.gitlab.com/gitlab-org/release-cli:latest
+
+如果您使用[Shell 执行程序](https://docs.gitlab.com/runner/executors/shell.html)或类似程序， [请安装release-cli](https://docs.gitlab.com/ee/user/project/releases/release_cli.html)在注册运行程序的服务器上。
+
+```
+release_job:
+  stage: release
+  image: registry.gitlab.com/gitlab-org/release-cli:latest
+  rules:
+    - if: $CI_COMMIT_TAG                  # Run this job when a tag is created manually
+  script:
+    - echo "Running the release job."
+  release:
+    tag_name: $CI_COMMIT_TAG
+    name: 'Release $CI_COMMIT_TAG'
+    description: 'Release created using the release-cli.'
+```
+
+此示例创建一个版本：
+
+当你推送一个 Git 标签时。
+当您在 UI 中的Repository > Tags添加 Git 标记时。
+
+### 18.1 release:tag_name
+必需的。发布的 Git 标记。
+
+如果项目中尚不存在该标签，则在发布的同时创建该标签。新标签使用与管道关联的 SHA。
+
+示例release:tag_name：
+
+在项目中添加新标签时创建发布：
+
+使用$CI_COMMIT_TAGCI/CD 变量作为tag_name.
+使用[rules:if](https://docs.gitlab.com/ee/ci/yaml/index.html#rulesif)或[only: tags](https://docs.gitlab.com/ee/ci/yaml/index.html#onlyrefs--exceptrefs)将作业配置为仅对新标签运行。
+
+```
+job:
+  script: echo "Running the release job for the new tag."
+  release:
+    tag_name: $CI_COMMIT_TAG
+    description: 'Release description'
+  rules:
+    - if: $CI_COMMIT_TAG
+```
+要同时创建发布和新标签，您[rules](https://docs.gitlab.com/ee/ci/yaml/index.html#rules)或不[only](https://docs.gitlab.com/ee/ci/yaml/index.html#only--except) 应该将作业配置为仅针对新标签运行。语义版本控制示例：
+
+```
+job:
+  script: echo "Running the release job and creating a new tag."
+  release:
+    tag_name: ${MAJOR}_${MINOR}_${REVISION}
+    description: 'Release description'
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "schedule"
+
+```
+### 18.2 release:tag_message
+
+如果标签不存在，则新创建的标签将使用 指定的消息进行注释tag_message。如果省略，则会创建一个轻量级标签。
+
+```
+  release_job:
+    stage: release
+    release:
+      tag_name: $CI_COMMIT_TAG
+      description: 'Release description'
+      tag_message: 'Annotated tag message'
+
+```
+
+### 18.3 release:name
+发布名称。如果省略，则使用 的值填充它release: tag_name。
+
+```
+  release_job:
+    stage: release
+    release:
+      name: 'Release $CI_COMMIT_TAG'
+```
+### 18.4 release:description
+发布的详细描述。
+
+```
+job:
+  release:
+    tag_name: ${MAJOR}_${MINOR}_${REVISION}
+    description: './path/to/CHANGELOG.md'
+
+```
+### 18.5 elease:ref
+ref用于发布，如果尚不release: tag_name存在。
+
+
+### 18.6 release:milestones
+与发布相关联的每个里程碑的标题。
+
+### 18.7 release:released_at
+发布准备就绪的日期和时间。
+
+```
+released_at: '2021-03-15T08:00:00Z'
+
+```
+### 18.8 release:assets:links
+用于在发布release:assets:links中包含[资产链接](https://docs.gitlab.com/ee/user/project/releases/release_fields.html#release-assets)。
+
+```
+assets:
+  links:
+    - name: 'asset1'
+      url: 'https://example.com/assets/1'
+    - name: 'asset2'
+      url: 'https://example.com/assets/2'
+      filepath: '/pretty/url/1' # optional
+      link_type: 'other' # optional
+
+```
+
+## 19. resource_group
+
+用于resource_group创建[资源组](https://docs.gitlab.com/ee/ci/resource_groups/index.html)，以确保同一项目的不同管道之间的作业互斥。
+
+例如，如果属于同一资源组的多个作业同时排队，则只有一个作业启动。其他作业等到resource_group空闲为止。
+
+资源组的行为类似于其他编程语言中的信号量。
+
+您可以为每个环境定义多个资源组。例如，在部署到物理设备时，您可能有多个物理设备。每个设备都可以部署到，但在任何给定时间每个设备只能进行一次部署。
+
+示例resource_group：
+```
+deploy-to-production:
+  script: deploy
+  resource_group: production
+
+```
+在此示例deploy-to-production中，两个独立管道中的两个作业永远不能同时运行。因此，您可以确保不会在生产环境中发生并发部署。
+
+## 20. retry
+
+用于retry配置作业失败时重试的次数。如果未定义，则默认为0并且作业不会重试。
+
+当一个作业失败时，该作业最多被处理两次，直到它成功或达到最大重试次数。
+
+默认情况下，所有失败类型都会导致作业重试。用于[retry:when](https://docs.gitlab.com/ee/ci/yaml/index.html#retrywhen) 选择要重试的故障。
+
+```
+test:
+  script: rspec
+  retry: 2
+
+```
+
+### 20.1 retry:when
+
+使用retry:whenwithretry:max仅针对特定的失败案例重试作业。 retry:max是重试的最大次数，例如[retry](https://docs.gitlab.com/ee/ci/yaml/index.html#retry)，并且可以是 0，1，或2。
+
+可能的输入：
+
+单个故障类型，或一个或多个故障类型的数组：
+
+* always：重试任何失败（默认）。
+* unknown_failure: 失败原因未知时重试。
+* script_failure: 脚本失败时重试。
+* api_failure: 重试 API 失败。
+* stuck_or_timeout_failure：当作业卡住或超时时重试。
+* runner_system_failure：如果存在运行器系统故障（例如，作业设置失败），请重试。
+* runner_unsupported：如果运行器不受支持，请重试。
+* stale_schedule：如果无法执行延迟的作业，请重试。
+* job_execution_timeout：如果脚本超过为作业设置的最大执行时间，请重试。
+* archived_failure：如果作业已存档且无法运行，请重试。
+* unmet_prerequisites：如果作业未能完成必备任务，请重试。
+* scheduler_failure：如果调度程序未能将作业分配给运行器，则重试。
+* data_integrity_failure：如果检测到结构完整性问题，请重试。
+
+```
+test:
+  script: rspec
+  retry:
+    max: 2
+    when: runner_system_failure
+
+```
+
+## 21. rules
+
+用于rules在管道中包含或排除作业。
+
+规则在创建管道时进行评估，并按顺序评估， 直到第一次匹配。找到匹配项后，该作业将包含在管道中或从管道中排除，具体取决于配置。
+
+您不能在规则中使用作业脚本中创建的 dotenv 变量，因为在任何作业运行之前都会评估规则。
+
+rules替换[only/except](https://docs.gitlab.com/ee/ci/yaml/index.html#only--except)，并且它们不能在同一个工作中一起使用。如果您将一项作业配置为同时使用这两个关键字，GitLab 会返回key may not be used with rules错误。
+
+rules接受定义的规则数组：
+
+* if
+* changes
+* exists
+* allow_failure
+* variables
+* when
+您可以将多个关键字组合在一起以[形成复杂的规则](https://docs.gitlab.com/ee/ci/jobs/job_control.html#complex-rules)。
+
+作业被添加到管道中：
+
+如果if、changes或exists规则匹配并且还具有when: on_success（默认） when: delayed、 或when: always。
+如果达到的规则只有when: on_success, when: delayed, 或when: always.
+该作业未添加到管道中：
+
+如果没有规则匹配。
+如果规则匹配并且具有when: never.
+您可以使用[!reference标签](https://docs.gitlab.com/ee/ci/yaml/yaml_optimization.html#reference-tags) 在不同的作业中[重用rules配置。](https://docs.gitlab.com/ee/ci/jobs/job_control.html#reuse-rules-in-different-jobs)
+
+### 21.1 rules:if
+使用rules:if子句指定何时将作业添加到管道：
+
+* 如果if陈述为真，则将作业添加到管道中。
+* 如果if陈述为真，但与 结合使用when: never，则不要将作业添加到管道中。
+* 如果没有if陈述为真，请不要将作业添加到管道中。
+
+```
+job:
+  script: echo "Hello, Rules!"
+  rules:
+    - if: $CI_MERGE_REQUEST_SOURCE_BRANCH_NAME =~ /^feature/ && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME != $CI_DEFAULT_BRANCH
+      when: never
+    - if: $CI_MERGE_REQUEST_SOURCE_BRANCH_NAME =~ /^feature/
+      when: manual
+      allow_failure: true
+    - if: $CI_MERGE_REQUEST_SOURCE_BRANCH_NAME
+
+```
+
+### 21.2 rules:changes
+
+用于rules:changes通过检查对特定文件的更改来指定何时将作业添加到管道。
+```
+docker build:
+  script: docker build -t my-image:$CI_COMMIT_REF_SLUG .
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      changes:
+        - Dockerfile
+      when: manual
+      allow_failure: true
+
+```
+
+* 如果管道是合并请求管道，请检查Dockerfile更改。
+* 如果Dockerfile已更改，请将作业作为手动作业添加到管道中，即使未触发作业，管道也会继续运行 ( allow_failure: true)。
+* 如果Dockerfile未更改，则不要将作业添加到任何管道（与 相同when: never）。
+* [rules:changes:paths](https://docs.gitlab.com/ee/ci/yaml/index.html#ruleschangespaths)rules:changes与没有任何子项相同。
+
+### 21.3 rules:changes:paths
+
+用于rules:changes指定仅在更改特定文件时将作业添加到管道中，并用于rules:changes:paths指定文件。
+
+rules:changes:paths[rules:changes](https://docs.gitlab.com/ee/ci/yaml/index.html#ruleschanges)与不使用任何子项相同。所有其他详细信息和相关主题都是相同的。
+
+```
+docker-build-1:
+  script: docker build -t my-image:$CI_COMMIT_REF_SLUG .
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      changes:
+        - Dockerfile
+
+docker-build-2:
+  script: docker build -t my-image:$CI_COMMIT_REF_SLUG .
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      changes:
+        paths:
+          - Dockerfile
+
+```
+
+### 21.4 rules:changes:compare_to
+
+用于rules:changes:compare_to指定对 . 下列出的文件的更改与哪个 ref 进行比较[rules:changes:paths](https://docs.gitlab.com/ee/ci/yaml/index.html#ruleschangespaths)。
+
+```
+docker build:
+  script: docker build -t my-image:$CI_COMMIT_REF_SLUG .
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      changes:
+        paths:
+          - Dockerfile
+        compare_to: 'refs/heads/branch1'
+
+```
+
+### 21.5 rules:exists
+
+用于exists在存储库中存在某些文件时运行作业。
+
+```
+job:
+  script: docker build -t my-image:$CI_COMMIT_REF_SLUG .
+  rules:
+    - exists:
+        - Dockerfile
+
+```
+
+### 21.6 rules:allow_failure
+
+使用[allow_failure: true](https://docs.gitlab.com/ee/ci/yaml/index.html#allow_failure)inrules允许作业在不停止管道的情况下失败。
+
+您也可以使用allow_failure: true手动作业。管道继续运行，无需等待手动作业的结果。allow_failure: false 与when: manualin 规则结合使用会导致管道在继续之前等待手动作业运行。
+
+```
+job:
+  script: echo "Hello, Rules!"
+  rules:
+    - if: $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == $CI_DEFAULT_BRANCH
+      when: manual
+      allow_failure: true
+
+```
+
+### 21.7 rules:variables
+
+用于[variables](https://docs.gitlab.com/ee/ci/yaml/index.html#variables)为rules特定条件定义变量。
+
+```
+job:
+  variables:
+    DEPLOY_VARIABLE: "default-deploy"
+  rules:
+    - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
+      variables:                              # Override DEPLOY_VARIABLE defined
+        DEPLOY_VARIABLE: "deploy-production"  # at the job level.
+    - if: $CI_COMMIT_REF_NAME =~ /feature/
+      variables:
+        IS_A_FEATURE: "true"                  # Define a new variable.
+  script:
+    - echo "Run script with $DEPLOY_VARIABLE as an argument"
+    - echo "Run another script if $IS_A_FEATURE exists"
+
+```
+
+## 22. script
+
+用于script指定运行器要执行的命令。
+
+除[触发作业](https://docs.gitlab.com/ee/ci/yaml/index.html#trigger)外的所有作业都需要script关键字。
+
+```
+
+job1:
+  script: "bundle exec rspec"
+
+job2:
+  script:
+    - uname -a
+    - bundle exec rspec
+```
+
+## 23. secrets
+
+用于secrets指定[CI/CD 机密](https://docs.gitlab.com/ee/ci/secrets/index.html)以：
+
+从外部机密提供程序中检索。
+在作业中作为[CI/CD 变量](https://docs.gitlab.com/ee/ci/variables/index.html)提供 （默认[file类型](https://docs.gitlab.com/ee/ci/variables/index.html#cicd-variable-types)）。
+此关键字必须与 一起使用secrets:vault。
+
+### 23.1 secrets:vault
+
+用于secrets:vault指定[HashiCorp Vault](https://www.vaultproject.io/)提供的机密。
+
+```
+job:
+  secrets:
+    DATABASE_PASSWORD:  # Store the path to the secret in this CI/CD variable
+      vault:  # Translates to secret: `ops/data/production/db`, field: `password`
+        engine:
+          name: kv-v2
+          path: ops
+        path: production/db
+        field: password
+```
+
+### 23.2 secrets:file
+
+用于secrets:file配置要存储为 CI/CD 变量[file或variable类型 CI/CD 变量的密钥](https://docs.gitlab.com/ee/ci/variables/index.html#cicd-variable-types)
+
+默认情况下，秘密作为file类型 CI/CD 变量传递给作业。密钥的值存储在文件中，变量包含文件的路径。
+
+如果您的软件不能使用file类型 CI/CD 变量，请设置file: false为将秘密值直接存储在变量中。
 
 参考：
 
