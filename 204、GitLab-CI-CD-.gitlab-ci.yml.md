@@ -612,7 +612,7 @@ job:
     when: on_failure
 ``` 
 
-### 3.10 before_script
+## 4. before_script
 
 用于定义应在每个作业的命令之前但在[工件](https://docs.gitlab.com/ee/ci/yaml/index.html#artifacts)恢复之后before_script运行的命令数组 。script
 
@@ -626,13 +626,13 @@ job:
     - echo "This command executes after the job's 'before_script' commands."
 ```
  
-### 3.11 cache
+## 5. cache
 
 用于cache指定要在作业之间缓存的文件和目录列表。您只能使用本地工作副本中的路径。
 
 缓存在管道和作业之间共享。[缓存在工件](https://docs.gitlab.com/ee/ci/yaml/index.html#artifacts)之前恢复。
 
-### 3.12 cache:paths
+### 5.1 cache:paths
 
 使用cache:paths关键字选择要缓存的文件或目录。
 
@@ -651,7 +651,7 @@ rspec:
       - .config
 ```
 
-### 3.13 cache:key
+### 5.2 cache:key
 
 使用cache:key关键字给每个缓存一个唯一的标识键。所有使用相同缓存键的作业都使用相同的缓存，包括在不同的管道中。
 
@@ -670,7 +670,7 @@ cache-job:
       - binaries/
 ```
 
-### 3.14 cache:key:files
+### 5.3 cache:key:files
 
 当一个或两个特定文件更改时，使用cache:key:files关键字生成新密钥。cache:key:files允许您重用一些缓存，并减少重建它们的频率，从而加快后续管道运行。
 示例cache:key:files：
@@ -691,7 +691,7 @@ cache-job:
 
 此示例为 Ruby 和 Node.js 依赖项创建缓存。Gemfile.lock缓存与和package.json文件的当前版本相关联。当其中一个文件发生更改时，将计算一个新的缓存键并创建一个新的缓存。任何将来运行的作业都使用相同的缓存Gemfile.lock并package.json使用cache:key:files 新的缓存，而不是重建依赖项。
 
-### 3.15 cache:key:prefix
+### 5.4 cache:key:prefix
 
 用于cache:key:prefix将前缀与为 计算的 SHA 组合[cache:key:files](https://docs.gitlab.com/ee/ci/yaml/index.html#cachekeyfiles)。
 
@@ -712,6 +712,86 @@ rspec:
 ```
 例如，添加prefixof$CI_JOB_NAME会使键看起来像rspec-feef9576d21ee9b6a32e30c5c79d0a0ceb68d1e5。如果分支发生更改Gemfile.lock，则该分支具有新的 SHA 校验和cache:key:files。生成一个新的缓存键，并为该键创建一个新的缓存。如果Gemfile.lock 未找到，则将前缀添加到default，因此示例中的键为rspec-default。
 
+### 5.5 cache:untracked
+
+用于untracked: true缓存 Git 存储库中未跟踪的所有文件：
+
+示例cache:untracked：
+
+```
+rspec:
+  script: test
+  cache:
+    untracked: true
+```
+### 5.6 cache:when
+
+用于cache:when根据作业的状态定义何时保存缓存。
+
+必须与 一起使用cache: path，否则不会缓存任何内容。
+
+示例cache:when：
+```
+rspec:
+  script: rspec
+  cache:
+    paths:
+      - rspec/
+    when: 'always'
+
+```
+
+### 5.7 cache:policy
+
+要更改缓存的上传和下载行为，请使用cache:policy关键字。默认情况下，作业在作业开始时下载缓存，并在作业结束时将更改上传到缓存。此缓存样式是pull-push策略（默认）。
+
+要将作业设置为仅在作业开始时下载缓存，但在作业完成时从不上传更改，请使用cache:policy:pull.
+
+要将作业设置为仅在作业完成时上传缓存，但在作业开始时从不下载缓存，请使用cache:policy:push.
+
+pull当您有许多并行执行的作业使用相同的缓存时，请使用该策略。此策略可加快作业执行并减少缓存服务器上的负载。您可以使用具有push策略的作业来构建缓存。
+
+必须与 一起使用cache: path，否则不会缓存任何内容。
+
+示例cache:policy： 
+ 
+```
+prepare-dependencies-job:
+  stage: build
+  cache:
+    key: gems
+    paths:
+      - vendor/bundle
+    policy: push
+  script:
+    - echo "This job only downloads dependencies and builds the cache."
+    - echo "Downloading dependencies..."
+
+faster-test-job:
+  stage: test
+  cache:
+    key: gems
+    paths:
+      - vendor/bundle
+    policy: pull
+  script:
+    - echo "This job script uses the cache, but does not update it."
+    - echo "Running tests..."
+
+```
+
+## 6. coverage
+
+coverage与自定义正则表达式一起使用来配置如何从作业输出中提取代码覆盖率。如果作业输出中至少有一行与正则表达式匹配，则覆盖率将显示在 UI 中。
+
+为了从匹配中提取代码覆盖率值，GitLab 使用这个较小的正则表达式：\d+(\.\d+)?.
+
+示例coverage：
+```
+job1:
+  script: rspec
+  coverage: '/Code coverage: \d+\.\d+/'
+```
 
 参考：
 
