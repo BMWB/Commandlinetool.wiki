@@ -2,7 +2,9 @@
 
 ![bs_search](https://user-images.githubusercontent.com/17972497/188878506-a39fdf07-515d-497d-8466-eb2afaa0f846.png)
 
-## Architectures (ARCHS)
+## Architectures(架构配置)
+
+### Architectures (ARCHS)
 
 将为其构建产品的体系结构列表。这通常设置为平台提供的预定义构建设置。如果指定了多个架构，则会生成通用二进制文件。
 
@@ -16,6 +18,56 @@
     ARCHS_STANDARD_INCLUDING_64_BIT = arm64 armv7
     ARCHS_UNIVERSAL_IPHONE_OS = armv7 arm64
 ```
+
+### Additional SDKs (ADDITIONAL_SDKS)
+
+任何稀疏 SDK 的位置，应分层在Base SDK (SDKROOT)指定的位置之上。如果列出了多个 SDK，则第一个具有最高优先级。此设置中指定的每个 SDK 都应该是“稀疏”SDK，例如，不是整个 macOS 版本的 SDK。
+
+
+### Base SDK (SDKROOT)
+
+构建期间使用的基础 SDK 的名称或路径。该产品将根据位于指定 SDK 中的头文件和库构建。此路径将添加到所有搜索路径，并将通过环境传递给编译器和链接器。可以在附加 SDK (ADDITIONAL_SDKS)设置中指定附加 SDK。
+
+例子：
+```
+SDKROOT = /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS15.5.sdk
+
+```
+
+
+### Build Active Architecture Only (ONLY_ACTIVE_ARCH)
+
+如果启用，则仅构建活动架构。
+
+如果为Yes，则仅编译当前指定Device的ARM处理器指令集。 当未指定特定设备（例如"Generic Device"运行目标）或者设置为No进行编译时，将编译"Valid Architectures"与"Architectures"交集的内容。
+
+例子：
+```
+ONLY_ACTIVE_ARCH = NO
+```
+
+
+### Supported Platforms (SUPPORTED_PLATFORMS)
+
+可以使用基础 SDK 的受支持平台列表。如果可以使用不同的 SDK 为多个平台构建产品，则使用此设置。
+
+例子:
+
+```
+ SUPPORTED_PLATFORMS = iphonesimulator iphoneos
+```
+
+
+### Valid Architectures (VALID_ARCHS)
+
+实际应该为其构建目标的架构的空格分隔列表。对于每个目标，这与Architectures (ARCHS)中指定的列表相交，并构建结果集。这允许个别目标选择退出特定架构的构建。如果生成的架构集为空，则不会生成可执行文件。
+
+例子：
+```
+VALID_ARCHS = arm64 x86_64
+
+```
+
 
 ##  查看 Build Settings 信息
 
