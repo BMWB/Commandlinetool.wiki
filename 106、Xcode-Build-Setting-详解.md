@@ -670,6 +670,37 @@ LD_RUNPATH_SEARCH_PATHS = /usr/lib/swift  '@executable_path/Frameworks' '@loader
 激活此设置将导致链接器将映射文件写入磁盘，其中详细说明了输出图像中的所有符号及其地址。映射文件的路径由链接映射文件的路径 (LD_MAP_FILE_PATH)设置定义。
 
 
+# 9 Localization(本地化配置)
+
+### 9.1 Localized String Macro Names (LOCALIZED_STRING_MACRO_NAMES)
+
+用于在源代码中生成本地化字符串的类似 NSLocalizedString 的宏或函数的基本名称。始终考虑 NSLocalizedString 和 CFLocalizedString 的默认基本名称，即使此设置为空。
+
+### 9.2 Localized String Swift UI Support	(LOCALIZED_STRING_SWIFTUI_SUPPORT)
+
+当启用时，从Swift UI传递给Text()初始化器的文本字符串将在本地化导出期间提取。
+
+```
+LOCALIZED_STRING_SWIFTUI_SUPPORT = YES
+```
+
+# 10、Packaging(打包配置)
+
+### 10.1 Convert Copied Files (APPLY_RULES_IN_COPY_FILES)
+
+默认情况下，使用 Copy Files 构建阶段复制的文件保持不变。将此设置为TRUE会导致属性列表文件 ( ) 和字符串文件按照属性列表输出编码 (PLIST_FILE_OUTPUT_FORMAT)和字符串文件输出编码 (STRINGS_FILE_OUTPUT_ENCODING).plist的指定进行转换。
+
+```
+APPLY_RULES_IN_COPY_FILES = NO
+```
+
+### 10.2 Create Info.plist Section in Binary (CREATE_INFOPLIST_SECTION_IN_BINARY)
+
+启用此设置将在产品的链接二进制文件中创建一个部分，其中包含Info.plist目标的已处理文件。此设置仅适用于命令行工具目标。
+
+```
+CREATE_INFOPLIST_SECTION_IN_BINARY = NO
+```
 
 #  查看 Build Settings 信息
 
