@@ -2,7 +2,7 @@
 
 ![bs_search](https://user-images.githubusercontent.com/17972497/188878506-a39fdf07-515d-497d-8466-eb2afaa0f846.png)
 
-## Architectures(架构配置)
+# Architectures(架构配置)
 
 ### Architectures (ARCHS)
 
@@ -68,7 +68,7 @@ VALID_ARCHS = arm64 x86_64
 
 ```
 
-## Assets(按需加载资源配置)
+# Assets(按需加载资源配置)
 
 ### Asset Pack Manifest URL Prefix (ASSET_PACK_MANIFEST_URL_PREFIX)
 
@@ -136,7 +136,7 @@ SHARED_PRECOMPS_DIR = /Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP
 
 ```
 
-## Build Options(编译配置)
+# Build Options(编译配置)
 
 ### Always Embed Swift Standard Libraries	(ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES)
 
@@ -243,9 +243,7 @@ EXCLUDED_SOURCE_FILE_NAMES = FLEX*
 
 ```
 GENERATE_PROFILING_CODE = NO
-
 ```
-
 ### Included Source File Names	(INCLUDED_SOURCE_FILE_NAMES)
 
 模式列表（由fnmatch(3)定义）指定在目标构建阶段处理文件时显式包括的源文件的名称。 仅当与“排除的源文件名”（EXCLUDED_SOURCE_FILE_NAMES）结合使用时，此设置才有用，并且可用于定义复杂的过滤器，应针对该过滤器来构建阶段中的文件以响应其他构建设置。
@@ -303,7 +301,7 @@ VALIDATE_WORKSPACE = NO
 
 在工作空间验证器中要禁止使用过时警告和缺少框架错误的框架名称列表。
 
-## Deployment(部署配置)
+# Deployment(部署配置)
 
 ### Additional Strip Flags (STRIPFLAGS)
 
@@ -325,7 +323,36 @@ ALTERNATE_OWNER = admin
 
 ```
 
-##  查看 Build Settings 信息
+### Alternate Install Permissions (ALTERNATE_MODE)
+
+用于备用权限文件 (ALTERNATE_PERMISSIONS_FILES)设置下列出的文件的权限。
+```
+ALTERNATE_MODE = u+w,go-w,a+rX
+
+```
+
+### Alternate Permissions Files (ALTERNATE_PERMISSIONS_FILES)
+
+应用了备用所有者、组和权限的文件列表。
+
+### Deployment Location (DEPLOYMENT_LOCATION)
+
+如果启用，除了已构建产品文件夹之外，构建产品将放置在其安装位置。
+
+```
+DEPLOYMENT_LOCATION = NO
+```
+### Deployment Postprocessing (DEPLOYMENT_POSTPROCESSING)
+
+如果启用，则表示应剥离二进制文件并将文件模式、所有者和组信息设置为标准值。
+
+```
+DEPLOYMENT_POSTPROCESSING = NO
+```
+
+
+
+#  查看 Build Settings 信息
 
 ```
 xcodebuild -project App/App.xcodeproj -showBuildSettings -destination "generic/platform=iOS"
