@@ -702,6 +702,190 @@ APPLY_RULES_IN_COPY_FILES = NO
 CREATE_INFOPLIST_SECTION_IN_BINARY = NO
 ```
 
+### 10.3 Defines Module (DEFINES_MODULE)
+
+如果启用，产品将被视为定义了自己的模块。这可以在适当的时候自动生成 LLVM 模块映射文件，并允许将产品作为模块导入。
+
+```
+DEFINES_MODULE = YES
+```
+### 10.4 Don't Force Info.plist Generation	(DONT_GENERATE_INFOPLIST_FILE)
+
+如果启用，不要自动生成Info。当Info. plist文件用于包装产品时。plist文件(INFOPLIST_FILE)构建设置为空。
+
+```
+DONT_GENERATE_INFOPLIST_FILE = NO
+```
+
+### 10.5 Executable Extension (EXECUTABLE_EXTENSION)
+
+这是用于目标生成的可执行产品的扩展名，具有基于产品类型的默认值。
+
+### 10.6 Executable Prefix (EXECUTABLE_PREFIX)
+
+用于目标生成的可执行产品的前缀，具有基于产品类型的默认值。
+
+### 10.7 Expand Build Settings in Info.plist File (INFOPLIST_EXPAND_BUILD_SETTINGS)
+
+展开Info.plist文件中的构建设置。
+
+```
+INFOPLIST_EXPAND_BUILD_SETTINGS = YES
+```
+
+### Force Package Info Generation 
+>GENERATE_PKGINFO_FILE
+
+即使不需要此文件，也强制将PkgInfo文件写入包装的产品。
+
+```
+GENERATE_PKGINFO_FILE = YES
+```
+
+### Framework Version 
+>FRAMEWORK_VERSION
+
+框架包通过将内容放在版本文件夹的子文件夹中进行版本控制，该文件夹具有指向当前版本及其内容的链接。
+
+```
+FRAMEWORK_VERSION = A
+```
+
+### Info.plist File 
+>INFOPLIST_FILE 
+
+包含Info.plist包使用的信息的属性列表文件的项目相对路径。有关信息属性列表文件的详细信息，请参阅运行时配置指南中的信息属性列表文件。
+
+```
+INFOPLIST_FILE = ManagerZP/Info.plist
+```
+
+### Info.plist Other Preprocessor Flags 
+>INFOPLIST_OTHER_PREPROCESSOR_FLAGS 
+
+预处理Info.plist文件时传递给 C 预处理器的其他标志。
+
+### Info.plist Output Encoding 
+>INFOPLIST_OUTPUT_FORMAT 
+
+指定输出的输出编码Info.plist。输出编码可以是binary或XML。默认情况下，输出编码将与输入保持不变。
+
+```
+INFOPLIST_OUTPUT_FORMAT = binary
+```
+
+### Info.plist Preprocessor Definitions 
+>INFOPLIST_PREPROCESSOR_DEFINITIONS 
+
+foo格式为或的预处理器宏的空格分隔列表foo=bar。Info.plist预处理文件时使用这些宏。
+
+### Info.plist Preprocessor Prefix File 
+>INFOPLIST_PREFIX_HEADER 
+
+预处理文件时隐式包含给定Info.plist文件。给定的路径应该是项目相对路径或绝对路径。
+
+### Module Map File 
+>MODULEMAP_FILE 
+
+这是 LLVM 模块映射文件的项目相对路径，该文件定义了编译器的模块结构。如果为空，则会在启用定义模块 (DEFINES_MODULE)时为相应的产品自动生成。
+
+###  Preprocess Info.plist File 
+>INFOPLIST_PREPROCESS 
+
+Info.plist使用 C 预处理器预处理文件。
+
+```
+INFOPLIST_PREPROCESS = NO
+```
+### Preserve HFS Data 
+>COPYING_PRESERVES_HFS_DATA 
+导致资源复制以保留资源分叉和 Finder 信息。
+
+```
+COPYING_PRESERVES_HFS_DATA = NO
+```
+
+### Private Headers Folder Path 
+>PRIVATE_HEADERS_FOLDER_PATH 
+
+在构建期间将私有标头复制到的位置，相对于构建的产品文件夹。
+```
+PRIVATE_HEADERS_FOLDER_PATH = ManagerZP.app/PrivateHeaders
+```
+
+### Private Module Map File 
+>MODULEMAP_PRIVATE_FILE 
+
+这是 LLVM 模块映射文件的项目相对路径，该文件定义了私有标头的模块结构。
+
+###  Process Header Files 
+>APPLY_RULES_IN_COPY_HEADERS 
+
+```
+APPLY_RULES_IN_COPY_HEADERS = NO
+```
+
+### Product Bundle Identifier 
+>PRODUCT_BUNDLE_IDENTIFIER 
+
+唯一标识捆绑包的字符串。该字符串应为反向 DNS 格式，仅使用字母数字字符 ( A-Z, a-z, 0-9)、点 ( .) 和连字符 ( -)。此值用作已构建捆绑包CFBundleIdentifier中的值。Info.plist
+
+```
+PRODUCT_BUNDLE_IDENTIFIER = com.company.title
+```
+
+### Product Module Name 
+>PRODUCT_MODULE_NAME 
+
+用于为此目标构建的源代码模块的名称，并将用于在实现源文件中导入模块。必须是有效的标识符。
+
+```
+PRODUCT_MODULE_NAME = ManagerZP
+```
+### Product Name 
+>PRODUCT_NAME 
+
+这是目标生成的产品的基本名称。
+
+```
+PRODUCT_NAME = ManagerZP
+```
+
+### Property List Output Encoding 
+>PLIST_FILE_OUTPUT_FORMAT 
+
+指定属性列表文件的输出编码 ( .plist)。输出编码可以是binary或XML。默认情况下，输出编码将与输入保持不变。
+
+```
+PLIST_FILE_OUTPUT_FORMAT = binary
+```
+
+### Public Headers Folder Path 
+>PUBLIC_HEADERS_FOLDER_PATH 
+
+在构建期间将公共标头复制到的位置，相对于构建的产品文件夹。
+
+```
+PUBLIC_HEADERS_FOLDER_PATH = ManagerZP.app/Headers
+```
+
+### Strings File Output Encoding 
+>STRINGS_FILE_OUTPUT_ENCODING 
+
+指定要用于字符串文件的编码（默认情况下，输出编码将是 16 位 Unicode）。该值可以是NSStringEncoding，例如由 识别的数值之一NSString，也可以是由 理解的 IANA 字符集名称CFString。如果文件无法转换为指定的编码，操作将失败。
+
+```
+STRINGS_FILE_OUTPUT_ENCODING = binary
+```
+
+### Wrapper Extension 
+>WRAPPER_EXTENSION 
+
+用于产品包装器的扩展，具有基于产品类型的默认值。
+
+```
+WRAPPER_EXTENSION = app
+```
 #  查看 Build Settings 信息
 
 ```
@@ -1054,7 +1238,7 @@ Build settings for action build and target ManagerZP:
     PRECOMP_DESTINATION_DIR = /Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Intermediates.noindex/ManagerZP.build/Release-iphoneos/ManagerZP.build/PrefixHeaders
     PRESERVE_DEAD_CODE_INITS_AND_TERMS = NO
     PRIVATE_HEADERS_FOLDER_PATH = ManagerZP.app/PrivateHeaders
-    PRODUCT_BUNDLE_IDENTIFIER = com.kanzhun.shopzp
+    PRODUCT_BUNDLE_IDENTIFIER = com.company.title
     PRODUCT_BUNDLE_PACKAGE_TYPE = APPL
     PRODUCT_MODULE_NAME = ManagerZP
     PRODUCT_NAME = ManagerZP
