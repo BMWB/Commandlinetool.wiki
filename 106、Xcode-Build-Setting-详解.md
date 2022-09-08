@@ -464,6 +464,22 @@ COPY_HEADERS_RUN_UNIFDEF = NO
 unifdef(1)指定调用该工具以复制标头时要传递的标志。除非启用在产品标题上运行 unifdef (COPY_HEADERS_RUN_UNIFDEF)，否则此设置无效。
 
 
+# Kernel Module(核心模块配置)
+
+### Module Identifier (MODULE_NAME)
+这是生成的存根中列出的内核模块的标识符。这仅在构建内核扩展时使用。
+
+### Module Start Routine (MODULE_START)
+这定义了内核模块启动例程的名称。这仅在构建内核扩展时使用。
+
+### Module Stop Routine (MODULE_STOP)
+
+这定义了内核模块停止例程的名称。这仅在构建内核扩展时使用。
+
+### Module Version (MODULE_VERSION)
+
+这是生成的存根中列出的内核模块的版本。这仅在构建内核扩展时使用
+
 #  查看 Build Settings 信息
 
 ```
