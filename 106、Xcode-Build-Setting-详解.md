@@ -350,6 +350,105 @@ DEPLOYMENT_LOCATION = NO
 DEPLOYMENT_POSTPROCESSING = NO
 ```
 
+### Install Group (INSTALL_GROUP)
+
+组名称或gid已安装产品。
+
+```
+INSTALL_GROUP = staff
+
+```
+
+### Install Owner (INSTALL_OWNER)
+
+所有者名称或uid已安装产品的名称。
+
+```
+INSTALL_OWNER = admin
+```
+
+### Install Permissions (INSTALL_MODE_FLAG)
+
+用于已安装产品文件的权限。
+
+```
+INSTALL_MODE_FLAG = u+w,go-w,a+rX
+
+```
+
+### Installation Build Products Location (DSTROOT)
+
+执行安装构建时所有产品将植根的路径。例如，要在系统上正确安装您的产品，请将此路径设置为/. 默认为/tmp/$(PROJECT_NAME).dst防止测试安装构建意外覆盖最终安装路径中的有效和需要的数据。
+
+通常，此路径不是针对每个目标设置的，而是在执行xcodebuild install. 在特殊情况下也可以在构建配置中设置。
+
+```
+DSTROOT = /tmp/ManagerZP.dst
+
+```
+
+### Installation Directory (INSTALL_PATH)
+
+安装构建产品的目录。此路径由Installation Build Products Location (DSTROOT) 前置。
+
+```
+INSTALL_PATH = /Applications
+```
+
+### Resources Targeted Device Family (RESOURCES_TARGETED_DEVICE_FAMILY)
+
+当资源复制需要与默认目标设备不同时，覆盖目标设备系列 (TARGETED_DEVICE_FAMILY) 。
+
+### Skip Install (SKIP_INSTALL)
+
+如果启用，即使部署位置处于活动状态，也不要安装构建的产品。
+
+```
+SKIP_INSTALL = NO
+```
+
+### Strip Debug Symbols During Copy (COPY_PHASE_STRIP)
+
+指定在构建期间复制的二进制文件（例如在 Copy Bundle Resources 或 Copy Files 构建阶段）是否应去除调试符号。它不会导致目标的链接产品被剥离 - 为此使用剥离链接产品 (STRIP_INSTALLED_PRODUCT)。
+
+```
+COPY_PHASE_STRIP = NO
+```
+
+### Strip Linked Product (STRIP_INSTALLED_PRODUCT)
+
+如果启用，则在执行部署后处理时，构建的链接产品将被去除符号。
+
+```
+ STRIP_INSTALLED_PRODUCT = YES
+```
+
+### Strip Style (STRIP_STYLE)
+
+要在构建的链接产品上执行的符号剥离级别。默认值由目标的产品类型定义。
+
+* 所有符号：完全剥离二进制文件，删除符号表和重定位信息。all, -s
+* 非全局符号：去除非全局符号，但保存外部符号。non-global, -x
+* 调试符号：去除调试符号，但保存局部和全局符号。debugging, -S
+
+```
+STRIP_STYLE = all
+```
+
+### Strip Swift Symbols (STRIP_SWIFT_SYMBOLS)
+
+调整由 STRIP_STYLE 设置指定的符号剥离级别，以便在剥离构建的链接产品时，将删除所有 Swift 符号。
+```
+STRIP_SWIFT_SYMBOLS = YES
+```
+### Targeted Device Family (TARGETED_DEVICE_FAMILY)
+
+UIDeviceFamily构建系统使用选定的设备为它添加到目标Info.plist文件的键设置正确的值。这也将 --target-device 标志驱动到 actool，它确定在 iOS 平台的目录编译期间选择的惯用语。
+
+```
+TARGETED_DEVICE_FAMILY = 1
+```
+
 
 
 #  查看 Build Settings 信息
