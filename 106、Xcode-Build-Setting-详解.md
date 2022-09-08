@@ -2,6 +2,15 @@
 
 ![bs_search](https://user-images.githubusercontent.com/17972497/188878506-a39fdf07-515d-497d-8466-eb2afaa0f846.png)
 
+###  查看 Build Settings 信息
+
+```
+xcodebuild -project App/App.xcodeproj -showBuildSettings -destination "generic/platform=iOS"
+
+```
+
+输出了从命令行对 Project 执行 Build 操作所使用的 Build Settings 信息。
+
 # 1、Architectures(架构配置)
 
 ### 1.1 Architectures 
@@ -1069,519 +1078,77 @@ USE_HEADERMAP = YES
 
 这是编译 C、Objective-C、C++ 或 Objective-C++ 时编译器搜索包含或导入的用户头文件（引号中列出的头文件）的文件夹路径列表。路径由空格分隔，因此任何带有空格的路径都需要正确引用。有关如何使用此设置的更多详细信息，请参阅始终搜索用户路径（已弃用）(ALWAYS_SEARCH_USER_PATHS)。如果编译器不支持用户标头的概念，则搜索路径会附加到标头搜索路径 (HEADER_SEARCH_PATHS)中定义的任何现有标头搜索路径。
 
-#  查看 Build Settings 信息
+# Signing(项目签名配置)
+
+### Code Signing Entitlements 
+>CODE_SIGN_ENTITLEMENTS 
+
+指定代码签名权利的文件的路径。
 
 ```
-xcodebuild -project App/App.xcodeproj -showBuildSettings -destination "generic/platform=iOS"
-
-```
-示例：
-
-```
-$ xcodebuild -project App/App.xcodeproj -showBuildSettings -destination "generic/platform=iOS"
-Command line invocation:
-    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -project ManagerZP.xcodeproj -showBuildSettings -destination generic/platform=iOS
-
-User defaults from command line:
-    IDEPackageSupportUseBuiltinSCM = YES
-
-Build settings for action build and target ManagerZP:
-    ACTION = build
-    AD_HOC_CODE_SIGNING_ALLOWED = NO
-    ALLOW_TARGET_PLATFORM_SPECIALIZATION = NO
-    ALTERNATE_GROUP = staff
-    ALTERNATE_MODE = u+w,go-w,a+rX
-    ALTERNATE_OWNER = admin
-    ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO
-    ALWAYS_SEARCH_USER_PATHS = NO
-    ALWAYS_USE_SEPARATE_HEADERMAPS = NO
-    APPLE_INTERNAL_DEVELOPER_DIR = /AppleInternal/Developer
-    APPLE_INTERNAL_DIR = /AppleInternal
-    APPLE_INTERNAL_DOCUMENTATION_DIR = /AppleInternal/Documentation
-    APPLE_INTERNAL_LIBRARY_DIR = /AppleInternal/Library
-    APPLE_INTERNAL_TOOLS = /AppleInternal/Developer/Tools
-    APPLICATION_EXTENSION_API_ONLY = NO
-    APPLY_RULES_IN_COPY_FILES = NO
-    APPLY_RULES_IN_COPY_HEADERS = NO
-    ARCHS = arm64
-    ARCHS_STANDARD = arm64 armv7
-    ARCHS_STANDARD_32_64_BIT = armv7 arm64
-    ARCHS_STANDARD_32_BIT = armv7
-    ARCHS_STANDARD_64_BIT = arm64
-    ARCHS_STANDARD_INCLUDING_64_BIT = arm64 armv7
-    ARCHS_UNIVERSAL_IPHONE_OS = armv7 arm64
-    ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon
-    AVAILABLE_PLATFORMS = appletvos appletvsimulator driverkit iphoneos iphonesimulator macosx watchos watchsimulator
-    BITCODE_GENERATION_MODE = marker
-    BUILD_ACTIVE_RESOURCES_ONLY = NO
-    BUILD_COMPONENTS = headers build
-    BUILD_DIR = /Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Products
-    BUILD_LIBRARY_FOR_DISTRIBUTION = NO
-    BUILD_ROOT = /Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Products
-    BUILD_STYLE = 
-    BUILD_VARIANTS = normal
-    BUILT_PRODUCTS_DIR = /Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Products/Release-iphoneos
-    BUNDLE_CONTENTS_FOLDER_PATH_deep = Contents/
-    BUNDLE_EXECUTABLE_FOLDER_NAME_deep = MacOS
-    BUNDLE_FORMAT = shallow
-    BUNDLE_FRAMEWORKS_FOLDER_PATH = Frameworks
-    BUNDLE_PLUGINS_FOLDER_PATH = PlugIns
-    BUNDLE_PRIVATE_HEADERS_FOLDER_PATH = PrivateHeaders
-    BUNDLE_PUBLIC_HEADERS_FOLDER_PATH = Headers
-    CACHE_ROOT = /var/folders/v0/v97f9t057v99wt_777xzcwdc0000gn/C/com.apple.DeveloperTools/13.4.1-13F100/Xcode
-    CCHROOT = /var/folders/v0/v97f9t057v99wt_777xzcwdc0000gn/C/com.apple.DeveloperTools/13.4.1-13F100/Xcode
-    CHMOD = /bin/chmod
-    CHOWN = /usr/sbin/chown
-    CLANG_ALLOW_NON_MODULAR_INCLUDES_IN_FRAMEWORK_MODULES = NO
-    CLANG_CXX_LANGUAGE_STANDARD = gnu++0x
-    CLANG_CXX_LIBRARY = libc++
-    CLANG_ENABLE_MODULES = YES
-    CLANG_ENABLE_OBJC_ARC = YES
-    CLANG_ENABLE_OBJC_WEAK = YES
-    CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES
-    CLANG_WARN_BOOL_CONVERSION = YES
-    CLANG_WARN_COMMA = YES
-    CLANG_WARN_CONSTANT_CONVERSION = YES
-    CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR
-    CLANG_WARN_EMPTY_BODY = YES
-    CLANG_WARN_ENUM_CONVERSION = YES
-    CLANG_WARN_INFINITE_RECURSION = YES
-    CLANG_WARN_INT_CONVERSION = YES
-    CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES
-    CLANG_WARN_OBJC_LITERAL_CONVERSION = YES
-    CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR
-    CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = NO
-    CLANG_WARN_RANGE_LOOP_ANALYSIS = YES
-    CLANG_WARN_STRICT_PROTOTYPES = YES
-    CLANG_WARN_SUSPICIOUS_MOVE = YES
-    CLANG_WARN_UNREACHABLE_CODE = YES
-    CLANG_WARN__DUPLICATE_METHOD_MATCH = YES
-    CLASS_FILE_DIR = /Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Intermediates.noindex/ManagerZP.build/Release-iphoneos/ManagerZP.build/JavaClasses
-    CLEAN_PRECOMPS = YES
-    CLONE_HEADERS = NO
-    CODESIGNING_FOLDER_PATH = /Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Products/Release-iphoneos/ManagerZP.app
-    CODE_SIGNING_ALLOWED = YES
-    CODE_SIGNING_REQUIRED = YES
-    CODE_SIGN_CONTEXT_CLASS = XCiPhoneOSCodeSignContext
-    CODE_SIGN_ENTITLEMENTS = ManagerZP/ManagerZP.entitlements
-    CODE_SIGN_IDENTITY = iPhone Distribution: Beijing China Product Bo Farce Network Technology Co., Ltd. (WULLLP6Z85)
-    CODE_SIGN_INJECT_BASE_ENTITLEMENTS = YES
-    CODE_SIGN_STYLE = Manual
-    COLOR_DIAGNOSTICS = NO
-    COMBINE_HIDPI_IMAGES = NO
-    COMPILER_INDEX_STORE_ENABLE = Default
-    COMPOSITE_SDK_DIRS = /Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Intermediates.noindex/CompositeSDKs
-    COMPRESS_PNG_FILES = YES
-    CONFIGURATION = Release
-    CONFIGURATION_BUILD_DIR = /Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Products/Release-iphoneos
-    CONFIGURATION_TEMP_DIR = /Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Intermediates.noindex/ManagerZP.build/Release-iphoneos
-    CONTENTS_FOLDER_PATH = ManagerZP.app
-    CONTENTS_FOLDER_PATH_SHALLOW_BUNDLE_NO = ManagerZP.app/Contents
-    CONTENTS_FOLDER_PATH_SHALLOW_BUNDLE_YES = ManagerZP.app
-    COPYING_PRESERVES_HFS_DATA = NO
-    COPY_HEADERS_RUN_UNIFDEF = NO
-    COPY_PHASE_STRIP = NO
-    COPY_RESOURCES_FROM_STATIC_FRAMEWORKS = YES
-    CORRESPONDING_SIMULATOR_PLATFORM_DIR = /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform
-    CORRESPONDING_SIMULATOR_PLATFORM_NAME = iphonesimulator
-    CORRESPONDING_SIMULATOR_SDK_DIR = /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator15.5.sdk
-    CORRESPONDING_SIMULATOR_SDK_NAME = iphonesimulator15.5
-    CP = /bin/cp
-    CREATE_INFOPLIST_SECTION_IN_BINARY = NO
-    CURRENT_ARCH = arm64
-    CURRENT_PROJECT_VERSION = 2310
-    CURRENT_VARIANT = normal
-    DEAD_CODE_STRIPPING = YES
-    DEBUGGING_SYMBOLS = YES
-    DEBUG_INFORMATION_FORMAT = dwarf-with-dsym
-    DEFAULT_COMPILER = com.apple.compilers.llvm.clang.1_0
-    DEFAULT_DEXT_INSTALL_PATH = /System/Library/DriverExtensions
-    DEFAULT_KEXT_INSTALL_PATH = /System/Library/Extensions
-    DEFINES_MODULE = YES
-    DEPLOYMENT_LOCATION = NO
-    DEPLOYMENT_POSTPROCESSING = NO
-    DEPLOYMENT_TARGET_CLANG_ENV_NAME = IPHONEOS_DEPLOYMENT_TARGET
-    DEPLOYMENT_TARGET_CLANG_FLAG_NAME = miphoneos-version-min
-    DEPLOYMENT_TARGET_LD_ENV_NAME = IPHONEOS_DEPLOYMENT_TARGET
-    DEPLOYMENT_TARGET_LD_FLAG_NAME = ios_version_min
-    DEPLOYMENT_TARGET_SETTING_NAME = IPHONEOS_DEPLOYMENT_TARGET
-    DEPLOYMENT_TARGET_SUGGESTED_VALUES = 9.0 9.1 9.2 9.3 10.0 10.1 10.2 10.3 11.0 11.1 11.2 11.3 11.4 12.0 12.1 12.2 12.3 12.4 13.0 13.1 13.2 13.3 13.4 13.5 13.6 14.0 14.1 14.2 14.3 14.4 14.5 14.6 14.7 15.0 15.1 15.2 15.3 15.4 15.5
-    DERIVED_FILES_DIR = /Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Intermediates.noindex/ManagerZP.build/Release-iphoneos/ManagerZP.build/DerivedSources
-    DERIVED_FILE_DIR = /Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Intermediates.noindex/ManagerZP.build/Release-iphoneos/ManagerZP.build/DerivedSources
-    DERIVED_SOURCES_DIR = /Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Intermediates.noindex/ManagerZP.build/Release-iphoneos/ManagerZP.build/DerivedSources
-    DEVELOPER_APPLICATIONS_DIR = /Applications/Xcode.app/Contents/Developer/Applications
-    DEVELOPER_BIN_DIR = /Applications/Xcode.app/Contents/Developer/usr/bin
-    DEVELOPER_DIR = /Applications/Xcode.app/Contents/Developer
-    DEVELOPER_FRAMEWORKS_DIR = /Applications/Xcode.app/Contents/Developer/Library/Frameworks
-    DEVELOPER_FRAMEWORKS_DIR_QUOTED = /Applications/Xcode.app/Contents/Developer/Library/Frameworks
-    DEVELOPER_LIBRARY_DIR = /Applications/Xcode.app/Contents/Developer/Library
-    DEVELOPER_SDK_DIR = /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs
-    DEVELOPER_TOOLS_DIR = /Applications/Xcode.app/Contents/Developer/Tools
-    DEVELOPER_USR_DIR = /Applications/Xcode.app/Contents/Developer/usr
-    DEVELOPMENT_LANGUAGE = English
-    DEVELOPMENT_TEAM = WULLLP6Z85
-    DOCUMENTATION_FOLDER_PATH = ManagerZP.app/English.lproj/Documentation
-    DONT_GENERATE_INFOPLIST_FILE = NO
-    DO_HEADER_SCANNING_IN_JAM = NO
-    DSTROOT = /tmp/ManagerZP.dst
-    DT_TOOLCHAIN_DIR = /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain
-    DWARF_DSYM_FILE_NAME = ManagerZP.app.dSYM
-    DWARF_DSYM_FILE_SHOULD_ACCOMPANY_PRODUCT = NO
-    DWARF_DSYM_FOLDER_PATH = /Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Products/Release-iphoneos
-    EFFECTIVE_PLATFORM_NAME = -iphoneos
-    EMBEDDED_CONTENT_CONTAINS_SWIFT = NO
-    EMBEDDED_PROFILE_NAME = embedded.mobileprovision
-    EMBED_ASSET_PACKS_IN_PRODUCT_BUNDLE = NO
-    ENABLE_APP_SANDBOX = NO
-    ENABLE_BITCODE = NO
-    ENABLE_DEFAULT_HEADER_SEARCH_PATHS = YES
-    ENABLE_DEFAULT_SEARCH_PATHS = YES
-    ENABLE_HARDENED_RUNTIME = NO
-    ENABLE_HEADER_DEPENDENCIES = YES
-    ENABLE_NS_ASSERTIONS = NO
-    ENABLE_ON_DEMAND_RESOURCES = YES
-    ENABLE_STRICT_OBJC_MSGSEND = NO
-    ENABLE_TESTABILITY = NO
-    ENABLE_TESTING_SEARCH_PATHS = NO
-    ENTITLEMENTS_ALLOWED = YES
-    ENTITLEMENTS_DESTINATION = Signature
-    ENTITLEMENTS_REQUIRED = NO
-    EXCLUDED_INSTALLSRC_SUBDIRECTORY_PATTERNS = .DS_Store .svn .git .hg CVS
-    EXCLUDED_RECURSIVE_SEARCH_PATH_SUBDIRECTORIES = *.nib *.lproj *.framework *.gch *.xcode* *.xcassets (*) .DS_Store CVS .svn .git .hg *.pbproj *.pbxproj
-    EXCLUDED_SOURCE_FILE_NAMES = FLEX*
-    EXECUTABLES_FOLDER_PATH = ManagerZP.app/Executables
-    EXECUTABLE_FOLDER_PATH = ManagerZP.app
-    EXECUTABLE_FOLDER_PATH_SHALLOW_BUNDLE_NO = ManagerZP.app/MacOS
-    EXECUTABLE_FOLDER_PATH_SHALLOW_BUNDLE_YES = ManagerZP.app
-    EXECUTABLE_NAME = ManagerZP
-    EXECUTABLE_PATH = ManagerZP.app/ManagerZP
-    EXPANDED_CODE_SIGN_IDENTITY = 
-    EXPANDED_CODE_SIGN_IDENTITY_NAME = 
-    EXPANDED_PROVISIONING_PROFILE = 
-    FILE_LIST = /Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Intermediates.noindex/ManagerZP.build/Release-iphoneos/ManagerZP.build/Objects/LinkFileList
-    FIXED_FILES_DIR = /Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Intermediates.noindex/ManagerZP.build/Release-iphoneos/ManagerZP.build/FixedFiles
-    FRAMEWORKS_FOLDER_PATH = ManagerZP.app/Frameworks
-    FRAMEWORK_FLAG_PREFIX = -framework
-    FRAMEWORK_SEARCH_PATHS =  "/Users/admin/Desktop/DZ/managerzp/Pods/../DZThirdLib/Products/Depends/ATAuthSDK" "/Users/admin/Desktop/DZ/managerzp/Pods/../DZThirdLib/Products/Depends/GT3Captcha" "/Users/admin/Desktop/DZ/managerzp/Pods/../DZThirdLib/Products/Depends/TencentCloudHuiyanSDKFace" "/Users/admin/Desktop/DZ/managerzp/Pods/../DZThirdLib/Products/Depends/du" "/Users/admin/Desktop/DZ/managerzp/Pods/../DZThirdLib/Products/Depends/iflyMSC" "/Users/admin/Desktop/DZ/managerzp/Pods/../SPFlutter/Release" "/Users/admin/Desktop/DZ/managerzp/Pods/AMap3DMap" "/Users/admin/Desktop/DZ/managerzp/Pods/AMapFoundation" "/Users/admin/Desktop/DZ/managerzp/Pods/AMapSearch" "/Users/admin/Desktop/DZ/managerzp/Pods/KZLogger/KZLogger" "/Users/admin/Desktop/DZ/managerzp/Pods/KZWebImage/YPWebImage/WebP" "/Users/admin/Desktop/DZ/managerzp/Pods/KZZPIMSDK/zp-sdk-im" "/Users/admin/Desktop/DZ/managerzp/Pods/KZZPRTCSDK/zp-hybrid-rtc" "/Users/admin/Desktop/DZ/managerzp/Pods/MSDKDns" "/Users/admin/Desktop/DZ/managerzp/Pods/NebulaUploadSDK/NebulaUploadSDK" "/Users/admin/Desktop/DZ/managerzp/Pods/TXLiteAVSDK_UGC/TXLiteAVSDK_UGC" "/Users/admin/Desktop/DZ/managerzp/Pods/ZPFaceLiveDetectSDK/ZPFaceLiveDetectSDK" "/Users/admin/Desktop/DZ/managerzp/Pods/zp-sdk-eagle-eye/zp-sdk-eagle-eye" "/Users/admin/Desktop/DZ/managerzp/Pods/zp-sdk-matrix/zp-sdk-matrix" "/Users/admin/Desktop/DZ/managerzp/Pods/zp-sdk-rtc/zp-sdk-rtc" "/Users/admin/Desktop/DZ/managerzp/Pods/zp-sdk-transport/zp-sdk-transport" "/Users/admin/Desktop/DZ/managerzp/Pods/zp-sdk-utils/zp-sdk-utils" "/Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Products/Release-iphoneos/XCFrameworkIntermediates/MSDKDns" /Users/admin/Desktop/DZ/managerzp /Users/admin/Desktop/DZ/managerzp/ManagerZP/ThirdLibs /Users/admin/Desktop/DZ/managerzp/ManagerZP/Domain/SPSocial/SDKs/tencent /Users/admin/Desktop/DZ/managerzp/ManagerZP/ThirdLibs/iflyMSC /Users/admin/Desktop/DZ/managerzp/ManagerZP/ThirdLibs/GT3 /Users/admin/Desktop/DZ/managerzp/ManagerZP/ThirdLibs/shumeng /Users/admin/Desktop/DZ/managerzp/ManagerZP/ThirdLibs/ATAuth /Users/admin/Desktop/DZ/managerzp/ManagerZP/ThirdLibs/WBCloudReflectionFaceVerify/Libs
-    FRAMEWORK_VERSION = A
-    FULL_PRODUCT_NAME = ManagerZP.app
-    GCC3_VERSION = 3.3
-    GCC_C_LANGUAGE_STANDARD = gnu99
-    GCC_INLINES_ARE_PRIVATE_EXTERN = YES
-    GCC_NO_COMMON_BLOCKS = YES
-    GCC_PFE_FILE_C_DIALECTS = c objective-c c++ objective-c++
-    GCC_PRECOMPILE_PREFIX_HEADER = YES
-    GCC_PREFIX_HEADER = /Users/admin/Desktop/DZ/managerzp/ManagerZP/PrefixHeader.pch
-    GCC_PREPROCESSOR_DEFINITIONS =  COCOAPODS=1  SQLITE_HAS_CODEC=1 COCOAPODS=1 SQLITE_HAS_CODEC=1
-    GCC_SYMBOLS_PRIVATE_EXTERN = YES
-    GCC_THUMB_SUPPORT = YES
-    GCC_TREAT_WARNINGS_AS_ERRORS = NO
-    GCC_VERSION = com.apple.compilers.llvm.clang.1_0
-    GCC_VERSION_IDENTIFIER = com_apple_compilers_llvm_clang_1_0
-    GCC_WARN_64_TO_32_BIT_CONVERSION = YES
-    GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR
-    GCC_WARN_UNDECLARED_SELECTOR = YES
-    GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE
-    GCC_WARN_UNUSED_FUNCTION = YES
-    GCC_WARN_UNUSED_VARIABLE = YES
-    GENERATED_MODULEMAP_DIR = /Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Intermediates.noindex/GeneratedModuleMaps-iphoneos
-    GENERATE_INFOPLIST_FILE = NO
-    GENERATE_MASTER_OBJECT_FILE = NO
-    GENERATE_PKGINFO_FILE = YES
-    GENERATE_PROFILING_CODE = NO
-    GENERATE_TEXT_BASED_STUBS = NO
-    GID = 20
-    GROUP = staff
-    HEADERMAP_INCLUDES_FLAT_ENTRIES_FOR_TARGET_BEING_BUILT = YES
-    HEADERMAP_INCLUDES_FRAMEWORK_ENTRIES_FOR_ALL_PRODUCT_TYPES = YES
-    HEADERMAP_INCLUDES_NONPUBLIC_NONPRIVATE_HEADERS = YES
-    HEADERMAP_INCLUDES_PROJECT_HEADERS = YES
-    HEADERMAP_USES_FRAMEWORK_PREFIX_ENTRIES = YES
-    HEADERMAP_USES_VFS = YES
-    HEADER_SEARCH_PATHS =  "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public" "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/AFNetworking" "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/Aspects" "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/AutoCoding" "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/BlocksKit" "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/CacheKit" "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/DZBasic" "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/DZInterfaces" "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/DZModels" "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/DZNetwork" "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/DZOptional" "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/DZOptionalSwift" "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/DZSetting" "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/DZThirdLib" "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/DZURLRoutes" "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/DZUserData" "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/FLAnimatedImage" "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/FMDB" "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/FlexLib" "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/HMSegmentedControl" "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/JXCategoryView" "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZAPM" "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZAltmanManager" "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZExtensions" "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZLang" "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZLogger" "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZMenuAssistor" "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZMenuController" "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZModelCast" "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZMqttSDK" "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZODR" "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZPerformanceWolf" "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZPhotosBrowser" "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZTools" "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZURLCache" "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZWebImage" "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/MJRefresh" "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/Mantle" "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/Masonry" "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/ProtocolBuffers" "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/SDWebImage" "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/SQLCipher" "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/SSZipArchive" "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/SVProgressHUD" "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/UIAlertView+Blocks" "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/Weibo_SDK" "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/Yoga" "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/lottie-ios" SQLCipher /usr/include/libxml2 /Users/admin/Desktop/DZ/managerzp/Pods/SQLCipher /Users/admin/Desktop/DZ/managerzp/Pods/TXLiteAVSDK_UGC/TXLiteAVSDK_UGC/TXLiteAVSDK_UGC.framework/Headers/
-    HIDE_BITCODE_SYMBOLS = YES
-    HOME = /Users/admin
-    ICONV = /usr/bin/iconv
-    INFOPLIST_EXPAND_BUILD_SETTINGS = YES
-    INFOPLIST_FILE = ManagerZP/Info.plist
-    INFOPLIST_OUTPUT_FORMAT = binary
-    INFOPLIST_PATH = ManagerZP.app/Info.plist
-    INFOPLIST_PREPROCESS = NO
-    INFOSTRINGS_PATH = ManagerZP.app/English.lproj/InfoPlist.strings
-    INLINE_PRIVATE_FRAMEWORKS = NO
-    INSTALLHDRS_COPY_PHASE = NO
-    INSTALLHDRS_SCRIPT_PHASE = NO
-    INSTALL_DIR = /tmp/ManagerZP.dst/Applications
-    INSTALL_GROUP = staff
-    INSTALL_MODE_FLAG = u+w,go-w,a+rX
-    INSTALL_OWNER = admin
-    INSTALL_PATH = /Applications
-    INSTALL_ROOT = /tmp/ManagerZP.dst
-    IPHONEOS_DEPLOYMENT_TARGET = 10.0
-    JAVAC_DEFAULT_FLAGS = -J-Xms64m -J-XX:NewSize=4M -J-Dfile.encoding=UTF8
-    JAVA_APP_STUB = /System/Library/Frameworks/JavaVM.framework/Resources/MacOS/JavaApplicationStub
-    JAVA_ARCHIVE_CLASSES = YES
-    JAVA_ARCHIVE_TYPE = JAR
-    JAVA_COMPILER = /usr/bin/javac
-    JAVA_FOLDER_PATH = ManagerZP.app/Java
-    JAVA_FRAMEWORK_RESOURCES_DIRS = Resources
-    JAVA_JAR_FLAGS = cv
-    JAVA_SOURCE_SUBDIR = .
-    JAVA_USE_DEPENDENCIES = YES
-    JAVA_ZIP_FLAGS = -urg
-    JIKES_DEFAULT_FLAGS = +E +OLDCSO
-    KASAN_DEFAULT_CFLAGS = -DKASAN=1 -fsanitize=address -mllvm -asan-globals-live-support -mllvm -asan-force-dynamic-shadow
-    KEEP_PRIVATE_EXTERNS = NO
-    KZ_XML_FLEX_BUILD_DIR = /Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Products/Release-iphoneos/ManagerZP.app/ManagerZP.bundle
-    KZ_XML_FLEX_COMPILER = /Users/admin/Desktop/DZ/managerzp/.PythonLib/FlexCompiler
-    KZ_XML_FLEX_DIR = /Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Intermediates.noindex/ManagerZP.build/Release-iphoneos/ManagerZP.build/XmlFlexs
-    LD_DEPENDENCY_INFO_FILE = /Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Intermediates.noindex/ManagerZP.build/Release-iphoneos/ManagerZP.build/Objects-normal/arm64/ManagerZP_dependency_info.dat
-    LD_GENERATE_MAP_FILE = NO
-    LD_MAP_FILE_PATH = /Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Intermediates.noindex/ManagerZP.build/Release-iphoneos/ManagerZP.build/ManagerZP-LinkMap-normal-arm64.txt
-    LD_NO_PIE = NO
-    LD_QUOTE_LINKER_ARGUMENTS_FOR_COMPILER_DRIVER = YES
-    LD_RUNPATH_SEARCH_PATHS = /usr/lib/swift  '@executable_path/Frameworks' '@loader_path/Frameworks' @executable_path/Frameworks
-    LEGACY_DEVELOPER_DIR = /Applications/Xcode.app/Contents/PlugIns/Xcode3Core.ideplugin/Contents/SharedSupport/Developer
-    LEX = lex
-    LIBRARY_DEXT_INSTALL_PATH = /Library/DriverExtensions
-    LIBRARY_FLAG_NOSPACE = YES
-    LIBRARY_FLAG_PREFIX = -l
-    LIBRARY_KEXT_INSTALL_PATH = /Library/Extensions
-    LIBRARY_SEARCH_PATHS =  "/Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Products/Release-iphoneos/AFNetworking" "/Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Products/Release-iphoneos/Aspects" "/Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Products/Release-iphoneos/AutoCoding" "/Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Products/Release-iphoneos/BlocksKit" "/Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Products/Release-iphoneos/CacheKit" "/Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Products/Release-iphoneos/DZBasic" "/Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Products/Release-iphoneos/DZInterfaces" "/Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Products/Release-iphoneos/DZLogin" "/Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Products/Release-iphoneos/DZModels" "/Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Products/Release-iphoneos/DZNetwork" "/Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Products/Release-iphoneos/DZSetting" "/Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Products/Release-iphoneos/DZURLRoutes" "/Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Products/Release-iphoneos/DZUserData" "/Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Products/Release-iphoneos/FLAnimatedImage" "/Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Products/Release-iphoneos/FMDB" "/Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Products/Release-iphoneos/FlexLib" "/Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Products/Release-iphoneos/HMSegmentedControl" "/Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Products/Release-iphoneos/JXCategoryView" "/Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Products/Release-iphoneos/KZAPM" "/Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Products/Release-iphoneos/KZAltmanManager" "/Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Products/Release-iphoneos/KZExtensions" "/Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Products/Release-iphoneos/KZLogger" "/Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Products/Release-iphoneos/KZModelCast" "/Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Products/Release-iphoneos/KZMqttSDK" "/Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Products/Release-iphoneos/KZODR" "/Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Products/Release-iphoneos/KZPerformanceWolf" "/Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Products/Release-iphoneos/KZPhotosBrowser" "/Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Products/Release-iphoneos/KZTools" "/Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Products/Release-iphoneos/KZURLCache" "/Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Products/Release-iphoneos/KZWebImage" "/Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Products/Release-iphoneos/MJRefresh" "/Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Products/Release-iphoneos/Mantle" "/Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Products/Release-iphoneos/Masonry" "/Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Products/Release-iphoneos/ProtocolBuffers" "/Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Products/Release-iphoneos/SDWebImage" "/Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Products/Release-iphoneos/SQLCipher" "/Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Products/Release-iphoneos/SSZipArchive" "/Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Products/Release-iphoneos/SVProgressHUD" "/Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Products/Release-iphoneos/UIAlertView+Blocks" "/Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Products/Release-iphoneos/Yoga" "/Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Products/Release-iphoneos/lottie-ios" "/Users/admin/Desktop/DZ/managerzp/Pods/../DZThirdLib/Products/Depends/Snappy" "/Users/admin/Desktop/DZ/managerzp/Pods/../DZThirdLib/Products/Depends/libWeChatSDK" "/Users/admin/Desktop/DZ/managerzp/Pods/KZTools/kztools/Tools/Audio/opencore-amrnb" "/Users/admin/Desktop/DZ/managerzp/Pods/Weibo_SDK/libWeiboSDK" /Users/admin/Desktop/DZ/managerzp/ManagerZP/Domain/Tools/arm/lib /Users/admin/Desktop/DZ/managerzp/ManagerZP /Users/admin/Desktop/DZ/managerzp/ManagerZP/ThirdLibs/WeChatSDK1.8.4_NoPay /Users/admin/Desktop/DZ/managerzp/ManagerZP/ThirdLibs/Snappy /Users/admin/Desktop/DZ/managerzp/ManagerZP/ThirdLibs/OpenSDK1.8.7.1_NoPay /Users/admin/Desktop/DZ/managerzp/ManagerZP/ThirdLibs/OpenSDK1.8.9_No_Pay
-    LINKER_DISPLAYS_MANGLED_NAMES = NO
-    LINK_FILE_LIST_normal_arm64 = 
-    LINK_WITH_STANDARD_LIBRARIES = YES
-    LLVM_TARGET_TRIPLE_OS_VERSION = ios10.0
-    LLVM_TARGET_TRIPLE_VENDOR = apple
-    LOCALIZABLE_CONTENT_DIR = 
-    LOCALIZATION_EXPORT_SUPPORTED = YES
-    LOCALIZED_RESOURCES_FOLDER_PATH = ManagerZP.app/English.lproj
-    LOCALIZED_STRING_MACRO_NAMES = NSLocalizedString CFCopyLocalizedString
-    LOCALIZED_STRING_SWIFTUI_SUPPORT = YES
-    LOCAL_ADMIN_APPS_DIR = /Applications/Utilities
-    LOCAL_APPS_DIR = /Applications
-    LOCAL_DEVELOPER_DIR = /Library/Developer
-    LOCAL_LIBRARY_DIR = /Library
-    LOCROOT = 
-    LOCSYMROOT = 
-    MACH_O_TYPE = mh_execute
-    MAC_OS_X_PRODUCT_BUILD_VERSION = 21G83
-    MAC_OS_X_VERSION_ACTUAL = 120501
-    MAC_OS_X_VERSION_MAJOR = 120000
-    MAC_OS_X_VERSION_MINOR = 120500
-    MARKETING_VERSION = 7.11
-    METAL_LIBRARY_FILE_BASE = default
-    METAL_LIBRARY_OUTPUT_DIR = /Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Products/Release-iphoneos/ManagerZP.app
-    MODULES_FOLDER_PATH = ManagerZP.app/Modules
-    MODULE_CACHE_DIR = /Users/admin/Library/Developer/Xcode/DerivedData/ModuleCache.noindex
-    MTL_ENABLE_DEBUG_INFO = NO
-    NATIVE_ARCH = arm64e
-    NATIVE_ARCH_32_BIT = i386
-    NATIVE_ARCH_64_BIT = arm64e
-    NATIVE_ARCH_ACTUAL = arm64e
-    NO_COMMON = YES
-    OBJECT_FILE_DIR = /Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Intermediates.noindex/ManagerZP.build/Release-iphoneos/ManagerZP.build/Objects
-    OBJECT_FILE_DIR_normal = /Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Intermediates.noindex/ManagerZP.build/Release-iphoneos/ManagerZP.build/Objects-normal
-    OBJROOT = /Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Intermediates.noindex
-    ONLY_ACTIVE_ARCH = NO
-    ORDER_FILE = ./ManagerZP.order
-    OS = MACOS
-    OSAC = /usr/bin/osacompile
-    OTHER_CFLAGS =  -fmodule-map-file="/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/SSZipArchive/SSZipArchive.modulemap" -fmodule-map-file="/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/yoga/Yoga.modulemap" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/AFNetworking" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/Aspects" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/AutoCoding" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/BlocksKit" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/CacheKit" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/FMDB" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/SQLCipher" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/FLAnimatedImage" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/FlexLib" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/Yoga" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/HMSegmentedControl" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/JXCategoryView" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZAPM" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZPerformanceWolf" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZAltmanManager" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/SSZipArchive" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZExtensions" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZLogger" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZModelCast" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZMqttSDK" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZODR" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZWebImage" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZPhotosBrowser" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZTools" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZURLCache" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/MJRefresh" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/Mantle" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/Masonry" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/ProtocolBuffers" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/SDWebImage" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/SVProgressHUD" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/UIAlertView+Blocks" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/Weibo_SDK" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/lottie-ios" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/AMap3DMap" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/AMapFoundation" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/AMapSearch" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/KZLogger/KZLogger" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/KZWebImage/YPWebImage/WebP" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/KZZPIMSDK/zp-sdk-im" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/KZZPRTCSDK/zp-hybrid-rtc" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/MSDKDns" -iframework "/Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Products/Release-iphoneos/XCFrameworkIntermediates/MSDKDns" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/NebulaUploadSDK/NebulaUploadSDK" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/TXLiteAVSDK_UGC/TXLiteAVSDK_UGC" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/ZPFaceLiveDetectSDK/ZPFaceLiveDetectSDK" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/../SPFlutter/Release" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/zp-sdk-eagle-eye/zp-sdk-eagle-eye" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/zp-sdk-matrix/zp-sdk-matrix" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/zp-sdk-rtc/zp-sdk-rtc" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/zp-sdk-transport/zp-sdk-transport" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/zp-sdk-utils/zp-sdk-utils"  -DSQLITE_HAS_CODEC -DHAVE_USLEEP=1  -DSQLITE_HAS_CODEC -DSQLITE_TEMP_STORE=2 -DSQLITE_SOUNDEX -DSQLITE_THREADSAFE -DSQLITE_ENABLE_RTREE -DSQLITE_ENABLE_STAT3 -DSQLITE_ENABLE_STAT4 -DSQLITE_ENABLE_COLUMN_METADATA -DSQLITE_ENABLE_MEMORY_MANAGEMENT -DSQLITE_ENABLE_LOAD_EXTENSION -DSQLITE_ENABLE_FTS4 -DSQLITE_ENABLE_FTS4_UNICODE61 -DSQLITE_ENABLE_FTS3_PARENTHESIS -DSQLITE_ENABLE_UNLOCK_NOTIFY -DSQLITE_ENABLE_JSON1 -DSQLITE_ENABLE_FTS5 -DSQLCIPHER_CRYPTO_CC -DHAVE_USLEEP=1 -DSQLITE_MAX_VARIABLE_NUMBER=99999 -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/AFNetworking" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/AliyunOSSiOS" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/Aspects" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/AutoCoding" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/BlocksKit" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/CacheKit" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/FMDB" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/SQLCipher" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/FLAnimatedImage" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/HMSegmentedControl" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/JXCategoryView" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZAPM" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZPerformanceWolf" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZAltmanManager" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZExtensions" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZLogger" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZModelCast" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZMqttSDK" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZPhotosBrowser" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZTools" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/MJRefresh" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/Mantle" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/Masonry" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/ProtocolBuffers" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/SDWebImage" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/SVProgressHUD" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/UIAlertView+Blocks" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/Weibo_SDK" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/lottie-ios" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/AMap3DMap" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/AMapFoundation" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/AMapSearch" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/KZFMLiveSDK/KZFMLiveSDK" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/KZLogger/KZLogger" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/UMCSecurityPlugins/thirdparties" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/UMCommon/UMCommon_7.3.5" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/UMDevice/UMDevice_2.0.5" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/../SPFlutter/Flutter/Release" -iframework "/Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Products/Release-iphoneos/XCFrameworkIntermediates/App" -iframework "/Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Products/Release-iphoneos/XCFrameworkIntermediates/Flutter" -iframework "/Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Products/Release-iphoneos/XCFrameworkIntermediates/FlutterPluginRegistrant" -iframework "/Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Products/Release-iphoneos/XCFrameworkIntermediates/fluttertoast" -iframework "/Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Products/Release-iphoneos/XCFrameworkIntermediates/flutter_keyboard_visibility" -iframework "/Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Products/Release-iphoneos/XCFrameworkIntermediates/FMDB" -iframework "/Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Products/Release-iphoneos/XCFrameworkIntermediates/image_gallery_saver" -iframework "/Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Products/Release-iphoneos/XCFrameworkIntermediates/path_provider" -iframework "/Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Products/Release-iphoneos/XCFrameworkIntermediates/shared_preferences" -iframework "/Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Products/Release-iphoneos/XCFrameworkIntermediates/sqflite" -iframework "/Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Products/Release-iphoneos/XCFrameworkIntermediates/Toast" -iframework "/Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Products/Release-iphoneos/XCFrameworkIntermediates/uni_links"  -fmodule-map-file="/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/SSZipArchive/SSZipArchive.modulemap" -fmodule-map-file="/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/yoga/Yoga.modulemap" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/AFNetworking" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/Aspects" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/AutoCoding" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/BlocksKit" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/CacheKit" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/FMDB" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/SQLCipher" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/FLAnimatedImage" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/FlexLib" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/Yoga" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/HMSegmentedControl" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/JXCategoryView" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZAPM" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZPerformanceWolf" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZAltmanManager" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/SSZipArchive" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZExtensions" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZLogger" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZModelCast" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZMqttSDK" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZODR" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZWebImage" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZPhotosBrowser" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZTools" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZURLCache" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/MJRefresh" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/Mantle" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/Masonry" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/ProtocolBuffers" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/SDWebImage" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/SVProgressHUD" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/UIAlertView+Blocks" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/Weibo_SDK" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/lottie-ios" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/AMap3DMap" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/AMapFoundation" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/AMapSearch" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/KZLogger/KZLogger" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/KZWebImage/YPWebImage/WebP" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/KZZPIMSDK/zp-sdk-im" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/KZZPRTCSDK/zp-hybrid-rtc" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/MSDKDns" -iframework "/Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Products/Release-iphoneos/XCFrameworkIntermediates/MSDKDns" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/NebulaUploadSDK/NebulaUploadSDK" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/TXLiteAVSDK_UGC/TXLiteAVSDK_UGC" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/ZPFaceLiveDetectSDK/ZPFaceLiveDetectSDK" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/../SPFlutter/Release" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/zp-sdk-eagle-eye/zp-sdk-eagle-eye" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/zp-sdk-matrix/zp-sdk-matrix" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/zp-sdk-rtc/zp-sdk-rtc" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/zp-sdk-transport/zp-sdk-transport" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/zp-sdk-utils/zp-sdk-utils"  -DSQLITE_HAS_CODEC -DHAVE_USLEEP=1  -DSQLITE_HAS_CODEC -DSQLITE_TEMP_STORE=2 -DSQLITE_SOUNDEX -DSQLITE_THREADSAFE -DSQLITE_ENABLE_RTREE -DSQLITE_ENABLE_STAT3 -DSQLITE_ENABLE_STAT4 -DSQLITE_ENABLE_COLUMN_METADATA -DSQLITE_ENABLE_MEMORY_MANAGEMENT -DSQLITE_ENABLE_LOAD_EXTENSION -DSQLITE_ENABLE_FTS4 -DSQLITE_ENABLE_FTS4_UNICODE61 -DSQLITE_ENABLE_FTS3_PARENTHESIS -DSQLITE_ENABLE_UNLOCK_NOTIFY -DSQLITE_ENABLE_JSON1 -DSQLITE_ENABLE_FTS5 -DSQLCIPHER_CRYPTO_CC -DHAVE_USLEEP=1 -DSQLITE_MAX_VARIABLE_NUMBER=99999 -DSQLITE_HAS_CODEC -DHAVE_USLEEP=1  -fmodule-map-file="/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/SSZipArchive/SSZipArchive.modulemap" -fmodule-map-file="/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/yoga/Yoga.modulemap" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/AFNetworking" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/Aspects" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/AutoCoding" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/BlocksKit" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/CacheKit" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/FMDB" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/SQLCipher" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/FLAnimatedImage" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/FlexLib" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/Yoga" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/HMSegmentedControl" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/JXCategoryView" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZAPM" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZPerformanceWolf" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZAltmanManager" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/SSZipArchive" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZExtensions" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZLogger" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZModelCast" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZMqttSDK" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZODR" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZWebImage" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZPhotosBrowser" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZTools" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZURLCache" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/MJRefresh" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/Mantle" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/Masonry" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/ProtocolBuffers" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/SDWebImage" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/SVProgressHUD" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/UIAlertView+Blocks" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/Weibo_SDK" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/lottie-ios" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/AMap3DMap" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/AMapFoundation" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/AMapSearch" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/KZLogger/KZLogger" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/KZWebImage/YPWebImage/WebP" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/KZZPIMSDK/zp-sdk-im" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/KZZPRTCSDK/zp-hybrid-rtc" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/MSDKDns" -iframework "/Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Products/Release-iphoneos/XCFrameworkIntermediates/MSDKDns" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/NebulaUploadSDK/NebulaUploadSDK" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/TXLiteAVSDK_UGC/TXLiteAVSDK_UGC" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/ZPFaceLiveDetectSDK/ZPFaceLiveDetectSDK" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/../SPFlutter/Release" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/zp-sdk-eagle-eye/zp-sdk-eagle-eye" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/zp-sdk-matrix/zp-sdk-matrix" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/zp-sdk-rtc/zp-sdk-rtc" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/zp-sdk-transport/zp-sdk-transport" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/zp-sdk-utils/zp-sdk-utils"  -DSQLITE_HAS_CODEC -DHAVE_USLEEP=1  -DSQLITE_HAS_CODEC -DSQLITE_TEMP_STORE=2 -DSQLITE_SOUNDEX -DSQLITE_THREADSAFE -DSQLITE_ENABLE_RTREE -DSQLITE_ENABLE_STAT3 -DSQLITE_ENABLE_STAT4 -DSQLITE_ENABLE_COLUMN_METADATA -DSQLITE_ENABLE_MEMORY_MANAGEMENT -DSQLITE_ENABLE_LOAD_EXTENSION -DSQLITE_ENABLE_FTS4 -DSQLITE_ENABLE_FTS4_UNICODE61 -DSQLITE_ENABLE_FTS3_PARENTHESIS -DSQLITE_ENABLE_UNLOCK_NOTIFY -DSQLITE_ENABLE_JSON1 -DSQLITE_ENABLE_FTS5 -DSQLCIPHER_CRYPTO_CC -DHAVE_USLEEP=1 -DSQLITE_MAX_VARIABLE_NUMBER=99999 -DSQLITE_HAS_CODEC -DSQLITE_TEMP_STORE=2 -DSQLITE_SOUNDEX -DSQLITE_THREADSAFE -DSQLITE_ENABLE_RTREE -DSQLITE_ENABLE_STAT3 -DSQLITE_ENABLE_STAT4 -DSQLITE_ENABLE_COLUMN_METADATA -DSQLITE_ENABLE_MEMORY_MANAGEMENT -DSQLITE_ENABLE_LOAD_EXTENSION -DSQLITE_ENABLE_FTS4 -DSQLITE_ENABLE_FTS4_UNICODE61 -DSQLITE_ENABLE_FTS3_PARENTHESIS -DSQLITE_ENABLE_UNLOCK_NOTIFY -DSQLITE_ENABLE_JSON1 -DSQLITE_ENABLE_FTS5 -DSQLCIPHER_CRYPTO_CC -DHAVE_USLEEP=1 -DSQLITE_MAX_VARIABLE_NUMBER=99999
-    OTHER_CPLUSPLUSFLAGS =  -fmodule-map-file="/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/SSZipArchive/SSZipArchive.modulemap" -fmodule-map-file="/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/yoga/Yoga.modulemap" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/AFNetworking" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/Aspects" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/AutoCoding" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/BlocksKit" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/CacheKit" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/FMDB" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/SQLCipher" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/FLAnimatedImage" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/FlexLib" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/Yoga" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/HMSegmentedControl" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/JXCategoryView" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZAPM" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZPerformanceWolf" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZAltmanManager" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/SSZipArchive" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZExtensions" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZLogger" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZModelCast" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZMqttSDK" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZODR" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZWebImage" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZPhotosBrowser" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZTools" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZURLCache" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/MJRefresh" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/Mantle" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/Masonry" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/ProtocolBuffers" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/SDWebImage" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/SVProgressHUD" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/UIAlertView+Blocks" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/Weibo_SDK" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/lottie-ios" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/AMap3DMap" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/AMapFoundation" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/AMapSearch" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/KZLogger/KZLogger" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/KZWebImage/YPWebImage/WebP" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/KZZPIMSDK/zp-sdk-im" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/KZZPRTCSDK/zp-hybrid-rtc" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/MSDKDns" -iframework "/Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Products/Release-iphoneos/XCFrameworkIntermediates/MSDKDns" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/NebulaUploadSDK/NebulaUploadSDK" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/TXLiteAVSDK_UGC/TXLiteAVSDK_UGC" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/ZPFaceLiveDetectSDK/ZPFaceLiveDetectSDK" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/../SPFlutter/Release" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/zp-sdk-eagle-eye/zp-sdk-eagle-eye" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/zp-sdk-matrix/zp-sdk-matrix" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/zp-sdk-rtc/zp-sdk-rtc" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/zp-sdk-transport/zp-sdk-transport" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/zp-sdk-utils/zp-sdk-utils"  -DSQLITE_HAS_CODEC -DHAVE_USLEEP=1  -DSQLITE_HAS_CODEC -DSQLITE_TEMP_STORE=2 -DSQLITE_SOUNDEX -DSQLITE_THREADSAFE -DSQLITE_ENABLE_RTREE -DSQLITE_ENABLE_STAT3 -DSQLITE_ENABLE_STAT4 -DSQLITE_ENABLE_COLUMN_METADATA -DSQLITE_ENABLE_MEMORY_MANAGEMENT -DSQLITE_ENABLE_LOAD_EXTENSION -DSQLITE_ENABLE_FTS4 -DSQLITE_ENABLE_FTS4_UNICODE61 -DSQLITE_ENABLE_FTS3_PARENTHESIS -DSQLITE_ENABLE_UNLOCK_NOTIFY -DSQLITE_ENABLE_JSON1 -DSQLITE_ENABLE_FTS5 -DSQLCIPHER_CRYPTO_CC -DHAVE_USLEEP=1 -DSQLITE_MAX_VARIABLE_NUMBER=99999 -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/AFNetworking" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/AliyunOSSiOS" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/Aspects" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/AutoCoding" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/BlocksKit" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/CacheKit" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/FMDB" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/SQLCipher" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/FLAnimatedImage" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/HMSegmentedControl" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/JXCategoryView" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZAPM" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZPerformanceWolf" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZAltmanManager" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZExtensions" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZLogger" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZModelCast" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZMqttSDK" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZPhotosBrowser" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZTools" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/MJRefresh" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/Mantle" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/Masonry" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/ProtocolBuffers" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/SDWebImage" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/SVProgressHUD" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/UIAlertView+Blocks" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/Weibo_SDK" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/lottie-ios" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/AMap3DMap" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/AMapFoundation" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/AMapSearch" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/KZFMLiveSDK/KZFMLiveSDK" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/KZLogger/KZLogger" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/UMCSecurityPlugins/thirdparties" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/UMCommon/UMCommon_7.3.5" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/UMDevice/UMDevice_2.0.5" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/../SPFlutter/Flutter/Release" -iframework "/Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Products/Release-iphoneos/XCFrameworkIntermediates/App" -iframework "/Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Products/Release-iphoneos/XCFrameworkIntermediates/Flutter" -iframework "/Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Products/Release-iphoneos/XCFrameworkIntermediates/FlutterPluginRegistrant" -iframework "/Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Products/Release-iphoneos/XCFrameworkIntermediates/fluttertoast" -iframework "/Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Products/Release-iphoneos/XCFrameworkIntermediates/flutter_keyboard_visibility" -iframework "/Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Products/Release-iphoneos/XCFrameworkIntermediates/FMDB" -iframework "/Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Products/Release-iphoneos/XCFrameworkIntermediates/image_gallery_saver" -iframework "/Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Products/Release-iphoneos/XCFrameworkIntermediates/path_provider" -iframework "/Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Products/Release-iphoneos/XCFrameworkIntermediates/shared_preferences" -iframework "/Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Products/Release-iphoneos/XCFrameworkIntermediates/sqflite" -iframework "/Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Products/Release-iphoneos/XCFrameworkIntermediates/Toast" -iframework "/Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Products/Release-iphoneos/XCFrameworkIntermediates/uni_links"  -fmodule-map-file="/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/SSZipArchive/SSZipArchive.modulemap" -fmodule-map-file="/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/yoga/Yoga.modulemap" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/AFNetworking" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/Aspects" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/AutoCoding" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/BlocksKit" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/CacheKit" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/FMDB" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/SQLCipher" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/FLAnimatedImage" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/FlexLib" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/Yoga" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/HMSegmentedControl" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/JXCategoryView" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZAPM" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZPerformanceWolf" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZAltmanManager" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/SSZipArchive" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZExtensions" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZLogger" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZModelCast" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZMqttSDK" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZODR" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZWebImage" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZPhotosBrowser" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZTools" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZURLCache" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/MJRefresh" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/Mantle" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/Masonry" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/ProtocolBuffers" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/SDWebImage" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/SVProgressHUD" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/UIAlertView+Blocks" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/Weibo_SDK" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/lottie-ios" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/AMap3DMap" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/AMapFoundation" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/AMapSearch" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/KZLogger/KZLogger" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/KZWebImage/YPWebImage/WebP" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/KZZPIMSDK/zp-sdk-im" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/KZZPRTCSDK/zp-hybrid-rtc" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/MSDKDns" -iframework "/Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Products/Release-iphoneos/XCFrameworkIntermediates/MSDKDns" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/NebulaUploadSDK/NebulaUploadSDK" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/TXLiteAVSDK_UGC/TXLiteAVSDK_UGC" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/ZPFaceLiveDetectSDK/ZPFaceLiveDetectSDK" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/../SPFlutter/Release" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/zp-sdk-eagle-eye/zp-sdk-eagle-eye" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/zp-sdk-matrix/zp-sdk-matrix" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/zp-sdk-rtc/zp-sdk-rtc" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/zp-sdk-transport/zp-sdk-transport" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/zp-sdk-utils/zp-sdk-utils"  -DSQLITE_HAS_CODEC -DHAVE_USLEEP=1  -DSQLITE_HAS_CODEC -DSQLITE_TEMP_STORE=2 -DSQLITE_SOUNDEX -DSQLITE_THREADSAFE -DSQLITE_ENABLE_RTREE -DSQLITE_ENABLE_STAT3 -DSQLITE_ENABLE_STAT4 -DSQLITE_ENABLE_COLUMN_METADATA -DSQLITE_ENABLE_MEMORY_MANAGEMENT -DSQLITE_ENABLE_LOAD_EXTENSION -DSQLITE_ENABLE_FTS4 -DSQLITE_ENABLE_FTS4_UNICODE61 -DSQLITE_ENABLE_FTS3_PARENTHESIS -DSQLITE_ENABLE_UNLOCK_NOTIFY -DSQLITE_ENABLE_JSON1 -DSQLITE_ENABLE_FTS5 -DSQLCIPHER_CRYPTO_CC -DHAVE_USLEEP=1 -DSQLITE_MAX_VARIABLE_NUMBER=99999 -DSQLITE_HAS_CODEC -DHAVE_USLEEP=1  -fmodule-map-file="/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/SSZipArchive/SSZipArchive.modulemap" -fmodule-map-file="/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/yoga/Yoga.modulemap" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/AFNetworking" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/Aspects" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/AutoCoding" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/BlocksKit" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/CacheKit" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/FMDB" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/SQLCipher" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/FLAnimatedImage" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/FlexLib" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/Yoga" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/HMSegmentedControl" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/JXCategoryView" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZAPM" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZPerformanceWolf" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZAltmanManager" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/SSZipArchive" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZExtensions" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZLogger" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZModelCast" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZMqttSDK" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZODR" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZWebImage" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZPhotosBrowser" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZTools" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/KZURLCache" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/MJRefresh" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/Mantle" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/Masonry" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/ProtocolBuffers" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/SDWebImage" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/SVProgressHUD" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/UIAlertView+Blocks" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/Weibo_SDK" -isystem "/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/lottie-ios" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/AMap3DMap" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/AMapFoundation" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/AMapSearch" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/KZLogger/KZLogger" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/KZWebImage/YPWebImage/WebP" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/KZZPIMSDK/zp-sdk-im" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/KZZPRTCSDK/zp-hybrid-rtc" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/MSDKDns" -iframework "/Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Products/Release-iphoneos/XCFrameworkIntermediates/MSDKDns" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/NebulaUploadSDK/NebulaUploadSDK" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/TXLiteAVSDK_UGC/TXLiteAVSDK_UGC" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/ZPFaceLiveDetectSDK/ZPFaceLiveDetectSDK" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/../SPFlutter/Release" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/zp-sdk-eagle-eye/zp-sdk-eagle-eye" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/zp-sdk-matrix/zp-sdk-matrix" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/zp-sdk-rtc/zp-sdk-rtc" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/zp-sdk-transport/zp-sdk-transport" -iframework "/Users/admin/Desktop/DZ/managerzp/Pods/zp-sdk-utils/zp-sdk-utils"  -DSQLITE_HAS_CODEC -DHAVE_USLEEP=1  -DSQLITE_HAS_CODEC -DSQLITE_TEMP_STORE=2 -DSQLITE_SOUNDEX -DSQLITE_THREADSAFE -DSQLITE_ENABLE_RTREE -DSQLITE_ENABLE_STAT3 -DSQLITE_ENABLE_STAT4 -DSQLITE_ENABLE_COLUMN_METADATA -DSQLITE_ENABLE_MEMORY_MANAGEMENT -DSQLITE_ENABLE_LOAD_EXTENSION -DSQLITE_ENABLE_FTS4 -DSQLITE_ENABLE_FTS4_UNICODE61 -DSQLITE_ENABLE_FTS3_PARENTHESIS -DSQLITE_ENABLE_UNLOCK_NOTIFY -DSQLITE_ENABLE_JSON1 -DSQLITE_ENABLE_FTS5 -DSQLCIPHER_CRYPTO_CC -DHAVE_USLEEP=1 -DSQLITE_MAX_VARIABLE_NUMBER=99999 -DSQLITE_HAS_CODEC -DSQLITE_TEMP_STORE=2 -DSQLITE_SOUNDEX -DSQLITE_THREADSAFE -DSQLITE_ENABLE_RTREE -DSQLITE_ENABLE_STAT3 -DSQLITE_ENABLE_STAT4 -DSQLITE_ENABLE_COLUMN_METADATA -DSQLITE_ENABLE_MEMORY_MANAGEMENT -DSQLITE_ENABLE_LOAD_EXTENSION -DSQLITE_ENABLE_FTS4 -DSQLITE_ENABLE_FTS4_UNICODE61 -DSQLITE_ENABLE_FTS3_PARENTHESIS -DSQLITE_ENABLE_UNLOCK_NOTIFY -DSQLITE_ENABLE_JSON1 -DSQLITE_ENABLE_FTS5 -DSQLCIPHER_CRYPTO_CC -DHAVE_USLEEP=1 -DSQLITE_MAX_VARIABLE_NUMBER=99999
-    OTHER_LDFLAGS =  -ObjC -l"AFNetworking" -l"Aspects" -l"AutoCoding" -l"BlocksKit" -l"CacheKit" -l"DZBasic" -l"DZInterfaces" -l"DZLogin" -l"DZModels" -l"DZNetwork" -l"DZSetting" -l"DZURLRoutes" -l"DZUserData" -l"FLAnimatedImage" -l"FMDB" -l"FlexLib" -l"HMSegmentedControl" -l"JXCategoryView" -l"KZAPM" -l"KZAltmanManager" -l"KZExtensions" -l"KZLogger" -l"KZModelCast" -l"KZMqttSDK" -l"KZODR" -l"KZPerformanceWolf" -l"KZPhotosBrowser" -l"KZTools" -l"KZURLCache" -l"KZWebImage" -l"MJRefresh" -l"Mantle" -l"Masonry" -l"ProtocolBuffers" -l"SDWebImage" -l"SQLCipher" -l"SSZipArchive" -l"SVProgressHUD" -l"UIAlertView+Blocks" -l"WeChatSDK" -l"WeiboSDK" -l"Yoga" -l"c++" -l"iconv" -l"icucore" -l"lottie-ios" -l"opencore-amrnb" -l"resolv" -l"snappy" -l"sqlite3" -l"stdc++" -l"xml2" -l"z" -framework "AMapFoundationKit" -framework "AMapSearchKit" -framework "ATAuthSDK" -framework "AVFoundation" -framework "Accelerate" -framework "App" -framework "CoreFoundation" -framework "CoreGraphics" -framework "CoreImage" -framework "CoreLocation" -framework "CoreMedia" -framework "CoreTelephony" -framework "CoreText" -framework "CoreVideo" -framework "FMDB" -framework "Flutter" -framework "FlutterPluginRegistrant" -framework "Foundation" -framework "GLKit" -framework "GT3Captcha" -framework "ImageIO" -framework "MAMapKit" -framework "MSDKDns" -framework "MetricKit" -framework "MobileCoreServices" -framework "NebulaRtcSDK" -framework "NebulaUploadSDK" -framework "Network" -framework "OpenGLES" -framework "Photos" -framework "PhotosUI" -framework "QuartzCore" -framework "Security" -framework "SystemConfiguration" -framework "TXLiteAVSDK_UGC" -framework "TencentCloudHuiyanSDKFace" -framework "Toast" -framework "TuringShieldCamRisk" -framework "UIKit" -framework "VideoToolbox" -framework "WebKit" -framework "WebP" -framework "YTCommonLiveness" -framework "YTFaceAlignmentTinyLiveness" -framework "YTFaceDetectorLiveness" -framework "YTFaceLiveReflect" -framework "YTFaceTrackerLiveness" -framework "YTPoseDetector" -framework "ZPFaceLiveDetectSDK" -framework "ZPIMSDK" -framework "ZPRTCSDK" -framework "du" -framework "flutter_keyboard_visibility" -framework "fluttertoast" -framework "iflyMSC" -framework "image_gallery_saver" -framework "mars" -framework "path_provider_ios" -framework "sqflite" -framework "tnnliveness" -framework "zp-sdk-eagle-eye" -framework "zp-sdk-matrix" -framework "zp-sdk-transport" -framework "zp-sdk-utils" -ObjC
-    OTHER_SWIFT_FLAGS =  -D COCOAPODS -Xcc -fmodule-map-file="/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/SSZipArchive/SSZipArchive.modulemap" -Xcc -fmodule-map-file="/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/yoga/Yoga.modulemap"
-    PACKAGE_TYPE = com.apple.package-type.wrapper.application
-    PASCAL_STRINGS = YES
-    PATH = /Applications/Xcode.app/Contents/Developer/usr/bin:/Users/admin/.fvm/current/bin:/usr/local/protobuf/bin:/opt/homebrew/opt/php@7.4/sbin:/opt/homebrew/opt/php@7.4/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:/Library/Apple/usr/bin:/Users/mosn/Dev/Tools/Arcanist/arcanist/bin:/Users/admin/Tools/CodeReview/arcanist/bin
-    PATH_PREFIXES_EXCLUDED_FROM_HEADER_DEPENDENCIES = /usr/include /usr/local/include /System/Library/Frameworks /System/Library/PrivateFrameworks /Applications/Xcode.app/Contents/Developer/Headers /Applications/Xcode.app/Contents/Developer/SDKs /Applications/Xcode.app/Contents/Developer/Platforms
-    PBDEVELOPMENTPLIST_PATH = ManagerZP.app/pbdevelopment.plist
-    PFE_FILE_C_DIALECTS = objective-c
-    PKGINFO_FILE_PATH = /Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Intermediates.noindex/ManagerZP.build/Release-iphoneos/ManagerZP.build/PkgInfo
-    PKGINFO_PATH = ManagerZP.app/PkgInfo
-    PLATFORM_DEVELOPER_APPLICATIONS_DIR = /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/Applications
-    PLATFORM_DEVELOPER_BIN_DIR = /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin
-    PLATFORM_DEVELOPER_LIBRARY_DIR = /Applications/Xcode.app/Contents/PlugIns/Xcode3Core.ideplugin/Contents/SharedSupport/Developer/Library
-    PLATFORM_DEVELOPER_SDK_DIR = /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs
-    PLATFORM_DEVELOPER_TOOLS_DIR = /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/Tools
-    PLATFORM_DEVELOPER_USR_DIR = /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr
-    PLATFORM_DIR = /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform
-    PLATFORM_DISPLAY_NAME = iOS
-    PLATFORM_NAME = iphoneos
-    PLATFORM_PREFERRED_ARCH = arm64
-    PLATFORM_PRODUCT_BUILD_VERSION = 19F64
-    PLIST_FILE_OUTPUT_FORMAT = binary
-    PLUGINS_FOLDER_PATH = ManagerZP.app/PlugIns
-    PODS_BUILD_DIR = /Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Products
-    PODS_CONFIGURATION_BUILD_DIR = /Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Products/Release-iphoneos
-    PODS_PODFILE_DIR_PATH = /Users/admin/Desktop/DZ/managerzp/.
-    PODS_ROOT = /Users/admin/Desktop/DZ/managerzp/Pods
-    PODS_XCFRAMEWORKS_BUILD_DIR = /Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Products/Release-iphoneos/XCFrameworkIntermediates
-    PRECOMPS_INCLUDE_HEADERS_FROM_BUILT_PRODUCTS_DIR = YES
-    PRECOMP_DESTINATION_DIR = /Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Intermediates.noindex/ManagerZP.build/Release-iphoneos/ManagerZP.build/PrefixHeaders
-    PRESERVE_DEAD_CODE_INITS_AND_TERMS = NO
-    PRIVATE_HEADERS_FOLDER_PATH = ManagerZP.app/PrivateHeaders
-    PRODUCT_BUNDLE_IDENTIFIER = com.company.title
-    PRODUCT_BUNDLE_PACKAGE_TYPE = APPL
-    PRODUCT_MODULE_NAME = ManagerZP
-    PRODUCT_NAME = ManagerZP
-    PRODUCT_SETTINGS_PATH = /Users/admin/Desktop/DZ/managerzp/ManagerZP/Info.plist
-    PRODUCT_TYPE = com.apple.product-type.application
-    PROFILING_CODE = NO
-    PROJECT = ManagerZP
-    PROJECT_DERIVED_FILE_DIR = /Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Intermediates.noindex/ManagerZP.build/DerivedSources
-    PROJECT_DIR = /Users/admin/Desktop/DZ/managerzp
-    PROJECT_FILE_PATH = /Users/admin/Desktop/DZ/managerzp/ManagerZP.xcodeproj
-    PROJECT_NAME = ManagerZP
-    PROJECT_TEMP_DIR = /Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Intermediates.noindex/ManagerZP.build
-    PROJECT_TEMP_ROOT = /Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Intermediates.noindex
-    PROVISIONING_PROFILE = 4c49d399-03ac-4296-9c89-d0d6432d8611
-    PROVISIONING_PROFILE_REQUIRED = YES
-    PROVISIONING_PROFILE_SPECIFIER = DistShopzp
-    PUBLIC_HEADERS_FOLDER_PATH = ManagerZP.app/Headers
-    RECURSIVE_SEARCH_PATHS_FOLLOW_SYMLINKS = YES
-    REMOVE_CVS_FROM_RESOURCES = YES
-    REMOVE_GIT_FROM_RESOURCES = YES
-    REMOVE_HEADERS_FROM_EMBEDDED_BUNDLES = YES
-    REMOVE_HG_FROM_RESOURCES = YES
-    REMOVE_SVN_FROM_RESOURCES = YES
-    RESOURCE_RULES_REQUIRED = YES
-    REZ_COLLECTOR_DIR = /Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Intermediates.noindex/ManagerZP.build/Release-iphoneos/ManagerZP.build/ResourceManagerResources
-    REZ_OBJECTS_DIR = /Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Intermediates.noindex/ManagerZP.build/Release-iphoneos/ManagerZP.build/ResourceManagerResources/Objects
-    SCAN_ALL_SOURCE_FILES_FOR_INCLUDES = NO
-    SCRIPTS_FOLDER_PATH = ManagerZP.app/Scripts
-    SDKROOT = /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS15.5.sdk
-    SDK_DIR = /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS15.5.sdk
-    SDK_DIR_iphoneos15_5 = /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS15.5.sdk
-    SDK_NAME = iphoneos15.5
-    SDK_NAMES = iphoneos15.5
-    SDK_PRODUCT_BUILD_VERSION = 19F64
-    SDK_VERSION = 15.5
-    SDK_VERSION_ACTUAL = 150500
-    SDK_VERSION_MAJOR = 150000
-    SDK_VERSION_MINOR = 150500
-    SED = /usr/bin/sed
-    SEPARATE_STRIP = NO
-    SEPARATE_SYMBOL_EDIT = NO
-    SET_DIR_MODE_OWNER_GROUP = YES
-    SET_FILE_MODE_OWNER_GROUP = NO
-    SHALLOW_BUNDLE = YES
-    SHALLOW_BUNDLE_TRIPLE = ios
-    SHALLOW_BUNDLE_ios_macabi = NO
-    SHALLOW_BUNDLE_macos = NO
-    SHARED_DERIVED_FILE_DIR = /Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Products/Release-iphoneos/DerivedSources
-    SHARED_FRAMEWORKS_FOLDER_PATH = ManagerZP.app/SharedFrameworks
-    SHARED_PRECOMPS_DIR = /Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Intermediates.noindex/PrecompiledHeaders
-    SHARED_SUPPORT_FOLDER_PATH = ManagerZP.app/SharedSupport
-    SKIP_INSTALL = NO
-    SOURCE_ROOT = /Users/admin/Desktop/DZ/managerzp
-    SRCROOT = /Users/admin/Desktop/DZ/managerzp
-    STRINGSDATA_DIR = /Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Intermediates.noindex/ManagerZP.build/Release-iphoneos/ManagerZP.build/Objects-normal/arm64
-    STRINGSDATA_ROOT = /Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Intermediates.noindex/ManagerZP.build/Release-iphoneos/ManagerZP.build
-    STRINGS_FILE_INFOPLIST_RENAME = YES
-    STRINGS_FILE_OUTPUT_ENCODING = binary
-    STRIP_BITCODE_FROM_COPIED_FILES = YES
-    STRIP_INSTALLED_PRODUCT = YES
-    STRIP_STYLE = all
-    STRIP_SWIFT_SYMBOLS = YES
-    SUPPORTED_DEVICE_FAMILIES = 1,2
-    SUPPORTED_PLATFORMS = iphonesimulator iphoneos
-    SUPPORTS_MACCATALYST = NO
-    SUPPORTS_TEXT_BASED_API = NO
-    SWIFT_EMIT_LOC_STRINGS = NO
-    SWIFT_OBJC_BRIDGING_HEADER = ManagerZP/Supporting Files/ManagerZP-Bridging-Header.h
-    SWIFT_PLATFORM_TARGET_PREFIX = ios
-    SWIFT_VERSION = 5.0
-    SYMROOT = /Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Products
-    SYSTEM_ADMIN_APPS_DIR = /Applications/Utilities
-    SYSTEM_APPS_DIR = /Applications
-    SYSTEM_CORE_SERVICES_DIR = /System/Library/CoreServices
-    SYSTEM_DEMOS_DIR = /Applications/Extras
-    SYSTEM_DEVELOPER_APPS_DIR = /Applications/Xcode.app/Contents/Developer/Applications
-    SYSTEM_DEVELOPER_BIN_DIR = /Applications/Xcode.app/Contents/Developer/usr/bin
-    SYSTEM_DEVELOPER_DEMOS_DIR = /Applications/Xcode.app/Contents/Developer/Applications/Utilities/Built Examples
-    SYSTEM_DEVELOPER_DIR = /Applications/Xcode.app/Contents/Developer
-    SYSTEM_DEVELOPER_DOC_DIR = /Applications/Xcode.app/Contents/Developer/ADC Reference Library
-    SYSTEM_DEVELOPER_GRAPHICS_TOOLS_DIR = /Applications/Xcode.app/Contents/Developer/Applications/Graphics Tools
-    SYSTEM_DEVELOPER_JAVA_TOOLS_DIR = /Applications/Xcode.app/Contents/Developer/Applications/Java Tools
-    SYSTEM_DEVELOPER_PERFORMANCE_TOOLS_DIR = /Applications/Xcode.app/Contents/Developer/Applications/Performance Tools
-    SYSTEM_DEVELOPER_RELEASENOTES_DIR = /Applications/Xcode.app/Contents/Developer/ADC Reference Library/releasenotes
-    SYSTEM_DEVELOPER_TOOLS = /Applications/Xcode.app/Contents/Developer/Tools
-    SYSTEM_DEVELOPER_TOOLS_DOC_DIR = /Applications/Xcode.app/Contents/Developer/ADC Reference Library/documentation/DeveloperTools
-    SYSTEM_DEVELOPER_TOOLS_RELEASENOTES_DIR = /Applications/Xcode.app/Contents/Developer/ADC Reference Library/releasenotes/DeveloperTools
-    SYSTEM_DEVELOPER_USR_DIR = /Applications/Xcode.app/Contents/Developer/usr
-    SYSTEM_DEVELOPER_UTILITIES_DIR = /Applications/Xcode.app/Contents/Developer/Applications/Utilities
-    SYSTEM_DEXT_INSTALL_PATH = /System/Library/DriverExtensions
-    SYSTEM_DOCUMENTATION_DIR = /Library/Documentation
-    SYSTEM_EXTENSIONS_FOLDER_PATH = ManagerZP.app/SystemExtensions
-    SYSTEM_EXTENSIONS_FOLDER_PATH_SHALLOW_BUNDLE_NO = ManagerZP.app/Library/SystemExtensions
-    SYSTEM_EXTENSIONS_FOLDER_PATH_SHALLOW_BUNDLE_YES = ManagerZP.app/SystemExtensions
-    SYSTEM_KEXT_INSTALL_PATH = /System/Library/Extensions
-    SYSTEM_LIBRARY_DIR = /System/Library
-    TAPI_ENABLE_PROJECT_HEADERS = NO
-    TAPI_VERIFY_MODE = ErrorsOnly
-    TARGETED_DEVICE_FAMILY = 1
-    TARGETNAME = ManagerZP
-    TARGET_BUILD_DIR = /Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Products/Release-iphoneos
-    TARGET_NAME = ManagerZP
-    TARGET_TEMP_DIR = /Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Intermediates.noindex/ManagerZP.build/Release-iphoneos/ManagerZP.build
-    TEMP_DIR = /Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Intermediates.noindex/ManagerZP.build/Release-iphoneos/ManagerZP.build
-    TEMP_FILES_DIR = /Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Intermediates.noindex/ManagerZP.build/Release-iphoneos/ManagerZP.build
-    TEMP_FILE_DIR = /Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Intermediates.noindex/ManagerZP.build/Release-iphoneos/ManagerZP.build
-    TEMP_ROOT = /Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Intermediates.noindex
-    TEST_FRAMEWORK_SEARCH_PATHS =  /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/Library/Frameworks /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS15.5.sdk/Developer/Library/Frameworks
-    TEST_LIBRARY_SEARCH_PATHS =  /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib
-    TOOLCHAIN_DIR = /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain
-    TREAT_MISSING_BASELINES_AS_TEST_FAILURES = NO
-    UID = 501
-    UNLOCALIZED_RESOURCES_FOLDER_PATH = ManagerZP.app
-    UNLOCALIZED_RESOURCES_FOLDER_PATH_SHALLOW_BUNDLE_NO = ManagerZP.app/Resources
-    UNLOCALIZED_RESOURCES_FOLDER_PATH_SHALLOW_BUNDLE_YES = ManagerZP.app
-    UNSTRIPPED_PRODUCT = NO
-    USER = admin
-    USER_APPS_DIR = /Users/admin/Applications
-    USER_LIBRARY_DIR = /Users/admin/Library
-    USE_DYNAMIC_NO_PIC = YES
-    USE_HEADERMAP = YES
-    USE_HEADER_SYMLINKS = NO
-    USE_LLVM_TARGET_TRIPLES = YES
-    USE_LLVM_TARGET_TRIPLES_FOR_CLANG = YES
-    USE_LLVM_TARGET_TRIPLES_FOR_LD = YES
-    USE_LLVM_TARGET_TRIPLES_FOR_TAPI = YES
-    USE_RECURSIVE_SCRIPT_INPUTS_IN_SCRIPT_PHASES = YES
-    VALIDATE_PRODUCT = YES
-    VALIDATE_WORKSPACE = NO
-    VALID_ARCHS = arm64 x86_64
-    VERBOSE_PBXCP = NO
-    VERSIONPLIST_PATH = ManagerZP.app/version.plist
-    VERSION_INFO_BUILDER = admin
-    VERSION_INFO_FILE = ManagerZP_vers.c
-    VERSION_INFO_STRING = "@(#)PROGRAM:ManagerZP  PROJECT:ManagerZP-2310"
-    WRAPPER_EXTENSION = app
-    WRAPPER_NAME = ManagerZP.app
-    WRAPPER_SUFFIX = .app
-    WRAP_ASSET_PACKS_IN_SEPARATE_DIRECTORIES = NO
-    XCODE_APP_SUPPORT_DIR = /Applications/Xcode.app/Contents/Developer/Library/Xcode
-    XCODE_PRODUCT_BUILD_VERSION = 13F100
-    XCODE_VERSION_ACTUAL = 1341
-    XCODE_VERSION_MAJOR = 1300
-    XCODE_VERSION_MINOR = 1340
-    XPCSERVICES_FOLDER_PATH = ManagerZP.app/XPCServices
-    YACC = yacc
-    _WRAPPER_CONTENTS_DIR_SHALLOW_BUNDLE_NO = /Contents
-    _WRAPPER_PARENT_PATH_SHALLOW_BUNDLE_NO = /..
-    _WRAPPER_RESOURCES_DIR_SHALLOW_BUNDLE_NO = /Resources
-    __CODE_SIGNING_ALLOWED_appletvos = NO
-    __CODE_SIGNING_ALLOWED_iphoneos = NO
-    __CODE_SIGNING_ALLOWED_watchos = NO
-    arch = arm64
-    variant = normal
-
+CODE_SIGN_ENTITLEMENTS = ManagerZP/ManagerZP.entitlements
 ```
 
-输出了从命令行对 Project 执行 Build 操作所使用的 Build Settings 信息。
+### Code Signing Identity 
+>CODE_SIGN_IDENTITY 
+
+钥匙串路径中钥匙串中有效代码签名证书的名称，也称为公用名。缺少或无效的证书将导致生成错误。
+
+```
+CODE_SIGN_IDENTITY = iPhone Distribution: Beijing China Product Bo Farce Network Technology Co., 
+```
+
+### Code Signing Inject Base Entitlements 
+>CODE_SIGN_INJECT_BASE_ENTITLEMENTS 
+
+自动将平台的 BaseEntitlements.plist 中的权利注入可执行文件的代码签名中。
+
+```
+CODE_SIGN_INJECT_BASE_ENTITLEMENTS = YES
+```
+
+### Code Signing Style 
+>CODE_SIGN_STYLE 
+
+此设置指定用于获取和定位签名资产的方法。选择Automatic让 Xcode 自动创建和更新配置文件、应用程序 ID 和证书。选择Manual在开发者网站上自己创建和更新这些。
+
+```
+CODE_SIGN_STYLE = Manual
+```
+
+### Development Team 
+>DEVELOPMENT_TEAM 
+
+用于签署证书和配置文件的开发团队的团队 ID。
+
+```
+ DEVELOPMENT_TEAM = WULLLP6Z85
+```
+
+### Enable Hardened Runtime 
+>ENABLE_HARDENED_RUNTIME 
+
+启用强化的运行时限制。
+
+```
+ENABLE_HARDENED_RUNTIME = NO
+```
+
+### Other Code Signing Flags 
+>OTHER_CODE_SIGN_FLAGS 
+
+要传递给的附加选项列表codesign(1)。
+
+### Provisioning Profile 
+>PROVISIONING_PROFILE_SPECIFIER 
+
+必须包含配置文件名称（或 UUID）。缺少或无效的配置文件将导致构建错误。与开发团队 (DEVELOPMENT_TEAM)结合使用以完全指定配置文件。
 
 
+
+```
+PROVISIONING_PROFILE_SPECIFIER = DistShopzp
+```
 
 参考：
 
