@@ -480,6 +480,154 @@ unifdef(1)指定调用该工具以复制标头时要传递的标志。除非启�
 
 这是生成的存根中列出的内核模块的版本。这仅在构建内核扩展时使用
 
+
+# 8、Linking(文件链接配置)
+
+### 8.1 Bundle Loader (BUNDLE_LOADER)
+
+指定将加载被链接的捆绑输出文件的可执行文件。根据指定的可执行文件检查捆绑包中未定义的符号，就好像它是捆绑包所链接的动态库之一一样。
+
+### 8.2 Compatibility Version (DYLIB_COMPATIBILITY_VERSION)
+
+确定生成的库、包或框架二进制文件的兼容性版本。有关分配动态库版本号的详细信息，请参阅动态库编程主题中的动态库设计指南。
+
+### 8.3 Current Library Version (DYLIB_CURRENT_VERSION)
+
+此设置定义项目构建的任何框架的当前版本。与当前项目版本 (CURRENT_PROJECT_VERSION)一样，该值必须是整数或浮点数，例如57or 365.8。默认情况下，它设置为$(CURRENT_PROJECT_VERSION)。有关分配动态库版本号的详细信息，请参阅动态库编程主题中的动态库设计指南。
+
+### 8.4 Dead Code Stripping (DEAD_CODE_STRIPPING)
+
+激活此设置会导致将-dead_strip标志传递给ld(1)viacc(1)以打开死代码剥离。
+
+```
+
+DEAD_CODE_STRIPPING = YES
+
+```
+
+### 8.5 Display Mangled Names (LINKER_DISPLAYS_MANGLED_NAMES)
+
+激活此设置会导致链接器显示 C++ 符号的错位名称。通常不建议这样做，但打开它可以帮助诊断和解决 C++ 链接错误。
+
+```
+LINKER_DISPLAYS_MANGLED_NAMES = NO
+```
+
+### 8.6 Don't Dead-Strip Inits and Terms (PRESERVE_DEAD_CODE_INITS_AND_TERMS)
+
+激活此设置，与死代码剥离 (DEAD_CODE_STRIPPING) ( -dead_strip) 选项结合使用，会导致将-no_dead_strip_inits_and_terms标志传递给ld(1)via cc(1)，以禁用初始化和终止例程的死代码剥离。如果没有上述死代码剥离 (DEAD_CODE_STRIPPING)选项，则不应使用此选项。
+
+```
+PRESERVE_DEAD_CODE_INITS_AND_TERMS = NO
+```
+
+### 8.7 Dynamic Library Install Name (LD_DYLIB_INSTALL_NAME)
+
+在动态库中设置内部install path( )。LC_ID_DYLIB链接到该库的任何客户端都将记录该路径，作为dyld定位该库的方式。如果未指定此选项，则将使用-o路径。构建动态库以外的任何产品时，将忽略此设置。请参阅动态库编程主题。
+
+### 8.8 Dynamic Library Install Name Base (DYLIB_INSTALL_NAME_BASE)
+
+为动态库中的内部install path( )设置基值。LC_ID_DYLIB这将与EXECUTABLE_PATH结合形成完整的安装路径。直接设置动态库安装名称 (LD_DYLIB_INSTALL_NAME)将覆盖此设置。此设置默认为目标的安装目录 (INSTALL_PATH)。在构建动态库以外的任何产品时，它会被忽略。
+
+### 8.9 Exported Symbols File (EXPORTED_SYMBOLS_FILE)
+
+这是列出要导出的符号的文件的项目相对路径。有关ld -exported_symbols_list导出符号的详细信息，请参阅。
+
+### 8.10 Generate Position-Dependent Executable (LD_NO_PIE)
+
+激活此设置将阻止 Xcode 构建与位置无关 (PIE) 的主可执行文件。当面向 macOS 10.7 或更高版本时，PIE 是主要可执行文件的默认设置，因此激活此设置将改变该行为。当面向 OS X 10.6 或更早版本时，或者为 i386 构建时，PIE 不是默认设置，因此激活此设置没有任何作用。
+
+您不能从.o使用-mdynamic-no-pic. 使用 PIE 意味着代码生成不太理想，但地址随机化增加了一些安全性。
+
+```
+LD_NO_PIE = NO
+```
+### 8.11 Initialization Routine (INIT_ROUTINE)
+
+这是用于初始化的例程的名称。
+
+### 8.12 Link With Standard Libraries (LINK_WITH_STANDARD_LIBRARIES)
+
+启用此设置后，编译器驱动程序将自动将其标准库传递给链接器以在链接期间使用。如果需要，此标志可用于禁用与标准库的链接，然后可以将各个库作为其他链接器标志 (OTHER_LDFLAGS)传递。
+
+```
+LINK_WITH_STANDARD_LIBRARIES = YES
+```
+
+### 8.13 Mach-O Type (MACH_O_TYPE)
+
+此设置确定生成的二进制文件的格式以及在构建其他二进制文件时如何链接它。有关二进制类型的信息，请参阅Mach-O 编程主题中的构建 Mach-O 文件。
+
+* 可执行文件：可执行文件和独立二进制文件，无法链接。mh_execute
+* 动态库：动态库在构建时链接并在需要时自动加载。mh_dylib
+* Bundle： Bundle 库在运行时显式加载。mh_bundle
+* 静态库：静态库在构建时链接并在执行时加载。staticlib
+* 可重定位目标文件：目标文件是在构建时链接的单模块文件。mh_object
+
+```
+MACH_O_TYPE = mh_execute
+```
+
+### 8.14 Order File (ORDER_FILE)
+
+更改函数和数据布局顺序的文件路径。
+
+对于输出文件中的每个部分，该部分中在订单文件中指定的任何符号都将移动到其部分的开头，并按照与订单文件中相同的顺序进行布局。订单文件是每行一个符号名称的文本文件。以 a 开头的行#是注释。符号名称可以选择在其目标文件叶子名称和冒号（例如，foo.o:_foo）前面。这对于出现在多个文件中的静态函数/数据很有用。符号名称也可以可选地以体系结构开头（例如，ppc:_foo或ppc:foo.o:_foo）。这使您能够拥有一个适用于多种架构的订单文件。可以通过在订单文件中引用字符串来对文字 C 字符串进行排序（例如，"Hello, world\n"）。
+
+通常，您不应在调试或开发配置中指定订单文件，因为这会使链接的二进制文件对调试器的可读性降低。仅在发布或部署配置中使用它们。
+
+```
+ORDER_FILE = ./ManagerZP.order
+```
+
+### 8.15 Other Librarian Flags (OTHER_LIBTOOLFLAGS)
+
+此设置中定义的选项将传递给存档库管理器的所有调用，用于生成静态库。
+
+### 8.16 Other Linker Flags (OTHER_LDFLAGS)
+
+此设置中定义的选项被传递给链接器的调用。
+
+```
+OTHER_LDFLAGS =  -ObjC -l"AFNetworking" -l"Aspects" -l"AutoCoding" -l"BlocksKit" -l"CacheKit" -l"DZBasic" -l"DZInterfaces" -l"DZLogin" -l"DZModels" -l"DZNetwork" -l"DZSetting" -l"DZURLRoutes" -l"DZUserData" -l"FLAnimatedImage" -l"FMDB" -l"FlexLib" -l"HMSegmentedControl" -l"JXCategoryView" -l"KZAPM" -l"KZAltmanManager" -l"KZExtensions" -l"KZLogger" -l"KZModelCast" -l"KZMqttSDK" -l"KZODR" -l"KZPerformanceWolf" -l"KZPhotosBrowser" -l"KZTools" -l"KZURLCache" -l"KZWebImage" -l"MJRefresh" -l"Mantle" -l"Masonry" -l"ProtocolBuffers" -l"SDWebImage" -l"SQLCipher" -l"SSZipArchive" -l"SVProgressHUD" -l"UIAlertView+Blocks" -l"WeChatSDK" -l"WeiboSDK" -l"Yoga" -l"c++" -l"iconv" -l"icucore" -l"lottie-ios" -l"opencore-amrnb" -l"resolv" -l"snappy" -l"sqlite3" -l"stdc++" -l"xml2" -l"z" -framework "AMapFoundationKit" -framework "AMapSearchKit" -framework "ATAuthSDK" -framework "AVFoundation" -framework "Accelerate" -framework "App" -framework "CoreFoundation" -framework "CoreGraphics" -framework "CoreImage" -framework "CoreLocation" -framework "CoreMedia" -framework "CoreTelephony" -framework "CoreText" -framework "CoreVideo" -framework "FMDB" -framework "Flutter" -framework "FlutterPluginRegistrant" -framework "Foundation" -framework "GLKit" -framework "GT3Captcha" -framework "ImageIO" -framework "MAMapKit" -framework "MSDKDns" -framework "MetricKit" -framework "MobileCoreServices" -framework "NebulaRtcSDK" -framework "NebulaUploadSDK" -framework "Network" -framework "OpenGLES" -framework "Photos" -framework "PhotosUI" -framework "QuartzCore" -framework "Security" -framework "SystemConfiguration" -framework "TXLiteAVSDK_UGC" -framework "TencentCloudHuiyanSDKFace" -framework "Toast" -framework "TuringShieldCamRisk" -framework "UIKit" -framework "VideoToolbox" -framework "WebKit" -framework "WebP" -framework "YTCommonLiveness" -framework "YTFaceAlignmentTinyLiveness" -framework "YTFaceDetectorLiveness" -framework "YTFaceLiveReflect" -framework "YTFaceTrackerLiveness" -framework "YTPoseDetector" -framework "ZPFaceLiveDetectSDK" -framework "ZPIMSDK" -framework "ZPRTCSDK" -framework "du" -framework "flutter_keyboard_visibility" -framework "fluttertoast" -framework "iflyMSC" -framework "image_gallery_saver" -framework "mars" -framework "path_provider_ios" -framework "sqflite" -framework "tnnliveness" -framework "zp-sdk-eagle-eye" -framework "zp-sdk-matrix" -framework "zp-sdk-transport" -framework "zp-sdk-utils" -ObjC
+```
+
+### 8.17 Path to Link Map File (LD_MAP_FILE_PATH)
+
+此设置定义了在激活写入链接映射文件 (LD_GENERATE_MAP_FILE)设置时链接器写入的映射文件的路径。默认情况下，将为每个体系结构和构建变体编写一个单独的文件，这些文件将在 Intermediates 目录中为要链接其产品的目标生成。
+
+```
+LD_MAP_FILE_PATH = /Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Intermediates.noindex/ManagerZP.build/Release-iphoneos/ManagerZP.build/ManagerZP-LinkMap-normal-arm64.txt
+```
+
+### 8.18 Perform Single-Object Prelink (GENERATE_MASTER_OBJECT_FILE)
+
+激活此设置将导致由目标构建的目标文件被预链接ld -r到单个目标文件中，然后该目标文件将链接到最终产品中。这对于强制链接器在构建静态库之前解析符号并将目标文件链接到单个模块中很有用。此外，可以将一组单独的链接标志应用于预链接，从而允许对例如导出的符号进行额外控制。
+
+```
+GENERATE_MASTER_OBJECT_FILE = NO
+```
+
+### 8.19 Prelink libraries (PRELINK_LIBS)
+
+执行单对象预链接时要传递的其他库。
+
+### 8.20 Preserve Private External Symbols (KEEP_PRIVATE_EXTERNS)
+
+激活此设置将保留私有外部符号，而不是将它们变成静态符号。执行单对象预链接时也遵守此设置。
+
+```
+KEEP_PRIVATE_EXTERNS = NO
+```
+
+### 8.21 Quote Linker Arguments (LD_QUOTE_LINKER_ARGUMENTS_FOR_COMPILER_DRIVER)
+
+此设置控制是否应使用 引用链接器的参数-Xlinker。默认情况下，Xcode 通过调用用于在目标中构建源文件的编译器驱动程序来调用链接器，并且传递-Xlinker给引号参数将导致编译器驱动程序将它们传递给链接器（而不是试图在司机）。默认情况下，此设置已启用。禁用它会导致 Xcode 不使用-Xlinker将参数传递给链接器。如果目标已指示 Xcode 使用备用链接器（例如，通过将LD设置设置为另一个链接器的路径）并且该备用链接器无法识别-Xlinker.
+
+```
+LD_QUOTE_LINKER_ARGUMENTS_FOR_COMPILER_DRIVER = YES
+```
+
 #  查看 Build Settings 信息
 
 ```
