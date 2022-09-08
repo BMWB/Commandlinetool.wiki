@@ -1566,6 +1566,94 @@ Pascal 字符串文字采用"\pstring". 特殊的转义序列\p表示字符串�
 
 控制是否在标准系统目录中搜索头文件。禁用时，仅搜索您使用-I选项指定的目录（以及当前文件的目录，如果适用）。
 
+# 20、Apple Clang - Language - C++
+
+### C++ Language Dialect
+>CLANG_CXX_LANGUAGE_STANDARD 
+
+选择标准或非标准 C++ 语言方言。选项包括：
+
+* C++98：接受带有修正的 ISO C++ 1998，但不接受 GNU 扩展。-std=c++98
+ 
+* GNU++98：接受带有修正和 GNU 扩展的 ISO C++ 1998。-std=gnu++98
+ 
+* C++11：接受带有修正的 ISO C++ 2011 标准，但不接受 GNU 扩展。-std=c++11
+ 
+* GNU++11：接受带有修正和 GNU 扩展的 ISO C++ 2011 标准。-std=gnu++11
+ 
+* C++14：接受带有修正的 ISO C++ 2014 标准，但不接受 GNU 扩展。-std=c++14
+ 
+* GNU++14：接受带有修正和 GNU 扩展的 ISO C++ 2014 标准。-std=gnu++14
+ 
+* C++17：接受带有修正的 ISO C++ 2017 标准，但不接受 GNU 扩展。-std=c++17
+ 
+* GNU++17：接受带有修正和 GNU 扩展的 ISO C++ 2017 标准。-std=gnu++17
+ 
+* 编译器默认值：告诉编译器使用其默认的 C++ 语言方言。除非您有特殊需要，否则这通常是最佳选择。（目前相当于 GNU++98。）
+
+```
+CLANG_CXX_LANGUAGE_STANDARD = gnu++0x
+```
+
+### C++ Standard Library 
+>CLANG_CXX_LIBRARY 
+
+选择要使用的 C++ 标准库版本。
+
+* libstdc++：一个传统的 C++ 标准库，与 GCC 和 Clang 一起工作（默认）。
+
+* libc++：高度优化的 C++ 标准库，仅适用于 Clang，旨在支持新的 C++11 功能。
+
+```
+CLANG_CXX_LIBRARY = libc++
+```
+
+### Destroy Static Objects 
+>CLANG_ENABLE_CPP_STATIC_DESTRUCTORS 
+
+### Enable C++ Exceptions 
+>GCC_ENABLE_CPP_EXCEPTIONS 
+
+启用 C++ 异常处理。生成传播异常所需的额外代码。对于某些目标，这意味着 GCC 将为所有函数生成帧展开信息，这会产生显着的数据大小开销，尽管它不会影响执行。如果您不指定此选项，GCC 将默认为 C++ 等通常需要异常处理的语言启用它，并为 C 等通常不需要它的语言禁用它。但是，在编译需要与用 C++ 编写的异常处理程序正确互操作的 C 代码时，您可能需要启用此选项。
+
+### Enable C++ Runtime Types 
+>GCC_ENABLE_CPP_RTTI 
+
+dynamic_cast使用 C++ 运行时类型标识功能 (和)使用虚拟函数生成有关每个类的信息typeid。如果您不使用语言的这些部分，则可以使用此标志节省一些空间。请注意，异常处理使用相同的信息，但它会根据需要生成它。
+
+# 21、Apple Clang - Language - Modules
+
+### Allow Non-modular Includes In Framework Modules 
+>CLANG_ALLOW_NON_MODULAR_INCLUDES_IN_FRAMEWORK_MODULES 
+
+启用此设置允许从框架模块中使用非模块化包含。这本质上是不安全的，因为当导入框架和非模块化包含的任何客户端使用此类标头时，可能会导致重复定义。
+
+```
+CLANG_ALLOW_NON_MODULAR_INCLUDES_IN_FRAMEWORK_MODULES = NO
+```
+### Disable Private Modules Warnings 
+>CLANG_MODULES_DISABLE_PRIVATE_WARNING 
+
+禁用与推荐使用私有模块命名相关的警告。这仅在启用对模块的支持时才有意义。
+
+### Enable Clang Module Debugging 
+>CLANG_ENABLE_MODULE_DEBUGGING 
+
+启用此设置后，将使用模块和预编译头文件clang中可用的共享调试信息。clang这会产生更小的构建工件、更快的编译时间和更完整的调试信息。只有在构建带有调试信息的静态库以进行分发时，才应禁用此设置。
+
+### Enable Modules (C and Objective-C) 
+>CLANG_ENABLE_MODULES 
+
+允许使用系统 API 的模块。系统标头作为语义模块而不是原始标头导入。这可以导致更快的构建和项目索引。
+
+```
+CLANG_ENABLE_MODULES = YES
+```
+### Link Frameworks Automatically 
+>CLANG_MODULES_AUTOLINK 
+
+#import自动链接使用或引用的 SDK 框架#include。此功能还需要启用对模块的支持。此构建设置仅适用于 C 系列语言。
+
 参考：
 
 [Xcode Build Setting 整理](https://blog.csdn.net/zhhelnice/article/details/106891643)
