@@ -1207,6 +1207,65 @@ SUPPORTS_TEXT_BASED_API = NO
 TAPI_VERIFY_MODE = ErrorsOnly
 ```
 
+# Versioning(版本相关配置)
+
+### Current Project Version
+>CURRENT_PROJECT_VERSION 
+
+此设置定义项目的当前版本。该值必须是整数或浮点数，例如57or 365.8。
+
+```
+ CURRENT_PROJECT_VERSION = 2310
+```
+
+### Generated Versioning Source Filename 
+>VERSION_INFO_FILE 
+
+```
+VERSION_INFO_FILE = ManagerZP_vers.c
+```
+
+### Generated Versioning Variables 
+>VERSION_INFO_EXPORT_DECL 
+
+用于指定将由 Apple Generic Versioning 生成并编译到您的产品中的源文件的名称。默认情况下，此设置为$(PRODUCT_NAME)_vers.c。
+
+### Marketing Version 
+>MARKETING_VERSION 
+
+此设置定义项目的用户可见版本。该值对应于应用程序的Info.plist中的CFBundleShortVersionString键。
+
+```
+ MARKETING_VERSION = 7.11
+```
+
+### Versioning Name Prefix 
+>VERSION_INFO_PREFIX 
+
+用作生成的版本控制源文件中版本信息符号名称的前缀。如果您为导出的符号添加前缀，您可能希望将其设置为相同的前缀。
+
+### Versioning Name Suffix 
+>VERSION_INFO_SUFFIX
+
+用作生成的版本控制源文件中版本信息符号名称的后缀。这很少使用。
+
+### Versioning System 
+>VERSIONING_SYSTEM 
+
+选择用于对生成的文件进行版本标记的进程。
+
+* 无：不使用版本控制系统。
+* Apple Generic：使用当前项目版本设置。apple-generic
+
+### Versioning Username 
+>VERSION_INFO_BUILDER 
+
+这定义了对执行构建以包含在生成的 Apple 通用版本控制存根中的用户的引用。默认为USER环境变量的值。
+
+VERSION_INFO_BUILDER = admin
+
+
+
 参考：
 
 [Xcode Build Setting 整理](https://blog.csdn.net/zhhelnice/article/details/106891643)
