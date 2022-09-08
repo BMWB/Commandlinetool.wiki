@@ -1654,6 +1654,26 @@ CLANG_ENABLE_MODULES = YES
 
 #import自动链接使用或引用的 SDK 框架#include。此功能还需要启用对模块的支持。此构建设置仅适用于 C 系列语言。
 
+# 22、其他
+
+### Active Build Action 
+>ACTION
+
+标识正在执行的构建系统操作的字符串
+
+```
+ACTION = build
+```
+
+### 
+>AD_HOC_CODE_SIGNING_ALLOWED
+
+Xcode 使用的内部设置来确定是否可以使用临时签名身份。
+
+```
+AD_HOC_CODE_SIGNING_ALLOWED = NO
+```
+
 参考：
 
 [Xcode Build Setting 整理](https://blog.csdn.net/zhhelnice/article/details/106891643)
