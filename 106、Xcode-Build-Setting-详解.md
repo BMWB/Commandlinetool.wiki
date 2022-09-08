@@ -6,7 +6,7 @@
 
 ### Architectures (ARCHS)
 
-    将为其构建产品的体系结构列表。这通常设置为平台提供的预定义构建设置。如果指定了多个架构，则会生成通用二进制文件。
+将为其构建产品的体系结构列表。这通常设置为平台提供的预定义构建设置。如果指定了多个架构，则会生成通用二进制文件。
 
 例子：
 ```
@@ -21,12 +21,12 @@
 
 ### Additional SDKs (ADDITIONAL_SDKS)
 
-    任何稀疏 SDK 的位置，应分层在Base SDK (SDKROOT)指定的位置之上。如果列出了多个 SDK，则第一个具有最高优先级。此设置中指定的每个 SDK 都应该是“稀疏”SDK，例如，不是整个 macOS 版本的 SDK。
+任何稀疏 SDK 的位置，应分层在Base SDK (SDKROOT)指定的位置之上。如果列出了多个 SDK，则第一个具有最高优先级。此设置中指定的每个 SDK 都应该是“稀疏”SDK，例如，不是整个 macOS 版本的 SDK。
 
 
 ### Base SDK (SDKROOT)
 
-    构建期间使用的基础 SDK 的名称或路径。该产品将根据位于指定 SDK 中的头文件和库构建。此路径将添加到所有搜索路径，并将通过环境传递给编译器和链接器。可以在附加 SDK (ADDITIONAL_SDKS)设置中指定附加 SDK。
+构建期间使用的基础 SDK 的名称或路径。该产品将根据位于指定 SDK 中的头文件和库构建。此路径将添加到所有搜索路径，并将通过环境传递给编译器和链接器。可以在附加 SDK (ADDITIONAL_SDKS)设置中指定附加 SDK。
 
 例子：
 ```
@@ -37,9 +37,9 @@ SDKROOT = /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform
 
 ### Build Active Architecture Only (ONLY_ACTIVE_ARCH)
 
-    如果启用，则仅构建活动架构。
+如果启用，则仅构建活动架构。
 
-    如果为Yes，则仅编译当前指定Device的ARM处理器指令集。 当未指定特定设备（例如"Generic Device"运行目标）或者设置为No进行编译时，将编译"Valid Architectures"与"Architectures"交集的内容。
+如果为Yes，则仅编译当前指定Device的ARM处理器指令集。 当未指定特定设备（例如"Generic Device"运行目标）或者设置为No进行编译时，将编译"Valid Architectures"与"Architectures"交集的内容。
 
 例子：
 ```
@@ -49,7 +49,7 @@ ONLY_ACTIVE_ARCH = NO
 
 ### Supported Platforms (SUPPORTED_PLATFORMS)
 
-    可以使用基础 SDK 的受支持平台列表。如果可以使用不同的 SDK 为多个平台构建产品，则使用此设置。
+可以使用基础 SDK 的受支持平台列表。如果可以使用不同的 SDK 为多个平台构建产品，则使用此设置。
 
 例子:
 
@@ -60,7 +60,7 @@ ONLY_ACTIVE_ARCH = NO
 
 ### Valid Architectures (VALID_ARCHS)
 
-    实际应该为其构建目标的架构的空格分隔列表。对于每个目标，这与Architectures (ARCHS)中指定的列表相交，并构建结果集。这允许个别目标选择退出特定架构的构建。如果生成的架构集为空，则不会生成可执行文件。
+实际应该为其构建目标的架构的空格分隔列表。对于每个目标，这与Architectures (ARCHS)中指定的列表相交，并构建结果集。这允许个别目标选择退出特定架构的构建。如果生成的架构集为空，则不会生成可执行文件。
 
 例子：
 ```
@@ -72,11 +72,11 @@ VALID_ARCHS = arm64 x86_64
 
 ### Asset Pack Manifest URL Prefix (ASSET_PACK_MANIFEST_URL_PREFIX)
 
-    如果设置为空字符串以外的任何内容，则AssetPackManifest.plist文件中的每个 URL 都将包含此字符串，并附加资产包的名称。如果未设置，AssetPackManifest.plist则将根据资产包的构建位置形成适当的 URL。前缀字符串不会以任何方式转义或引用，因此任何必要的转义都必须是 URL 字符串的一部分。此设置仅影响AssetPackManifest.plist文件中的 URL — 它不影响资产包在本地文件系统中的构建位置。
+如果设置为空字符串以外的任何内容，则AssetPackManifest.plist文件中的每个 URL 都将包含此字符串，并附加资产包的名称。如果未设置，AssetPackManifest.plist则将根据资产包的构建位置形成适当的 URL。前缀字符串不会以任何方式转义或引用，因此任何必要的转义都必须是 URL 字符串的一部分。此设置仅影响AssetPackManifest.plist文件中的 URL — 它不影响资产包在本地文件系统中的构建位置。
 
 ### Embed Asset Packs In Product Bundle (EMBED_ASSET_PACKS_IN_PRODUCT_BUNDLE)
 
-    将所有构建的资产包嵌入到产品包中。由于这抵消了 On Demand Resources 功能的性能优势，因此它仅在无法使用资产包服务器时用于测试目的。
+将所有构建的资产包嵌入到产品包中。由于这抵消了 On Demand Resources 功能的性能优势，因此它仅在无法使用资产包服务器时用于测试目的。
 
 例子：
 
@@ -87,7 +87,7 @@ EMBED_ASSET_PACKS_IN_PRODUCT_BUNDLE = NO
 
 ### Enable On Demand Resources (ENABLE_ON_DEMAND_RESOURCES)
 
-    如果启用，标记的资产（文件和资产目录条目）将根据其标签组合内置到资产包中。未标记的资源被正常处理。
+如果启用，标记的资产（文件和资产目录条目）将根据其标签组合内置到资产包中。未标记的资源被正常处理。
 
 例子：
 
@@ -98,16 +98,16 @@ ENABLE_ON_DEMAND_RESOURCES = YES
 
 ### On Demand Resources Initial Install Tags (ON_DEMAND_RESOURCES_INITIAL_INSTALL_TAGS)
 
-    定义了一组初始 On Demand Resources 标签，这些标签将与您的应用程序一起下载和安装。
+定义了一组初始 On Demand Resources 标签，这些标签将与您的应用程序一起下载和安装。
 
 ### On Demand Resources Prefetch Order (ON_DEMAND_RESOURCES_PREFETCH_ORDER)
 
-    安装您的应用程序后，这定义了一组应下载的按需资源标签。这些标签是在您的应用程序初始安装后下载的，并将按照列表中提供的标签从第一个到最后的顺序下载。
+安装您的应用程序后，这定义了一组应下载的按需资源标签。这些标签是在您的应用程序初始安装后下载的，并将按照列表中提供的标签从第一个到最后的顺序下载。
 
 ## Build Locations(编译路径配置)
 
 ### Build Products Path (SYMROOT)
-    执行构建时放置所有产品的路径。通常，此路径不是针对每个目标设置的，而是针对每个项目或每个用户设置的。默认情况下，此设置为$(PROJECT_DIR)/build。
+执行构建时放置所有产品的路径。通常，此路径不是针对每个目标设置的，而是针对每个项目或每个用户设置的。默认情况下，此设置为$(PROJECT_DIR)/build。
 
 例子：
 ```
@@ -117,7 +117,7 @@ SYMROOT = /Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvo
 
 ### Intermediate Build Files Path (OBJROOT)
 
-    在构建期间将放置中间文件的路径。中间文件包括生成的源文件、目标文件等。Shell 脚本构建阶段也可以在此处放置和访问文件。通常，此路径不是针对每个目标设置的，而是针对每个项目或每个用户设置的。默认情况下，此设置为$(PROJECT_DIR)/build。
+在构建期间将放置中间文件的路径。中间文件包括生成的源文件、目标文件等。Shell 脚本构建阶段也可以在此处放置和访问文件。通常，此路径不是针对每个目标设置的，而是针对每个项目或每个用户设置的。默认情况下，此设置为$(PROJECT_DIR)/build。
 
 例子：
 ```
@@ -128,7 +128,7 @@ OBJROOT = /Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvo
 
 ### Precompiled Headers Cache Path (SHARED_PRECOMPS_DIR)
 
-    在构建期间放置预编译前缀头文件的路径。默认为$(OBJROOT)/SharedPrecompiledHeaders. 使用公共位置允许在多个项目之间共享预编译的头文件。
+在构建期间放置预编译前缀头文件的路径。默认为$(OBJROOT)/SharedPrecompiledHeaders. 使用公共位置允许在多个项目之间共享预编译的头文件。
 
 例子：
 ```
@@ -140,7 +140,7 @@ SHARED_PRECOMPS_DIR = /Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP
 
 ### Always Embed Swift Standard Libraries	(ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES)
 
-    始终将Swift标准库嵌入目标App中，即使目标不包含任何Swift代码。 例如，如果目标正在嵌入其他包含Swift的App，或者目标是不包含Swift但正在测试包含Swift的App的测试目标，则应启用此功能。 此设置仅适用于打包App，不适用于独立的二进制App。
+始终将Swift标准库嵌入目标App中，即使目标不包含任何Swift代码。 例如，如果目标正在嵌入其他包含Swift的App，或者目标是不包含Swift但正在测试包含Swift的App的测试目标，则应启用此功能。 此设置仅适用于打包App，不适用于独立的二进制App。
 
 例子：
 ```
@@ -150,7 +150,7 @@ ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO
 
 ### Build Libraries for Distribution	(BUILD_LIBRARY_FOR_DISTRIBUTION)
 
-    确保为发布而构建您的库。 对于Swift，这支持库的演变和模块接口文件的生成。
+确保为发布而构建您的库。 对于Swift，这支持库的演变和模块接口文件的生成。
 
 例子：
 ```
@@ -160,7 +160,7 @@ BUILD_LIBRARY_FOR_DISTRIBUTION = NO
 
 ### Build Variants	(BUILD_VARIANTS)
 
-    将生成的链接二进制文件的构建变体列表。 默认情况下，仅生成普通变体。 其他常见的值包括调试和配置文件。
+将生成的链接二进制文件的构建变体列表。 默认情况下，仅生成普通变体。 其他常见的值包括调试和配置文件。
 
 例子：
 ```
@@ -170,7 +170,7 @@ BUILD_VARIANTS = normal
 
 
 ### Compiler for C/C++/Objective-C (GCC_VERSION)
-    用于C，C ++和Objective-C的编译器。
+用于C，C ++和Objective-C的编译器。
 
 例子：
 ```
@@ -181,7 +181,7 @@ GCC_VERSION = com.apple.compilers.llvm.clang.1_0
 
 ### Debug Information Format	（DEBUG_INFORMATION_FORMAT）
 
-    release的调试信息的类型。
+release的调试信息的类型。
 
 例子：
 ```
@@ -192,7 +192,7 @@ DEBUG_INFORMATION_FORMAT = dwarf-with-dsym
 
 ### Enable Bitcode	(ENABLE_BITCODE)
 
-    激活此设置表示目标或项目应在编译期间为支持它的平台和体系结构生成位码。 对于存档版本，将在链接的二进制文件中生成位代码，以提交到App Store。 对于其他构建，编译器和链接器将检查代码是否符合生成位代码的要求，但不会生成实际的位代码。
+激活此设置表示目标或项目应在编译期间为支持它的平台和体系结构生成位码。 对于存档版本，将在链接的二进制文件中生成位代码，以提交到App Store。 对于其他构建，编译器和链接器将检查代码是否符合生成位代码的要求，但不会生成实际的位代码。
 
 ```
 ENABLE_BITCODE = NO
@@ -202,16 +202,16 @@ ENABLE_BITCODE = NO
 
 ### Enable Index-While-Building Functionality	(MTL_ENABLE_INDEX_STORE)
 
-    控制编译器在构建时是否应发出索引数据。
+控制编译器在构建时是否应发出索引数据。
 
 
 ### Enable Previews	(ENABLE_PREVIEWS)
 
-    如果启用，则将使用适合支持预览的选项来构建产品。
+如果启用，则将使用适合支持预览的选项来构建产品。
 
 ### Enable Testability	(ENABLE_TESTABILITY)
 
-    激活此设置后，将使用适合于运行自动化测试的选项来构建产品，例如使专用接口可用于测试。 这可能导致测试的运行速度比未启用可测试性的测试慢。
+激活此设置后，将使用适合于运行自动化测试的选项来构建产品，例如使专用接口可用于测试。 这可能导致测试的运行速度比未启用可测试性的测试慢。
 
 ```
 ENABLE_TESTABILITY = NO
@@ -220,7 +220,7 @@ ENABLE_TESTABILITY = NO
 
 ### Enable Testing Search Paths	(ENABLE_TESTING_SEARCH_PATHS)
 
-    指定构建系统是否应添加针对XCTest进行编译和链接所需的搜索路径。 如果目标是单元测试目标，或者目标明确链接到XCTest框架，则默认情况下启用此设置。
+指定构建系统是否应添加针对XCTest进行编译和链接所需的搜索路径。 如果目标是单元测试目标，或者目标明确链接到XCTest框架，则默认情况下启用此设置。
 
 ```
 ENABLE_TESTING_SEARCH_PATHS = NO
@@ -230,7 +230,7 @@ ENABLE_TESTING_SEARCH_PATHS = NO
 
 ### Excluded Source File Names	(EXCLUDED_SOURCE_FILE_NAMES)
 
-    模式列表（由fnmatch(3)定义）指定在目标构建阶段中处理文件时要明确排除的源文件名（另请参见包含的源文件名(INCLUDED_SOURCE_FILE_NAMES)）。 此设置可用于定义复杂的过滤器，应根据其他构建设置为其构建阶段中的文件； 例如，*。$（CURRENT_ARCH）.c值可用于根据所构建的体系结构排除特定文件。
+模式列表（由fnmatch(3)定义）指定在目标构建阶段中处理文件时要明确排除的源文件名（另请参见包含的源文件名(INCLUDED_SOURCE_FILE_NAMES)）。 此设置可用于定义复杂的过滤器，应根据其他构建设置为其构建阶段中的文件； 例如，*。$（CURRENT_ARCH）.c值可用于根据所构建的体系结构排除特定文件。
 
 ```
 EXCLUDED_SOURCE_FILE_NAMES = FLEX*
@@ -239,7 +239,7 @@ EXCLUDED_SOURCE_FILE_NAMES = FLEX*
 
 ### Generate Profiling Code	(GENERATE_PROFILING_CODE)
 
-    激活此设置将导致编译器和链接器生成性能分析代码。 例如，GCC将生成适用于gprof(1)的代码。
+激活此设置将导致编译器和链接器生成性能分析代码。 例如，GCC将生成适用于gprof(1)的代码。
 
 ```
 GENERATE_PROFILING_CODE = NO
@@ -248,14 +248,14 @@ GENERATE_PROFILING_CODE = NO
 
 ### Included Source File Names	(INCLUDED_SOURCE_FILE_NAMES)
 
-    模式列表（由fnmatch(3)定义）指定在目标构建阶段处理文件时显式包括的源文件的名称。 仅当与“排除的源文件名”（EXCLUDED_SOURCE_FILE_NAMES）结合使用时，此设置才有用，并且可用于定义复杂的过滤器，应针对该过滤器来构建阶段中的文件以响应其他构建设置。
+模式列表（由fnmatch(3)定义）指定在目标构建阶段处理文件时显式包括的源文件的名称。 仅当与“排除的源文件名”（EXCLUDED_SOURCE_FILE_NAMES）结合使用时，此设置才有用，并且可用于定义复杂的过滤器，应针对该过滤器来构建阶段中的文件以响应其他构建设置。
 
 
 ### Precompiled Header Uses Files From Build Directory	(PRECOMPS_INCLUDE_HEADERS_FROM_BUILT_PRODUCTS_DIR)
 
-    此设置可更好地控制项目之间共享预编译的前缀头文件。 默认情况下，如果构建目录不在项目目录中，则Xcode假定前缀头文件可能包含来自构建目录的头文件。 Xcode无法提前确定这一点，因为在需要信息时其他项目可能尚未内置到共享构建目录中。
+此设置可更好地控制项目之间共享预编译的前缀头文件。 默认情况下，如果构建目录不在项目目录中，则Xcode假定前缀头文件可能包含来自构建目录的头文件。 Xcode无法提前确定这一点，因为在需要信息时其他项目可能尚未内置到共享构建目录中。
     
-    如果前缀文件从不包含构建目录中的文件，则可以将其设置为NO，以改善预编译头的共享。 如果前缀确实使用了项目目录中构建目录中的文件，则可以将其设置为YES，以避免意外共享，否则可能导致构建失败。
+如果前缀文件从不包含构建目录中的文件，则可以将其设置为NO，以改善预编译头的共享。 如果前缀确实使用了项目目录中构建目录中的文件，则可以将其设置为YES，以避免意外共享，否则可能导致构建失败。
 
 ```
 PRECOMPS_INCLUDE_HEADERS_FROM_BUILT_PRODUCTS_DIR = YES
@@ -264,7 +264,7 @@ PRECOMPS_INCLUDE_HEADERS_FROM_BUILT_PRODUCTS_DIR = YES
 
 ### Require Only App-Extension-Safe API	(APPLICATION_EXTENSION_API_ONLY)
 
-    启用后，这将导致编译器和链接器禁止使用应用程序扩展不可用的API，并不允许链接到尚未启用此设置的情况下构建的框架。
+启用后，这将导致编译器和链接器禁止使用应用程序扩展不可用的API，并不允许链接到尚未启用此设置的情况下构建的框架。
 
 ```
 APPLICATION_EXTENSION_API_ONLY = NO
@@ -273,9 +273,9 @@ APPLICATION_EXTENSION_API_ONLY = NO
 
 ### Scan All Source Files for Includes	(SCAN_ALL_SOURCE_FILES_FOR_INCLUDES)
 
-    激活此设置将导致在计算依赖关系图时扫描所有源文件以查找包含（例如，头文件）的包含文件，在这种情况下，如果更改了包含文件，则下次包含该文件的目标文件被重建时，将重新构建包含文件。 内置的。 通常，仅扫描某些类型的文件，例如C语言源文件。
+激活此设置将导致在计算依赖关系图时扫描所有源文件以查找包含（例如，头文件）的包含文件，在这种情况下，如果更改了包含文件，则下次包含该文件的目标文件被重建时，将重新构建包含文件。 内置的。 通常，仅扫描某些类型的文件，例如C语言源文件。
     
-    如果您的项目包含不寻常类型的文件（使用自定义生成规则进行编译），则此设置很有用。
+如果您的项目包含不寻常类型的文件（使用自定义生成规则进行编译），则此设置很有用。
 
 ```
 SCAN_ALL_SOURCE_FILES_FOR_INCLUDES = NO
@@ -284,7 +284,7 @@ SCAN_ALL_SOURCE_FILES_FOR_INCLUDES = NO
 
 ### Validate Built Product(VALIDATE_PRODUCT)
 
-    如果启用，则在构建过程中对产品执行验证检查。
+如果启用，则在构建过程中对产品执行验证检查。
 
 ```
 VALIDATE_PRODUCT = YES
@@ -292,7 +292,7 @@ VALIDATE_PRODUCT = YES
 ```
 ### Validate Workspace (VALIDATE_WORKSPACE)
 
-    如果启用，则在构建过程中对工作区配置执行验证检查。
+如果启用，则在构建过程中对工作区配置执行验证检查。
 
 ```
 VALIDATE_WORKSPACE = NO
@@ -301,8 +301,29 @@ VALIDATE_WORKSPACE = NO
 
 ### Validate Workspace - Ignored Frameworks	(VALIDATE_WORKSPACE_SKIPPED_SDK_FRAMEWORKS)
 
-    在工作空间验证器中要禁止使用过时警告和缺少框架错误的框架名称列表。
+在工作空间验证器中要禁止使用过时警告和缺少框架错误的框架名称列表。
 
+## Deployment(部署配置)
+
+### Additional Strip Flags (STRIPFLAGS)
+
+剥离构建的链接产品时要传递的附加标志。
+
+### Alternate Install Group (ALTERNATE_GROUP)
+
+在备用权限文件 (ALTERNATE_PERMISSIONS_FILES)设置下列出的文件的组名或 gid 。
+    
+```
+ALTERNATE_GROUP = staff
+```
+
+### Alternate Install Owner (ALTERNATE_OWNER)
+在备用权限文件 (ALTERNATE_PERMISSIONS_FILES)设置下列出的文件的所有者名称或 uid 。
+```
+
+ALTERNATE_OWNER = admin
+
+```
 
 ##  查看 Build Settings 信息
 
