@@ -999,7 +999,7 @@ STRINGS_FILE_OUTPUT_ENCODING = binary
 WRAPPER_EXTENSION = app
 ```
 
-# Search Paths(搜索路径配置)
+# 11、Search Paths(搜索路径配置)
 
 ### Always Search User Paths (Deprecated) 
 >ALWAYS_SEARCH_USER_PATHS 
@@ -1078,7 +1078,7 @@ USE_HEADERMAP = YES
 
 这是编译 C、Objective-C、C++ 或 Objective-C++ 时编译器搜索包含或导入的用户头文件（引号中列出的头文件）的文件夹路径列表。路径由空格分隔，因此任何带有空格的路径都需要正确引用。有关如何使用此设置的更多详细信息，请参阅始终搜索用户路径（已弃用）(ALWAYS_SEARCH_USER_PATHS)。如果编译器不支持用户标头的概念，则搜索路径会附加到标头搜索路径 (HEADER_SEARCH_PATHS)中定义的任何现有标头搜索路径。
 
-# Signing(项目签名配置)
+# 12、Signing(项目签名配置)
 
 ### Code Signing Entitlements 
 >CODE_SIGN_ENTITLEMENTS 
@@ -1144,10 +1144,67 @@ ENABLE_HARDENED_RUNTIME = NO
 
 必须包含配置文件名称（或 UUID）。缺少或无效的配置文件将导致构建错误。与开发团队 (DEVELOPMENT_TEAM)结合使用以完全指定配置文件。
 
-
-
 ```
 PROVISIONING_PROFILE_SPECIFIER = DistShopzp
+```
+
+# 13、测试
+
+### Test Host 
+>TEST_HOST 
+
+注入一组测试的可执行文件的路径。只有在测试应用程序或其他可执行文件时才指定此设置。
+
+### Treat missing baselines as test failures 
+>TREAT_MISSING_BASELINES_AS_TEST_FAILURES 
+
+在运行通过 测量性能的测试时，将XCTestCase缺少的基线报告为测试失败。
+
+```
+TREAT_MISSING_BASELINES_AS_TEST_FAILURES = NO
+```
+
+# 14、Text-Based API
+
+### Enable Text-Based Stubs Generation 
+>GENERATE_TEXT_BASED_STUBS 
+
+为动态库和框架生成基于文本的存根。
+
+```
+GENERATE_TEXT_BASED_STUBS = NO
+```
+
+### Enable Text-Based Stubs Inlining 
+>INLINE_PRIVATE_FRAMEWORKS 
+
+为基于文本的存根启用私有框架内联。
+
+```
+INLINE_PRIVATE_FRAMEWORKS = NO
+```
+
+### Other Text-Based InstallAPI Flags 
+>OTHER_TAPI_FLAGS 
+
+此设置中定义的选项将传递给Text-Based InstallAPI工具的调用。
+
+### Supports Text-Based InstallAPI 
+>SUPPORTS_TEXT_BASED_API 
+
+Enable 表示目标支持Text-Based InstallAPI，这将在构建期间启用它的生成install。
+
+```
+SUPPORTS_TEXT_BASED_API = NO
+```
+
+### Text-Based InstallAPI Verification Mode 
+>TAPI_VERIFY_MODE 
+
+选择构建时要报告的警告和错误级别Text-Based InstallAPI。
+
+```
+TAPI_VERIFY_MODE = ErrorsOnly
 ```
 
 参考：
