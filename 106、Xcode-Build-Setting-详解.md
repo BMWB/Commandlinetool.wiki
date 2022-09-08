@@ -628,6 +628,49 @@ KEEP_PRIVATE_EXTERNS = NO
 LD_QUOTE_LINKER_ARGUMENTS_FOR_COMPILER_DRIVER = YES
 ```
 
+### 8.22 Re-Exported Framework Names (REEXPORTED_FRAMEWORK_NAMES)
+
+应该从构建的库中重新导出其符号的框架名称列表。
+
+### 8.23 Re-Exported Library Paths (REEXPORTED_LIBRARY_PATHS)
+
+应该从构建的库中重新导出其符号的库路径列表。
+
+### 8.24 Runpath Search Paths (LD_RUNPATH_SEARCH_PATHS)
+
+这是要添加到runpath正在创建的图像的搜索路径列表的路径列表。在运行时，在搜索加载路径dyld以. 请参阅动态库编程主题。runpath@rpath/
+
+```
+LD_RUNPATH_SEARCH_PATHS = /usr/lib/swift  '@executable_path/Frameworks' '@loader_path/Frameworks' @executable_path/Frameworks
+```
+
+### 8.25 Separately Edit Symbols (fSEPARATE_SYMBOL_EDIT)
+在要编辑链接产品的符号时激活此设置将导致通过单独调用nmedit(1). 否则，如果可能，将在链接期间进行编辑。
+
+
+### 8.26 Single-Object Prelink Flags (PRELINK_FLAGS)
+
+执行单对象预链接时要传递的附加标志。
+
+### 8.27 Symbol Ordering Flags (SECTORDER_FLAGS)
+
+这些标志通常用于指定在段内对符号进行排序的-sectorder选项，例如ld.
+
+通常，您不应在调试或开发配置中指定符号排序选项，因为这会使链接的二进制文件对调试器的可读性降低。仅在发布或部署配置中使用它们。
+
+### 8.28 Unexported Symbols File (UNEXPORTED_SYMBOLS_FILE)
+
+文件的项目相对路径，其中列出了不导出的符号。有关ld -exported_symbols_list导出符号的详细信息，请参阅。
+
+### 8.29 Warning Linker Flags (WARNING_LDFLAGS)
+
+这些标志与链接器调用一起传递，默认情况下将-no_arch_warnings标志提供给链接器以避免在多架构构建期间生成许多警告。
+
+### 8.30 Write Link Map File (LD_GENERATE_MAP_FILE)
+激活此设置将导致链接器将映射文件写入磁盘，其中详细说明了输出图像中的所有符号及其地址。映射文件的路径由链接映射文件的路径 (LD_MAP_FILE_PATH)设置定义。
+
+
+
 #  查看 Build Settings 信息
 
 ```
