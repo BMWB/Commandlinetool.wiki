@@ -1207,7 +1207,7 @@ SUPPORTS_TEXT_BASED_API = NO
 TAPI_VERIFY_MODE = ErrorsOnly
 ```
 
-# Versioning(版本相关配置)
+# 15、Versioning(版本相关配置)
 
 ### Current Project Version
 >CURRENT_PROJECT_VERSION 
@@ -1264,7 +1264,165 @@ VERSION_INFO_FILE = ManagerZP_vers.c
 
 VERSION_INFO_BUILDER = admin
 
+# 16、Apple Clang - Address Sanitizer
 
+### Enable C++ Container Overflow Checks
+
+>CLANG_ADDRESS_SANITIZER_CONTAINER_OVERFLOW
+
+启用 Address Sanitizer 时检查 C++ 容器溢出。
+
+此检查需要使用 Address Sanitizer 构建整个应用程序。如果不是，它可能会报告误报。
+
+# 17、Apple Clang - Code Generation
+
+### Debug Information Level
+>CLANG_DEBUG_INFORMATION_LEVEL 
+
+切换启用调试符号时发出的调试信息量。这可能会影响生成的调试信息的大小，这在某些情况下对于大型项目可能很重要，例如在使用 LTO 时。
+
+### Enable Additional Vector Extensions
+>CLANG_X86_VECTOR_INSTRUCTIONS
+
+启用扩展向量指令的使用。仅在针对英特尔架构时使用。
+
+### Enable Code Coverage Support 
+>CLANG_ENABLE_CODE_COVERAGE 
+
+支持使用代码覆盖率工具进行构建。这仅在构建启用了代码覆盖时使用，这通常通过 Xcode 方案设置完成。
+
+### Enforce Strict Aliasing 
+>GCC_STRICT_ALIASING 
+
+通过更积极地假设指针是否可以与其他指针指向相同的对象来优化代码。大量使用指针的程序可能会从中受益，但不严格遵循 ISO C 规则关于可以访问对象的类型的程序可能会出现意外行为。
+
+
+### Generate Debug Symbols 
+>GCC_GENERATE_DEBUGGING_SYMBOLS 
+
+启用或禁用调试符号的生成。启用调试符号后，可以通过调试信息格式 (DEBUG_INFORMATION_FORMAT)设置控制详细程度。
+
+
+### Generate Legacy Test Coverage Files 
+>GCC_GENERATE_TEST_COVERAGE_FILES 
+
+激活此设置会生成一个notes文件，gcov代码覆盖实用程序可以使用该文件来显示程序覆盖率。
+
+### Generate Position-Dependent Executable  
+>LD_NO_PIE 
+
+激活此设置将阻止 Xcode 构建与位置无关 (PIE) 的主可执行文件。当面向 macOS 10.7 或更高版本时，PIE 是主要可执行文件的默认设置，因此激活此设置将改变该行为。当面向 OS X 10.6 或更早版本时，或者为 i386 构建时，PIE 不是默认设置，因此激活此设置没有任何作用。
+
+您不能从.o使用-mdynamic-no-pic. 使用 PIE 意味着代码生成不太理想，但地址随机化增加了一些安全性。
+
+```
+LD_NO_PIE = NO
+```
+
+### Inline Methods Hidden 
+>GCC_INLINES_ARE_PRIVATE_EXTERN 
+
+启用后，将声明内联方法的外联副本private extern。
+
+```
+GCC_INLINES_ARE_PRIVATE_EXTERN = YES
+```
+
+### Instrument Program Flow 
+>GCC_INSTRUMENT_PROGRAM_FLOW_ARCS 
+
+激活此设置表示应添加代码以便检测程序流弧。
+
+### Kernel Development Mode 
+>GCC_ENABLE_KERNEL_DEVELOPMENT 
+
+激活此设置启用内核开发模式。
+
+### Link-Time Optimization 
+>LLVM_LTO 
+
+启用此设置允许在链接期间跨文件边界进行优化。
+
+* No：已禁用。不要使用链接时优化。
+
+* Monolithic Link-Time Optimization：此模式执行二进制文件的单体链接时间优化，将所有可执行代码组合到一个单元中并运行积极的编译器优化。
+
+* Incremental Link-Time Optimization：此模式执行二进制文件的分区链接时间优化，在编译单元之间内联，并在每个单元上并行运行积极的编译器优化。与单片 LTO 相比，这可以实现快速增量构建并使用更少的内存。
+
+
+
+### Make Strings Read-Only 
+>GCC_REUSE_STRINGS 
+
+重用字符串文字。
+
+### No Common Blocks 
+>GCC_NO_COMMON_BLOCKS 
+
+在 C 语言中，甚至在目标文件的数据部分中分配未初始化的全局变量，而不是将它们生成为公共块。这样做的效果是，如果在两个不同的编译中声明了相同的变量（不带extern），则在链接它们时会出现错误。
+
+```
+ GCC_NO_COMMON_BLOCKS = YES
+```
+
+### Optimization Level 
+>GCC_OPTIMIZATION_LEVEL 
+
+指定生成的代码针对速度和二进制大小进行优化的程度。
+
+* None：不优化。-O0
+  使用此设置，编译器的目标是降低编译成本并使调试产生预期的结果。语句是独立的——如果你在语句之间用断点停止程序，那么你可以为任何变量分配一个新值，或者将程序计数器更改为函数中的任何其他语句，并准确地从源代码中获得你期望的结果。
+
+* Fast：优化编译需要更多时间，大型函数需要更多内存。-O1
+  使用此设置，编译器会尝试减少代码大小和执行时间，而不执行任何需要大量编译时间的优化。在 Apple 的编译器中，优化时默认禁用严格别名、块重新排序和块间调度。
+
+* Faster：编译器执行几乎所有支持的优化，不涉及空间速度折衷。-O2
+  使用此设置，编译器不会执行循环展开或函数内联或寄存器重命名。与Fast设置相比，此设置增加了编译时间和生成代码的性能。
+
+* Fastest：打开Faster设置指定的所有优化，并打开函数内联和寄存器重命名选项。此设置可能会导致更大的二进制文件。-O3
+
+* Fastest, Smallest：优化尺寸。此设置启用Faster通常不会增加代码大小的所有优化。它还执行旨在减少代码大小的进一步优化。-Os
+
+* Fastest, Aggressive Optimizations：此设置启用Fastest但也启用可能会破坏严格标准合规性但应该在行为良好的代码上运行良好的激进优化。-Ofast
+
+### Optimization Profile File 
+>CLANG_OPTIMIZATION_PROFILE_FILE 
+
+启用使用优化配置文件 (CLANG_USE_OPTIMIZATION_PROFILE)时要使用的配置文件数据文件的路径。
+
+### Relax IEEE Compliance 
+>OPENCL_FAST_RELAXED_MATH 
+
+这允许对可能违反 IEEE 754 标准的浮点算术进行优化，以及OpenCL在第 7.4 节中定义的单精度浮点数、第 9.3.9 节中定义的双精度浮点数和边缘情况行为OpenCL1.1 规范的第 7.5 节。
+
+这是一种性能优化。
+
+此选项导致在程序__FAST_RELAXED_MATH__中定义预处理器宏OpenCL。
+
+
+### Statics are Thread-Safe 
+>GCC_THREADSAFE_STATICS 
+
+发出额外代码以使用 C++ ABI 中指定的例程进行局部静态的线程安全初始化。您可以禁用此选项以稍微减少不需要线程安全的代码中的代码大小。
+
+### Symbols Hidden by Default 
+>GCC_SYMBOLS_PRIVATE_EXTERN 
+
+启用后，除非在代码中private extern明确标记为要导出，否则将声明所有符号。__attribute__((visibility("default")))如果未启用，则导出所有符号，除非明确标记为private extern. 请参阅C++ 运行时环境编程指南中的控制符号可见性。
+
+```
+GCC_SYMBOLS_PRIVATE_EXTERN = YES
+```
+
+### Unroll Loops 
+>GCC_UNROLL_LOOPS 
+
+展开循环。展开会使代码变大，但可以通过减少执行的分支数量来加快速度。
+
+### Use Optimization Profile 
+>CLANG_USE_OPTIMIZATION_PROFILE 
+
+启用此设置后，clang将在构建目标时使用为目标收集的优化配置文件。
 
 参考：
 
