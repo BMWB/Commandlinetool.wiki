@@ -1461,37 +1461,80 @@ OTHER_SWIFT_FLAGS =  -D COCOAPODS -Xcc -fmodule-map-file="/Users/admin/Desktop/D
 ### 'char' Type Is Unsigned
 >GCC_CHAR_IS_UNSIGNED_CHAR 
 
+启用此设置会导致char默认未签名，禁用它会导致char默认签名。
+
 ### Allow 'asm', 'inline', 'typeof' 
 >GCC_ENABLE_ASM_KEYWORD 
+
+控制是否将asm、inline和typeof视为关键字或是否可以将它们用作标识符。
 
 ### C Language Dialect 
 >GCC_C_LANGUAGE_STANDARD 
 
+选择标准或非标准 C 语言方言。
+
+* ANSI C：接受 ISO C90 和 ISO C++，关闭不兼容的 GNU 扩展。-ansi
+* 不兼容的 GNU 扩展包括asm、inline和typeof关键字（但不是等效__asm__的__inline__、 和__typeof__形式）以及//注释的语法。此设置还启用三元组。
+
+* C89：接受 ISO C90 (1990)，但不接受 GNU 扩展。-std=c89
+ 
+* GNU89：接受 ISO C90 和 GNU 扩展。-std=gnu89
+ 
+* C99：接受 ISO C99 (1999)，但不接受 GNU 扩展。-std=c99
+ 
+* GNU99：接受 ISO C99 和 GNU 扩展。-std=gnu99
+ 
+* C11：接受 ISO C11 (2011)，但不接受 GNU 扩展。-std=c11
+ 
+* GNU11：接受 ISO C11 和 GNU 扩展。-std=gnu11
+ 
+* 编译器默认值：告诉编译器使用其默认的 C 语言方言。除非您有特殊需要，否则这通常是最佳选择。（目前相当于 GNU99。）
+
+```
 GCC_C_LANGUAGE_STANDARD = gnu99
+```
 
 ### CodeWarrior/MS-Style Inline Assembly 
 >GCC_CW_ASM_SYNTAX 
 
+除标准 GCC 语法外，还为内联汇编代码启用 CodeWarrior/Microsoft 语法。
 ### Compile Sources As 
 >GCC_INPUT_FILETYPE 
+
+指定是否根据每个源文件的文件类型编译每个源文件，或者是否将目标中的所有源文件视为属于特定语言的文件。
 
 ### Enable Linking With Shared Libraries 
 >GCC_LINK_WITH_DYNAMIC_LIBRARIES 
 
+启用此选项允许链接共享库。这是大多数产品类型的默认设置。
+
 ### Enable Trigraphs 
 >GCC_ENABLE_TRIGRAPHS 
 
+控制源代码中是否允许使用三元组。
 ### Generate Floating Point Library Calls 
 >GCC_ENABLE_FLOATING_POINT_LIBRARY_CALLS 
 
+生成包含浮点库调用的输出。
 ### Increase Sharing of Precompiled Headers 
 >GCC_INCREASE_PRECOMPILED_HEADER_SHARING 
 
+启用此选项将增加共享相同前缀头和预编译头目录的目标之间的预编译头共享。
+
+Xcode 通过基于用于创建 PCH 的编译器的命令行选项生成哈希值来区分预编译头 (PCH) 文件。启用此选项将从该哈希中排除某些编译器选项。目前，此选项将从散列中排除搜索路径选项（-I, -iquote, -isystem, -F, ）。-L
+
+增加 PCH 文件的共享会带来一些风险——如果两个目标使用相同的前缀标头但具有不同的包含路径，导致前缀标头在预编译时包含不同的文件，那么可能会导致微妙的问题，因为一个目标将使用一个 PCH，是使用其他目标包含的文件构建的。在这种情况下，必须关闭此选项以强制执行正确性。
 ### Precompile Prefix Header 
 >GCC_PRECOMPILE_PREFIX_HEADER 
 
+为前缀标头生成预编译标头，这应该会减少总体构建时间。
+
+如果前缀头或它包含的任何文件的内容很少更改，则预编译前缀头将是最有效的。如果前缀标头或其包含的任何文件的内容经常更改，则可能会对整体构建时间产生负面影响。
+
 ### Prefix Header 
 >GCC_PREFIX_HEADER 
+
+隐式包含命名的标头。给定的路径应该是项目相对路径或绝对路径。
 
 ```
 GCC_PREFIX_HEADER = /Users/admin/Desktop/DZ/managerzp/ManagerZP/PrefixHeader.pch
@@ -1499,14 +1542,29 @@ GCC_PREFIX_HEADER = /Users/admin/Desktop/DZ/managerzp/ManagerZP/PrefixHeader.pch
 ### Recognize Builtin Functions 
 >GCC_ENABLE_BUILTIN_FUNCTIONS 
 
+控制是否识别不以__builtin_as 前缀开头的内置函数。
+
+GCC 通常会生成特殊代码来更有效地处理某些内置函数；例如，调用alloca可能成为直接调整堆栈的单个指令，调用memcpy可能成为内联复制循环。生成的代码通常更小更快，但由于函数调用不再如此显示，因此您不能在这些调用上设置断点，也不能通过链接不同的库来更改函数的行为。此外，当函数被识别为内置函数时，GCC 可能会使用有关该函数的信息来警告调用该函数的问题，或者生成更高效的代码，即使生成的代码仍然包含对该函数的调用。例如，对于-Wformat对 的错误调用会给出警告printf，当printf是内置的，并且strlen已知不会修改全局内存。
+
 ### Recognize Pascal Strings 
 >GCC_ENABLE_PASCAL_STRINGS 
+
+识别和构造 Pascal 风格的字符串文字。不鼓励在新代码中使用它。
+
+Pascal 字符串文字采用"\pstring". 特殊的转义序列\p表示字符串的 Pascal 长度字节，并将在编译时替换为后面的字符数。可能仅出现在字符串文字的\p开头，并且可能不会出现在宽字符串文字中或作为整数常量出现。
+
 
 ### Short Enumeration Constants 
 >GCC_SHORT_ENUMS 
 
+使枚举仅与可能值范围所需的一样大。
+
+此设置生成的代码可能与没有此设置或 macOS 框架生成的代码二进制兼容。
+
 ### Use Standard System Header Directory Searching 
 >GCC_USE_STANDARD_INCLUDE_SEARCHING 
+
+控制是否在标准系统目录中搜索头文件。禁用时，仅搜索您使用-I选项指定的目录（以及当前文件的目录，如果适用）。
 
 参考：
 
