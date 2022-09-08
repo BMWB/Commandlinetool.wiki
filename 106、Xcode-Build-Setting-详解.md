@@ -4,7 +4,8 @@
 
 # 1、Architectures(架构配置)
 
-### 1.1 Architectures (ARCHS)
+### 1.1 Architectures 
+>ARCHS
 
 将为其构建产品的体系结构列表。这通常设置为平台提供的预定义构建设置。如果指定了多个架构，则会生成通用二进制文件。
 
@@ -19,12 +20,14 @@
     ARCHS_UNIVERSAL_IPHONE_OS = armv7 arm64
 ```
 
-### 1.2 Additional SDKs (ADDITIONAL_SDKS)
+### 1.2 Additional SDKs 
+>ADDITIONAL_SDKS
 
 任何稀疏 SDK 的位置，应分层在Base SDK (SDKROOT)指定的位置之上。如果列出了多个 SDK，则第一个具有最高优先级。此设置中指定的每个 SDK 都应该是“稀疏”SDK，例如，不是整个 macOS 版本的 SDK。
 
 
-### 1.3 Base SDK (SDKROOT)
+### 1.3 Base SDK 
+>SDKROOT
 
 构建期间使用的基础 SDK 的名称或路径。该产品将根据位于指定 SDK 中的头文件和库构建。此路径将添加到所有搜索路径，并将通过环境传递给编译器和链接器。可以在附加 SDK (ADDITIONAL_SDKS)设置中指定附加 SDK。
 
@@ -35,7 +38,8 @@ SDKROOT = /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform
 ```
 
 
-### 1.4 Build Active Architecture Only (ONLY_ACTIVE_ARCH)
+### 1.4 Build Active Architecture Only 
+>ONLY_ACTIVE_ARCH
 
 如果启用，则仅构建活动架构。
 
@@ -47,7 +51,8 @@ ONLY_ACTIVE_ARCH = NO
 ```
 
 
-### 1.5 Supported Platforms (SUPPORTED_PLATFORMS)
+### 1.5 Supported Platforms 
+>SUPPORTED_PLATFORMS
 
 可以使用基础 SDK 的受支持平台列表。如果可以使用不同的 SDK 为多个平台构建产品，则使用此设置。
 
@@ -58,7 +63,8 @@ ONLY_ACTIVE_ARCH = NO
 ```
 
 
-### 1.6 Valid Architectures (VALID_ARCHS)
+### 1.6 Valid Architectures 
+>VALID_ARCHS
 
 实际应该为其构建目标的架构的空格分隔列表。对于每个目标，这与Architectures (ARCHS)中指定的列表相交，并构建结果集。这允许个别目标选择退出特定架构的构建。如果生成的架构集为空，则不会生成可执行文件。
 
@@ -70,11 +76,13 @@ VALID_ARCHS = arm64 x86_64
 
 # 2、Assets(按需加载资源配置)
 
-### 2.1 Asset Pack Manifest URL Prefix (ASSET_PACK_MANIFEST_URL_PREFIX)
+### 2.1 Asset Pack Manifest URL Prefix 
+>ASSET_PACK_MANIFEST_URL_PREFIX
 
 如果设置为空字符串以外的任何内容，则AssetPackManifest.plist文件中的每个 URL 都将包含此字符串，并附加资产包的名称。如果未设置，AssetPackManifest.plist则将根据资产包的构建位置形成适当的 URL。前缀字符串不会以任何方式转义或引用，因此任何必要的转义都必须是 URL 字符串的一部分。此设置仅影响AssetPackManifest.plist文件中的 URL — 它不影响资产包在本地文件系统中的构建位置。
 
-### 2.2 Embed Asset Packs In Product Bundle (EMBED_ASSET_PACKS_IN_PRODUCT_BUNDLE)
+### 2.2 Embed Asset Packs In Product Bundle 
+>EMBED_ASSET_PACKS_IN_PRODUCT_BUNDLE
 
 将所有构建的资产包嵌入到产品包中。由于这抵消了 On Demand Resources 功能的性能优势，因此它仅在无法使用资产包服务器时用于测试目的。
 
@@ -85,7 +93,8 @@ EMBED_ASSET_PACKS_IN_PRODUCT_BUNDLE = NO
 
 ```
 
-### 2.3 Enable On Demand Resources (ENABLE_ON_DEMAND_RESOURCES)
+### 2.3 Enable On Demand Resources 
+>ENABLE_ON_DEMAND_RESOURCES
 
 如果启用，标记的资产（文件和资产目录条目）将根据其标签组合内置到资产包中。未标记的资源被正常处理。
 
@@ -96,17 +105,21 @@ ENABLE_ON_DEMAND_RESOURCES = YES
 ```
 
 
-### 2.4 On Demand Resources Initial Install Tags (ON_DEMAND_RESOURCES_INITIAL_INSTALL_TAGS)
+### 2.4 On Demand Resources Initial Install Tags 
+>ON_DEMAND_RESOURCES_INITIAL_INSTALL_TAGS
 
 定义了一组初始 On Demand Resources 标签，这些标签将与您的应用程序一起下载和安装。
 
-### 2.5 On Demand Resources Prefetch Order (ON_DEMAND_RESOURCES_PREFETCH_ORDER)
+### 2.5 On Demand Resources Prefetch Order 
+>ON_DEMAND_RESOURCES_PREFETCH_ORDER
 
 安装您的应用程序后，这定义了一组应下载的按需资源标签。这些标签是在您的应用程序初始安装后下载的，并将按照列表中提供的标签从第一个到最后的顺序下载。
 
 ## 3、Build Locations(编译路径配置)
 
-### 3.1 Build Products Path (SYMROOT)
+### 3.1 Build Products Path 
+>SYMROOT
+
 执行构建时放置所有产品的路径。通常，此路径不是针对每个目标设置的，而是针对每个项目或每个用户设置的。默认情况下，此设置为$(PROJECT_DIR)/build。
 
 例子：
@@ -115,7 +128,8 @@ SYMROOT = /Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvo
 
 ```
 
-### 3.2 Intermediate Build Files Path (OBJROOT)
+### 3.2 Intermediate Build Files Path 
+>OBJROOT
 
 在构建期间将放置中间文件的路径。中间文件包括生成的源文件、目标文件等。Shell 脚本构建阶段也可以在此处放置和访问文件。通常，此路径不是针对每个目标设置的，而是针对每个项目或每个用户设置的。默认情况下，此设置为$(PROJECT_DIR)/build。
 
@@ -126,7 +140,8 @@ OBJROOT = /Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvo
 ```
 
 
-### 3.3 Precompiled Headers Cache Path (SHARED_PRECOMPS_DIR)
+### 3.3 Precompiled Headers Cache Path 
+>SHARED_PRECOMPS_DIR
 
 在构建期间放置预编译前缀头文件的路径。默认为$(OBJROOT)/SharedPrecompiledHeaders. 使用公共位置允许在多个项目之间共享预编译的头文件。
 
@@ -138,7 +153,8 @@ SHARED_PRECOMPS_DIR = /Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP
 
 # 4、Build Options(编译配置)
 
-### 4.1 Always Embed Swift Standard Libraries	(ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES)
+### 4.1 Always Embed Swift Standard Libraries	
+>ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES
 
 始终将Swift标准库嵌入目标App中，即使目标不包含任何Swift代码。 例如，如果目标正在嵌入其他包含Swift的App，或者目标是不包含Swift但正在测试包含Swift的App的测试目标，则应启用此功能。 此设置仅适用于打包App，不适用于独立的二进制App。
 
@@ -148,7 +164,8 @@ ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO
 
 ```
 
-### 4.2 Build Libraries for Distribution	(BUILD_LIBRARY_FOR_DISTRIBUTION)
+### 4.2 Build Libraries for Distribution	
+>BUILD_LIBRARY_FOR_DISTRIBUTION
 
 确保为发布而构建您的库。 对于Swift，这支持库的演变和模块接口文件的生成。
 
@@ -158,7 +175,8 @@ BUILD_LIBRARY_FOR_DISTRIBUTION = NO
 
 ```
 
-### 4.3 Build Variants	(BUILD_VARIANTS)
+### 4.3 Build Variants	
+>BUILD_VARIANTS
 
 将生成的链接二进制文件的构建变体列表。 默认情况下，仅生成普通变体。 其他常见的值包括调试和配置文件。
 
@@ -169,7 +187,9 @@ BUILD_VARIANTS = normal
 ```
 
 
-### 4.4 Compiler for C/C++/Objective-C (GCC_VERSION)
+### 4.4 Compiler for C/C++/Objective-C 
+>GCC_VERSION
+>
 用于C，C ++和Objective-C的编译器。
 
 例子：
@@ -179,7 +199,8 @@ GCC_VERSION = com.apple.compilers.llvm.clang.1_0
 ```
 
 
-### 4.5 Debug Information Format	（DEBUG_INFORMATION_FORMAT）
+### 4.5 Debug Information Format	
+>DEBUG_INFORMATION_FORMAT
 
 release的调试信息的类型。
 
@@ -190,7 +211,8 @@ DEBUG_INFORMATION_FORMAT = dwarf-with-dsym
 ```
 
 
-### 4.6 Enable Bitcode	(ENABLE_BITCODE)
+### 4.6 Enable Bitcode	
+>ENABLE_BITCODE
 
 激活此设置表示目标或项目应在编译期间为支持它的平台和体系结构生成位码。 对于存档版本，将在链接的二进制文件中生成位代码，以提交到App Store。 对于其他构建，编译器和链接器将检查代码是否符合生成位代码的要求，但不会生成实际的位代码。
 
@@ -200,16 +222,19 @@ ENABLE_BITCODE = NO
 ```
 
 
-### 4.7 Enable Index-While-Building Functionality	(MTL_ENABLE_INDEX_STORE)
+### 4.7 Enable Index-While-Building Functionality	
+>MTL_ENABLE_INDEX_STORE
 
 控制编译器在构建时是否应发出索引数据。
 
 
-### 4.8 Enable Previews	(ENABLE_PREVIEWS)
+### 4.8 Enable Previews	
+>ENABLE_PREVIEWS
 
 如果启用，则将使用适合支持预览的选项来构建产品。
 
-### 4.9 Enable Testability	(ENABLE_TESTABILITY)
+### 4.9 Enable Testability	
+>ENABLE_TESTABILITY
 
 激活此设置后，将使用适合于运行自动化测试的选项来构建产品，例如使专用接口可用于测试。 这可能导致测试的运行速度比未启用可测试性的测试慢。
 
@@ -218,7 +243,8 @@ ENABLE_TESTABILITY = NO
 
 ```
 
-### 4.10 Enable Testing Search Paths	(ENABLE_TESTING_SEARCH_PATHS)
+### 4.10 Enable Testing Search Paths	
+>ENABLE_TESTING_SEARCH_PATHS
 
 指定构建系统是否应添加针对XCTest进行编译和链接所需的搜索路径。 如果目标是单元测试目标，或者目标明确链接到XCTest框架，则默认情况下启用此设置。
 
@@ -228,7 +254,7 @@ ENABLE_TESTING_SEARCH_PATHS = NO
 ```
 
 
-### 4.12 Excluded Source File Names	(EXCLUDED_SOURCE_FILE_NAMES)
+### 4.12 Excluded Source File Names	>EXCLUDED_SOURCE_FILE_NAMES
 
 模式列表（由fnmatch(3)定义）指定在目标构建阶段中处理文件时要明确排除的源文件名（另请参见包含的源文件名(INCLUDED_SOURCE_FILE_NAMES)）。 此设置可用于定义复杂的过滤器，应根据其他构建设置为其构建阶段中的文件； 例如，*。$（CURRENT_ARCH）.c值可用于根据所构建的体系结构排除特定文件。
 
@@ -237,19 +263,22 @@ EXCLUDED_SOURCE_FILE_NAMES = FLEX*
 
 ```
 
-### 4.13 Generate Profiling Code	(GENERATE_PROFILING_CODE)
+### 4.13 Generate Profiling Code	
+>GENERATE_PROFILING_CODE
 
 激活此设置将导致编译器和链接器生成性能分析代码。 例如，GCC将生成适用于gprof(1)的代码。
 
 ```
 GENERATE_PROFILING_CODE = NO
 ```
-### 4.14 Included Source File Names	(INCLUDED_SOURCE_FILE_NAMES)
+### 4.14 Included Source File Names	
+>INCLUDED_SOURCE_FILE_NAMES
 
 模式列表（由fnmatch(3)定义）指定在目标构建阶段处理文件时显式包括的源文件的名称。 仅当与“排除的源文件名”（EXCLUDED_SOURCE_FILE_NAMES）结合使用时，此设置才有用，并且可用于定义复杂的过滤器，应针对该过滤器来构建阶段中的文件以响应其他构建设置。
 
 
-### 4.15 Precompiled Header Uses Files From Build Directory	(PRECOMPS_INCLUDE_HEADERS_FROM_BUILT_PRODUCTS_DIR)
+### 4.15 Precompiled Header Uses Files From Build Directory	
+>PRECOMPS_INCLUDE_HEADERS_FROM_BUILT_PRODUCTS_DIR
 
 此设置可更好地控制项目之间共享预编译的前缀头文件。 默认情况下，如果构建目录不在项目目录中，则Xcode假定前缀头文件可能包含来自构建目录的头文件。 Xcode无法提前确定这一点，因为在需要信息时其他项目可能尚未内置到共享构建目录中。
     
@@ -260,7 +289,8 @@ PRECOMPS_INCLUDE_HEADERS_FROM_BUILT_PRODUCTS_DIR = YES
 
 ```
 
-### 4.16 Require Only App-Extension-Safe API	(APPLICATION_EXTENSION_API_ONLY)
+### 4.16 Require Only App-Extension-Safe API	
+>APPLICATION_EXTENSION_API_ONLY
 
 启用后，这将导致编译器和链接器禁止使用应用程序扩展不可用的API，并不允许链接到尚未启用此设置的情况下构建的框架。
 
@@ -269,7 +299,8 @@ APPLICATION_EXTENSION_API_ONLY = NO
 
 ```
 
-### 4.17 Scan All Source Files for Includes	(SCAN_ALL_SOURCE_FILES_FOR_INCLUDES)
+### 4.17 Scan All Source Files for Includes	
+>SCAN_ALL_SOURCE_FILES_FOR_INCLUDES
 
 激活此设置将导致在计算依赖关系图时扫描所有源文件以查找包含（例如，头文件）的包含文件，在这种情况下，如果更改了包含文件，则下次包含该文件的目标文件被重建时，将重新构建包含文件。 内置的。 通常，仅扫描某些类型的文件，例如C语言源文件。
     
@@ -280,7 +311,8 @@ SCAN_ALL_SOURCE_FILES_FOR_INCLUDES = NO
 
 ```
 
-### 4.18 Validate Built Product(VALIDATE_PRODUCT)
+### 4.18 Validate Built Product
+>VALIDATE_PRODUCT
 
 如果启用，则在构建过程中对产品执行验证检查。
 
@@ -288,7 +320,8 @@ SCAN_ALL_SOURCE_FILES_FOR_INCLUDES = NO
 VALIDATE_PRODUCT = YES
 
 ```
-### 4.20 Validate Workspace (VALIDATE_WORKSPACE)
+### 4.20 Validate Workspace 
+>VALIDATE_WORKSPACE
 
 如果启用，则在构建过程中对工作区配置执行验证检查。
 
@@ -297,17 +330,20 @@ VALIDATE_WORKSPACE = NO
 
 ```
 
-### 4.21 Validate Workspace - Ignored Frameworks	(VALIDATE_WORKSPACE_SKIPPED_SDK_FRAMEWORKS)
+### 4.21 Validate Workspace - Ignored Frameworks	
+>VALIDATE_WORKSPACE_SKIPPED_SDK_FRAMEWORKS
 
 在工作空间验证器中要禁止使用过时警告和缺少框架错误的框架名称列表。
 
 # 5、Deployment(部署配置)
 
-### 5.1 Additional Strip Flags (STRIPFLAGS)
+### 5.1 Additional Strip Flags 
+>STRIPFLAGS
 
 剥离构建的链接产品时要传递的附加标志。
 
-### 5.2 Alternate Install Group (ALTERNATE_GROUP)
+### 5.2 Alternate Install Group 
+>ALTERNATE_GROUP
 
 在备用权限文件 (ALTERNATE_PERMISSIONS_FILES)设置下列出的文件的组名或 gid 。
     
@@ -315,7 +351,8 @@ VALIDATE_WORKSPACE = NO
 ALTERNATE_GROUP = staff
 ```
 
-### 5.3 Alternate Install Owner (ALTERNATE_OWNER)
+### 5.3 Alternate Install Owner 
+>ALTERNATE_OWNER
 在备用权限文件 (ALTERNATE_PERMISSIONS_FILES)设置下列出的文件的所有者名称或 uid 。
 ```
 
@@ -323,7 +360,8 @@ ALTERNATE_OWNER = admin
 
 ```
 
-### 5.4 Alternate Install Permissions (ALTERNATE_MODE)
+### 5.4 Alternate Install Permissions 
+>ALTERNATE_MODE
 
 用于备用权限文件 (ALTERNATE_PERMISSIONS_FILES)设置下列出的文件的权限。
 ```
@@ -331,18 +369,21 @@ ALTERNATE_MODE = u+w,go-w,a+rX
 
 ```
 
-### 5.5 Alternate Permissions Files (ALTERNATE_PERMISSIONS_FILES)
+### 5.5 Alternate Permissions Files 
+>ALTERNATE_PERMISSIONS_FILES
 
 应用了备用所有者、组和权限的文件列表。
 
-### 5.6 Deployment Location (DEPLOYMENT_LOCATION)
+### 5.6 Deployment Location 
+>DEPLOYMENT_LOCATION
 
 如果启用，除了已构建产品文件夹之外，构建产品将放置在其安装位置。
 
 ```
 DEPLOYMENT_LOCATION = NO
 ```
-### 5.7 Deployment Postprocessing (DEPLOYMENT_POSTPROCESSING)
+### 5.7 Deployment Postprocessing 
+>DEPLOYMENT_POSTPROCESSING
 
 如果启用，则表示应剥离二进制文件并将文件模式、所有者和组信息设置为标准值。
 
@@ -350,7 +391,8 @@ DEPLOYMENT_LOCATION = NO
 DEPLOYMENT_POSTPROCESSING = NO
 ```
 
-### 5.8 Install Group (INSTALL_GROUP)
+### 5.8 Install Group 
+>INSTALL_GROUP
 
 组名称或gid已安装产品。
 
@@ -359,7 +401,8 @@ INSTALL_GROUP = staff
 
 ```
 
-### 5.9 Install Owner (INSTALL_OWNER)
+### 5.9 Install Owner 
+>INSTALL_OWNER
 
 所有者名称或uid已安装产品的名称。
 
@@ -367,7 +410,8 @@ INSTALL_GROUP = staff
 INSTALL_OWNER = admin
 ```
 
-### 5.10 Install Permissions (INSTALL_MODE_FLAG)
+### 5.10 Install Permissions 
+>INSTALL_MODE_FLAG
 
 用于已安装产品文件的权限。
 
@@ -376,7 +420,8 @@ INSTALL_MODE_FLAG = u+w,go-w,a+rX
 
 ```
 
-### 5.11 Installation Build Products Location (DSTROOT)
+### 5.11 Installation Build Products Location 
+>DSTROOT
 
 执行安装构建时所有产品将植根的路径。例如，要在系统上正确安装您的产品，请将此路径设置为/. 默认为/tmp/$(PROJECT_NAME).dst防止测试安装构建意外覆盖最终安装路径中的有效和需要的数据。
 
@@ -387,7 +432,8 @@ DSTROOT = /tmp/ManagerZP.dst
 
 ```
 
-### 5.12 Installation Directory (INSTALL_PATH)
+### 5.12 Installation Directory 
+>INSTALL_PATH
 
 安装构建产品的目录。此路径由Installation Build Products Location (DSTROOT) 前置。
 
@@ -395,11 +441,13 @@ DSTROOT = /tmp/ManagerZP.dst
 INSTALL_PATH = /Applications
 ```
 
-### 5.13 Resources Targeted Device Family (RESOURCES_TARGETED_DEVICE_FAMILY)
+### 5.13 Resources Targeted Device Family 
+>RESOURCES_TARGETED_DEVICE_FAMILY)
 
 当资源复制需要与默认目标设备不同时，覆盖目标设备系列 (TARGETED_DEVICE_FAMILY) 。
 
-### 5.14 Skip Install (SKIP_INSTALL)
+### 5.14 Skip Install 
+>SKIP_INSTALL
 
 如果启用，即使部署位置处于活动状态，也不要安装构建的产品。
 
@@ -407,7 +455,8 @@ INSTALL_PATH = /Applications
 SKIP_INSTALL = NO
 ```
 
-### 5.15 Strip Debug Symbols During Copy (COPY_PHASE_STRIP)
+### 5.15 Strip Debug Symbols During Copy 
+>COPY_PHASE_STRIP
 
 指定在构建期间复制的二进制文件（例如在 Copy Bundle Resources 或 Copy Files 构建阶段）是否应去除调试符号。它不会导致目标的链接产品被剥离 - 为此使用剥离链接产品 (STRIP_INSTALLED_PRODUCT)。
 
@@ -415,7 +464,8 @@ SKIP_INSTALL = NO
 COPY_PHASE_STRIP = NO
 ```
 
-### 5.16 Strip Linked Product (STRIP_INSTALLED_PRODUCT)
+### 5.16 Strip Linked Product 
+>STRIP_INSTALLED_PRODUCT
 
 如果启用，则在执行部署后处理时，构建的链接产品将被去除符号。
 
@@ -423,7 +473,8 @@ COPY_PHASE_STRIP = NO
  STRIP_INSTALLED_PRODUCT = YES
 ```
 
-### 5.17 Strip Style (STRIP_STYLE)
+### 5.17 Strip Style 
+>STRIP_STYLE
 
 要在构建的链接产品上执行的符号剥离级别。默认值由目标的产品类型定义。
 
@@ -435,13 +486,15 @@ COPY_PHASE_STRIP = NO
 STRIP_STYLE = all
 ```
 
-### 5.18 Strip Swift Symbols (STRIP_SWIFT_SYMBOLS)
+### 5.18 Strip Swift Symbols 
+>STRIP_SWIFT_SYMBOLS
 
 调整由 STRIP_STYLE 设置指定的符号剥离级别，以便在剥离构建的链接产品时，将删除所有 Swift 符号。
 ```
 STRIP_SWIFT_SYMBOLS = YES
 ```
-### 5.20 Targeted Device Family (TARGETED_DEVICE_FAMILY)
+### 5.20 Targeted Device Family 
+>TARGETED_DEVICE_FAMILY
 
 UIDeviceFamily构建系统使用选定的设备为它添加到目标Info.plist文件的键设置正确的值。这也将 --target-device 标志驱动到 actool，它确定在 iOS 平台的目录编译期间选择的惯用语。
 
@@ -451,7 +504,8 @@ TARGETED_DEVICE_FAMILY = 1
 
 # 6、Headers(头文件配置)
 
-### 6.1 Run unifdef on Product Headers (COPY_HEADERS_RUN_UNIFDEF)
+### 6.1 Run unifdef on Product Headers 
+>COPY_HEADERS_RUN_UNIFDEF
 
 unifdef(1)如果启用，标头在复制到产品时会通过工具运行。
 
@@ -459,43 +513,53 @@ unifdef(1)如果启用，标头在复制到产品时会通过工具运行。
 COPY_HEADERS_RUN_UNIFDEF = NO
 ```
 
-### 6.2 Unifdef Flags for Product Headers (COPY_HEADERS_UNIFDEF_FLAGS)
+### 6.2 Unifdef Flags for Product Headers 
+>COPY_HEADERS_UNIFDEF_FLAGS
 
 unifdef(1)指定调用该工具以复制标头时要传递的标志。除非启用在产品标题上运行 unifdef (COPY_HEADERS_RUN_UNIFDEF)，否则此设置无效。
 
 
 # 7、Kernel Module(核心模块配置)
 
-### 7.1 Module Identifier (MODULE_NAME)
+### 7.1 Module Identifier 
+>MODULE_NAME
 这是生成的存根中列出的内核模块的标识符。这仅在构建内核扩展时使用。
 
-### 7.2 Module Start Routine (MODULE_START)
+### 7.2 Module Start Routine 
+>MODULE_START
+
 这定义了内核模块启动例程的名称。这仅在构建内核扩展时使用。
 
-### 7.3 Module Stop Routine (MODULE_STOP)
+### 7.3 Module Stop Routine 
+>MODULE_STOP
 
 这定义了内核模块停止例程的名称。这仅在构建内核扩展时使用。
 
-### 7.4 Module Version (MODULE_VERSION)
+### 7.4 Module Version 
+>MODULE_VERSION
 
 这是生成的存根中列出的内核模块的版本。这仅在构建内核扩展时使用
 
 
 # 8、Linking(文件链接配置)
 
-### 8.1 Bundle Loader (BUNDLE_LOADER)
+### 8.1 Bundle Loader 
+>BUNDLE_LOADER
 
 指定将加载被链接的捆绑输出文件的可执行文件。根据指定的可执行文件检查捆绑包中未定义的符号，就好像它是捆绑包所链接的动态库之一一样。
 
-### 8.2 Compatibility Version (DYLIB_COMPATIBILITY_VERSION)
+### 8.2 Compatibility Version 
+>DYLIB_COMPATIBILITY_VERSION
 
 确定生成的库、包或框架二进制文件的兼容性版本。有关分配动态库版本号的详细信息，请参阅动态库编程主题中的动态库设计指南。
 
-### 8.3 Current Library Version (DYLIB_CURRENT_VERSION)
+### 8.3 Current Library Version 
+>DYLIB_CURRENT_VERSION
 
 此设置定义项目构建的任何框架的当前版本。与当前项目版本 (CURRENT_PROJECT_VERSION)一样，该值必须是整数或浮点数，例如57or 365.8。默认情况下，它设置为$(CURRENT_PROJECT_VERSION)。有关分配动态库版本号的详细信息，请参阅动态库编程主题中的动态库设计指南。
 
-### 8.4 Dead Code Stripping (DEAD_CODE_STRIPPING)
+### 8.4 Dead Code Stripping 
+>DEAD_CODE_STRIPPING
 
 激活此设置会导致将-dead_strip标志传递给ld(1)viacc(1)以打开死代码剥离。
 
@@ -505,7 +569,8 @@ DEAD_CODE_STRIPPING = YES
 
 ```
 
-### 8.5 Display Mangled Names (LINKER_DISPLAYS_MANGLED_NAMES)
+### 8.5 Display Mangled Names 
+>LINKER_DISPLAYS_MANGLED_NAMES
 
 激活此设置会导致链接器显示 C++ 符号的错位名称。通常不建议这样做，但打开它可以帮助诊断和解决 C++ 链接错误。
 
@@ -513,7 +578,8 @@ DEAD_CODE_STRIPPING = YES
 LINKER_DISPLAYS_MANGLED_NAMES = NO
 ```
 
-### 8.6 Don't Dead-Strip Inits and Terms (PRESERVE_DEAD_CODE_INITS_AND_TERMS)
+### 8.6 Don't Dead-Strip Inits and Terms 
+>PRESERVE_DEAD_CODE_INITS_AND_TERMS
 
 激活此设置，与死代码剥离 (DEAD_CODE_STRIPPING) ( -dead_strip) 选项结合使用，会导致将-no_dead_strip_inits_and_terms标志传递给ld(1)via cc(1)，以禁用初始化和终止例程的死代码剥离。如果没有上述死代码剥离 (DEAD_CODE_STRIPPING)选项，则不应使用此选项。
 
@@ -521,19 +587,23 @@ LINKER_DISPLAYS_MANGLED_NAMES = NO
 PRESERVE_DEAD_CODE_INITS_AND_TERMS = NO
 ```
 
-### 8.7 Dynamic Library Install Name (LD_DYLIB_INSTALL_NAME)
+### 8.7 Dynamic Library Install Name 
+>LD_DYLIB_INSTALL_NAME
 
 在动态库中设置内部install path( )。LC_ID_DYLIB链接到该库的任何客户端都将记录该路径，作为dyld定位该库的方式。如果未指定此选项，则将使用-o路径。构建动态库以外的任何产品时，将忽略此设置。请参阅动态库编程主题。
 
-### 8.8 Dynamic Library Install Name Base (DYLIB_INSTALL_NAME_BASE)
+### 8.8 Dynamic Library Install Name Base 
+>DYLIB_INSTALL_NAME_BASE
 
 为动态库中的内部install path( )设置基值。LC_ID_DYLIB这将与EXECUTABLE_PATH结合形成完整的安装路径。直接设置动态库安装名称 (LD_DYLIB_INSTALL_NAME)将覆盖此设置。此设置默认为目标的安装目录 (INSTALL_PATH)。在构建动态库以外的任何产品时，它会被忽略。
 
-### 8.9 Exported Symbols File (EXPORTED_SYMBOLS_FILE)
+### 8.9 Exported Symbols File 
+>EXPORTED_SYMBOLS_FILE
 
 这是列出要导出的符号的文件的项目相对路径。有关ld -exported_symbols_list导出符号的详细信息，请参阅。
 
-### 8.10 Generate Position-Dependent Executable (LD_NO_PIE)
+### 8.10 Generate Position-Dependent Executable 
+>LD_NO_PIE
 
 激活此设置将阻止 Xcode 构建与位置无关 (PIE) 的主可执行文件。当面向 macOS 10.7 或更高版本时，PIE 是主要可执行文件的默认设置，因此激活此设置将改变该行为。当面向 OS X 10.6 或更早版本时，或者为 i386 构建时，PIE 不是默认设置，因此激活此设置没有任何作用。
 
@@ -542,11 +612,14 @@ PRESERVE_DEAD_CODE_INITS_AND_TERMS = NO
 ```
 LD_NO_PIE = NO
 ```
-### 8.11 Initialization Routine (INIT_ROUTINE)
+### 8.11 Initialization Routine 
+>INIT_ROUTINE
 
 这是用于初始化的例程的名称。
 
-### 8.12 Link With Standard Libraries (LINK_WITH_STANDARD_LIBRARIES)
+### 8.12 Link With Standard Libraries 
+
+>LINK_WITH_STANDARD_LIBRARIES
 
 启用此设置后，编译器驱动程序将自动将其标准库传递给链接器以在链接期间使用。如果需要，此标志可用于禁用与标准库的链接，然后可以将各个库作为其他链接器标志 (OTHER_LDFLAGS)传递。
 
@@ -554,7 +627,8 @@ LD_NO_PIE = NO
 LINK_WITH_STANDARD_LIBRARIES = YES
 ```
 
-### 8.13 Mach-O Type (MACH_O_TYPE)
+### 8.13 Mach-O Type 
+>MACH_O_TYPE
 
 此设置确定生成的二进制文件的格式以及在构建其他二进制文件时如何链接它。有关二进制类型的信息，请参阅Mach-O 编程主题中的构建 Mach-O 文件。
 
@@ -568,7 +642,8 @@ LINK_WITH_STANDARD_LIBRARIES = YES
 MACH_O_TYPE = mh_execute
 ```
 
-### 8.14 Order File (ORDER_FILE)
+### 8.14 Order File 
+>ORDER_FILE
 
 更改函数和数据布局顺序的文件路径。
 
@@ -580,11 +655,13 @@ MACH_O_TYPE = mh_execute
 ORDER_FILE = ./ManagerZP.order
 ```
 
-### 8.15 Other Librarian Flags (OTHER_LIBTOOLFLAGS)
+### 8.15 Other Librarian Flags 
+>OTHER_LIBTOOLFLAGS
 
 此设置中定义的选项将传递给存档库管理器的所有调用，用于生成静态库。
 
-### 8.16 Other Linker Flags (OTHER_LDFLAGS)
+### 8.16 Other Linker Flags 
+>OTHER_LDFLAGS
 
 此设置中定义的选项被传递给链接器的调用。
 
@@ -592,7 +669,9 @@ ORDER_FILE = ./ManagerZP.order
 OTHER_LDFLAGS =  -ObjC -l"AFNetworking" -l"Aspects" -l"AutoCoding" -l"BlocksKit" -l"CacheKit" -l"DZBasic" -l"DZInterfaces" -l"DZLogin" -l"DZModels" -l"DZNetwork" -l"DZSetting" -l"DZURLRoutes" -l"DZUserData" -l"FLAnimatedImage" -l"FMDB" -l"FlexLib" -l"HMSegmentedControl" -l"JXCategoryView" -l"KZAPM" -l"KZAltmanManager" -l"KZExtensions" -l"KZLogger" -l"KZModelCast" -l"KZMqttSDK" -l"KZODR" -l"KZPerformanceWolf" -l"KZPhotosBrowser" -l"KZTools" -l"KZURLCache" -l"KZWebImage" -l"MJRefresh" -l"Mantle" -l"Masonry" -l"ProtocolBuffers" -l"SDWebImage" -l"SQLCipher" -l"SSZipArchive" -l"SVProgressHUD" -l"UIAlertView+Blocks" -l"WeChatSDK" -l"WeiboSDK" -l"Yoga" -l"c++" -l"iconv" -l"icucore" -l"lottie-ios" -l"opencore-amrnb" -l"resolv" -l"snappy" -l"sqlite3" -l"stdc++" -l"xml2" -l"z" -framework "AMapFoundationKit" -framework "AMapSearchKit" -framework "ATAuthSDK" -framework "AVFoundation" -framework "Accelerate" -framework "App" -framework "CoreFoundation" -framework "CoreGraphics" -framework "CoreImage" -framework "CoreLocation" -framework "CoreMedia" -framework "CoreTelephony" -framework "CoreText" -framework "CoreVideo" -framework "FMDB" -framework "Flutter" -framework "FlutterPluginRegistrant" -framework "Foundation" -framework "GLKit" -framework "GT3Captcha" -framework "ImageIO" -framework "MAMapKit" -framework "MSDKDns" -framework "MetricKit" -framework "MobileCoreServices" -framework "NebulaRtcSDK" -framework "NebulaUploadSDK" -framework "Network" -framework "OpenGLES" -framework "Photos" -framework "PhotosUI" -framework "QuartzCore" -framework "Security" -framework "SystemConfiguration" -framework "TXLiteAVSDK_UGC" -framework "TencentCloudHuiyanSDKFace" -framework "Toast" -framework "TuringShieldCamRisk" -framework "UIKit" -framework "VideoToolbox" -framework "WebKit" -framework "WebP" -framework "YTCommonLiveness" -framework "YTFaceAlignmentTinyLiveness" -framework "YTFaceDetectorLiveness" -framework "YTFaceLiveReflect" -framework "YTFaceTrackerLiveness" -framework "YTPoseDetector" -framework "ZPFaceLiveDetectSDK" -framework "ZPIMSDK" -framework "ZPRTCSDK" -framework "du" -framework "flutter_keyboard_visibility" -framework "fluttertoast" -framework "iflyMSC" -framework "image_gallery_saver" -framework "mars" -framework "path_provider_ios" -framework "sqflite" -framework "tnnliveness" -framework "zp-sdk-eagle-eye" -framework "zp-sdk-matrix" -framework "zp-sdk-transport" -framework "zp-sdk-utils" -ObjC
 ```
 
-### 8.17 Path to Link Map File (LD_MAP_FILE_PATH)
+### 8.17 Path to Link Map File 
+
+>LD_MAP_FILE_PATH
 
 此设置定义了在激活写入链接映射文件 (LD_GENERATE_MAP_FILE)设置时链接器写入的映射文件的路径。默认情况下，将为每个体系结构和构建变体编写一个单独的文件，这些文件将在 Intermediates 目录中为要链接其产品的目标生成。
 
@@ -600,7 +679,8 @@ OTHER_LDFLAGS =  -ObjC -l"AFNetworking" -l"Aspects" -l"AutoCoding" -l"BlocksKit"
 LD_MAP_FILE_PATH = /Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ezowgosbmvojxibukyyyuuflsclt/Build/Intermediates.noindex/ManagerZP.build/Release-iphoneos/ManagerZP.build/ManagerZP-LinkMap-normal-arm64.txt
 ```
 
-### 8.18 Perform Single-Object Prelink (GENERATE_MASTER_OBJECT_FILE)
+### 8.18 Perform Single-Object Prelink 
+>GENERATE_MASTER_OBJECT_FILE
 
 激活此设置将导致由目标构建的目标文件被预链接ld -r到单个目标文件中，然后该目标文件将链接到最终产品中。这对于强制链接器在构建静态库之前解析符号并将目标文件链接到单个模块中很有用。此外，可以将一组单独的链接标志应用于预链接，从而允许对例如导出的符号进行额外控制。
 
@@ -608,11 +688,14 @@ LD_MAP_FILE_PATH = /Users/admin/Library/Developer/Xcode/DerivedData/ManagerZP-ez
 GENERATE_MASTER_OBJECT_FILE = NO
 ```
 
-### 8.19 Prelink libraries (PRELINK_LIBS)
+### 8.19 Prelink libraries 
+
+>PRELINK_LIBS
 
 执行单对象预链接时要传递的其他库。
 
-### 8.20 Preserve Private External Symbols (KEEP_PRIVATE_EXTERNS)
+### 8.20 Preserve Private External Symbols 
+>KEEP_PRIVATE_EXTERNS
 
 激活此设置将保留私有外部符号，而不是将它们变成静态符号。执行单对象预链接时也遵守此设置。
 
@@ -620,7 +703,8 @@ GENERATE_MASTER_OBJECT_FILE = NO
 KEEP_PRIVATE_EXTERNS = NO
 ```
 
-### 8.21 Quote Linker Arguments (LD_QUOTE_LINKER_ARGUMENTS_FOR_COMPILER_DRIVER)
+### 8.21 Quote Linker Arguments 
+>LD_QUOTE_LINKER_ARGUMENTS_FOR_COMPILER_DRIVER
 
 此设置控制是否应使用 引用链接器的参数-Xlinker。默认情况下，Xcode 通过调用用于在目标中构建源文件的编译器驱动程序来调用链接器，并且传递-Xlinker给引号参数将导致编译器驱动程序将它们传递给链接器（而不是试图在司机）。默认情况下，此设置已启用。禁用它会导致 Xcode 不使用-Xlinker将参数传递给链接器。如果目标已指示 Xcode 使用备用链接器（例如，通过将LD设置设置为另一个链接器的路径）并且该备用链接器无法识别-Xlinker.
 
@@ -628,15 +712,18 @@ KEEP_PRIVATE_EXTERNS = NO
 LD_QUOTE_LINKER_ARGUMENTS_FOR_COMPILER_DRIVER = YES
 ```
 
-### 8.22 Re-Exported Framework Names (REEXPORTED_FRAMEWORK_NAMES)
+### 8.22 Re-Exported Framework Names 
+>REEXPORTED_FRAMEWORK_NAMES
 
 应该从构建的库中重新导出其符号的框架名称列表。
 
-### 8.23 Re-Exported Library Paths (REEXPORTED_LIBRARY_PATHS)
+### 8.23 Re-Exported Library Paths 
+>REEXPORTED_LIBRARY_PATHS
 
 应该从构建的库中重新导出其符号的库路径列表。
 
-### 8.24 Runpath Search Paths (LD_RUNPATH_SEARCH_PATHS)
+### 8.24 Runpath Search Paths 
+>LD_RUNPATH_SEARCH_PATHS
 
 这是要添加到runpath正在创建的图像的搜索路径列表的路径列表。在运行时，在搜索加载路径dyld以. 请参阅动态库编程主题。runpath@rpath/
 
@@ -644,39 +731,48 @@ LD_QUOTE_LINKER_ARGUMENTS_FOR_COMPILER_DRIVER = YES
 LD_RUNPATH_SEARCH_PATHS = /usr/lib/swift  '@executable_path/Frameworks' '@loader_path/Frameworks' @executable_path/Frameworks
 ```
 
-### 8.25 Separately Edit Symbols (fSEPARATE_SYMBOL_EDIT)
+### 8.25 Separately Edit Symbols 
+>fSEPARATE_SYMBOL_EDIT
+
 在要编辑链接产品的符号时激活此设置将导致通过单独调用nmedit(1). 否则，如果可能，将在链接期间进行编辑。
 
 
-### 8.26 Single-Object Prelink Flags (PRELINK_FLAGS)
+### 8.26 Single-Object Prelink Flags 
+>PRELINK_FLAGS
 
 执行单对象预链接时要传递的附加标志。
 
-### 8.27 Symbol Ordering Flags (SECTORDER_FLAGS)
+### 8.27 Symbol Ordering Flags 
+>SECTORDER_FLAGS
 
 这些标志通常用于指定在段内对符号进行排序的-sectorder选项，例如ld.
 
 通常，您不应在调试或开发配置中指定符号排序选项，因为这会使链接的二进制文件对调试器的可读性降低。仅在发布或部署配置中使用它们。
 
-### 8.28 Unexported Symbols File (UNEXPORTED_SYMBOLS_FILE)
+### 8.28 Unexported Symbols File 
+>UNEXPORTED_SYMBOLS_FILE
 
 文件的项目相对路径，其中列出了不导出的符号。有关ld -exported_symbols_list导出符号的详细信息，请参阅。
 
-### 8.29 Warning Linker Flags (WARNING_LDFLAGS)
+### 8.29 Warning Linker Flags 
+>WARNING_LDFLAGS
 
 这些标志与链接器调用一起传递，默认情况下将-no_arch_warnings标志提供给链接器以避免在多架构构建期间生成许多警告。
 
-### 8.30 Write Link Map File (LD_GENERATE_MAP_FILE)
+### 8.30 Write Link Map File 
+>LD_GENERATE_MAP_FILE
 激活此设置将导致链接器将映射文件写入磁盘，其中详细说明了输出图像中的所有符号及其地址。映射文件的路径由链接映射文件的路径 (LD_MAP_FILE_PATH)设置定义。
 
 
 # 9 Localization(本地化配置)
 
-### 9.1 Localized String Macro Names (LOCALIZED_STRING_MACRO_NAMES)
+### 9.1 Localized String Macro Names 
+>LOCALIZED_STRING_MACRO_NAMES
 
 用于在源代码中生成本地化字符串的类似 NSLocalizedString 的宏或函数的基本名称。始终考虑 NSLocalizedString 和 CFLocalizedString 的默认基本名称，即使此设置为空。
 
-### 9.2 Localized String Swift UI Support	(LOCALIZED_STRING_SWIFTUI_SUPPORT)
+### 9.2 Localized String Swift UI Support	
+>LOCALIZED_STRING_SWIFTUI_SUPPORT
 
 当启用时，从Swift UI传递给Text()初始化器的文本字符串将在本地化导出期间提取。
 
@@ -686,7 +782,8 @@ LOCALIZED_STRING_SWIFTUI_SUPPORT = YES
 
 # 10、Packaging(打包配置)
 
-### 10.1 Convert Copied Files (APPLY_RULES_IN_COPY_FILES)
+### 10.1 Convert Copied Files 
+>APPLY_RULES_IN_COPY_FILES
 
 默认情况下，使用 Copy Files 构建阶段复制的文件保持不变。将此设置为TRUE会导致属性列表文件 ( ) 和字符串文件按照属性列表输出编码 (PLIST_FILE_OUTPUT_FORMAT)和字符串文件输出编码 (STRINGS_FILE_OUTPUT_ENCODING).plist的指定进行转换。
 
@@ -694,7 +791,8 @@ LOCALIZED_STRING_SWIFTUI_SUPPORT = YES
 APPLY_RULES_IN_COPY_FILES = NO
 ```
 
-### 10.2 Create Info.plist Section in Binary (CREATE_INFOPLIST_SECTION_IN_BINARY)
+### 10.2 Create Info.plist Section in Binary 
+>CREATE_INFOPLIST_SECTION_IN_BINARY
 
 启用此设置将在产品的链接二进制文件中创建一个部分，其中包含Info.plist目标的已处理文件。此设置仅适用于命令行工具目标。
 
@@ -702,14 +800,16 @@ APPLY_RULES_IN_COPY_FILES = NO
 CREATE_INFOPLIST_SECTION_IN_BINARY = NO
 ```
 
-### 10.3 Defines Module (DEFINES_MODULE)
+### 10.3 Defines Module 
+>DEFINES_MODULE
 
 如果启用，产品将被视为定义了自己的模块。这可以在适当的时候自动生成 LLVM 模块映射文件，并允许将产品作为模块导入。
 
 ```
 DEFINES_MODULE = YES
 ```
-### 10.4 Don't Force Info.plist Generation	(DONT_GENERATE_INFOPLIST_FILE)
+### 10.4 Don't Force Info.plist Generation	
+>DONT_GENERATE_INFOPLIST_FILE
 
 如果启用，不要自动生成Info。当Info. plist文件用于包装产品时。plist文件(INFOPLIST_FILE)构建设置为空。
 
@@ -717,15 +817,18 @@ DEFINES_MODULE = YES
 DONT_GENERATE_INFOPLIST_FILE = NO
 ```
 
-### 10.5 Executable Extension (EXECUTABLE_EXTENSION)
+### 10.5 Executable Extension 
+>EXECUTABLE_EXTENSION
 
 这是用于目标生成的可执行产品的扩展名，具有基于产品类型的默认值。
 
-### 10.6 Executable Prefix (EXECUTABLE_PREFIX)
+### 10.6 Executable Prefix 
+>EXECUTABLE_PREFIX
 
 用于目标生成的可执行产品的前缀，具有基于产品类型的默认值。
 
-### 10.7 Expand Build Settings in Info.plist File (INFOPLIST_EXPAND_BUILD_SETTINGS)
+### 10.7 Expand Build Settings in Info.plist File 
+>INFOPLIST_EXPAND_BUILD_SETTINGS
 
 展开Info.plist文件中的构建设置。
 
