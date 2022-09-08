@@ -449,6 +449,19 @@ UIDeviceFamily构建系统使用选定的设备为它添加到目标Info.plist�
 TARGETED_DEVICE_FAMILY = 1
 ```
 
+# Headers(头文件配置)
+
+### Run unifdef on Product Headers (COPY_HEADERS_RUN_UNIFDEF)
+
+unifdef(1)如果启用，标头在复制到产品时会通过工具运行。
+
+```
+COPY_HEADERS_RUN_UNIFDEF = NO
+```
+
+### Unifdef Flags for Product Headers (COPY_HEADERS_UNIFDEF_FLAGS)
+
+unifdef(1)指定调用该工具以复制标头时要传递的标志。除非启用在产品标题上运行 unifdef (COPY_HEADERS_RUN_UNIFDEF)，否则此设置无效。
 
 
 #  查看 Build Settings 信息
