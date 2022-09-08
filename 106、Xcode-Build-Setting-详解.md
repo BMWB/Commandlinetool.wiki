@@ -1456,7 +1456,57 @@ OTHER_CPLUSPLUSFLAGS =  -fmodule-map-file="/Users/admin/Desktop/DZ/managerzp/Pod
 
 OTHER_SWIFT_FLAGS =  -D COCOAPODS -Xcc -fmodule-map-file="/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/SSZipArchive/SSZipArchive.modulemap" -Xcc -fmodule-map-file="/Users/admin/Desktop/DZ/managerzp/Pods/Headers/Public/yoga/Yoga.modulemap"
 
-# Apple Clang - Language
+# 19、Apple Clang - Language
+
+### 'char' Type Is Unsigned
+>GCC_CHAR_IS_UNSIGNED_CHAR 
+
+### Allow 'asm', 'inline', 'typeof' 
+>GCC_ENABLE_ASM_KEYWORD 
+
+### C Language Dialect 
+>GCC_C_LANGUAGE_STANDARD 
+
+GCC_C_LANGUAGE_STANDARD = gnu99
+
+### CodeWarrior/MS-Style Inline Assembly 
+>GCC_CW_ASM_SYNTAX 
+
+### Compile Sources As 
+>GCC_INPUT_FILETYPE 
+
+### Enable Linking With Shared Libraries 
+>GCC_LINK_WITH_DYNAMIC_LIBRARIES 
+
+### Enable Trigraphs 
+>GCC_ENABLE_TRIGRAPHS 
+
+### Generate Floating Point Library Calls 
+>GCC_ENABLE_FLOATING_POINT_LIBRARY_CALLS 
+
+### Increase Sharing of Precompiled Headers 
+>GCC_INCREASE_PRECOMPILED_HEADER_SHARING 
+
+### Precompile Prefix Header 
+>GCC_PRECOMPILE_PREFIX_HEADER 
+
+### Prefix Header 
+>GCC_PREFIX_HEADER 
+
+```
+GCC_PREFIX_HEADER = /Users/admin/Desktop/DZ/managerzp/ManagerZP/PrefixHeader.pch
+```
+### Recognize Builtin Functions 
+>GCC_ENABLE_BUILTIN_FUNCTIONS 
+
+### Recognize Pascal Strings 
+>GCC_ENABLE_PASCAL_STRINGS 
+
+### Short Enumeration Constants 
+>GCC_SHORT_ENUMS 
+
+### Use Standard System Header Directory Searching 
+>GCC_USE_STANDARD_INCLUDE_SEARCHING 
 
 参考：
 
