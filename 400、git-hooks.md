@@ -1,17 +1,17 @@
 ## git hooks
 git hooks是一些自定义的脚本，用于控制git工作的流程，分为客户端钩子和服务端钩子。
 
-### 客户端钩子
->客户端钩子分为很多种。 下面把它们分为：提交工作流钩子、电子>邮件工作流钩子和其它钩子。
->主要介绍提交工作流钩子：
->* pre-commit
->* prepare-commit-msg
->* commit-msg
->* post-commit
+### 1、客户端钩子
+客户端钩子分为很多种。 下面把它们分为：提交工作流钩子、电子>邮件工作流钩子和其它钩子。
+主要介绍提交工作流钩子：
+* pre-commit
+* prepare-commit-msg
+* commit-msg
+* post-commit
 
 #### pre-commit(常用)
 
->在键入提交信息前运行。 它用于检查即将提交的快照。
+在键入提交信息前运行。 它用于检查即将提交的快照。
 
 例如，
 
@@ -28,7 +28,7 @@ git hooks是一些自定义的脚本，用于控制git工作的流程，分为�
 
 #### prepare-commit-msg
 
->在启动提交信息编辑器之前，默认信息被创建之后运行。 
+在启动提交信息编辑器之前，默认信息被创建之后运行。 
 
 它允许你编辑提交者所看到的默认信息。 
 
@@ -48,7 +48,7 @@ git hooks是一些自定义的脚本，用于控制git工作的流程，分为�
 
 #### commit-msg（常用）
 
->接收一个参数，此参数即上文提到的，存有当前提交信息的临时文件的路径。 
+接收一个参数，此参数即上文提到的，存有当前提交信息的临时文件的路径。 
 
 如果该钩子脚本以非零值退出，Git 将放弃提交，因此，可以用来在提交通过前验证项目状态或提交信息。
 
@@ -60,7 +60,8 @@ git hooks是一些自定义的脚本，用于控制git工作的流程，分为�
 
 该钩子一般用于通知之类的事情。
 
-### 服务端钩子
+
+### 2、服务端钩子
 
 除了客户端钩子，作为系统管理员，你还可以使用若干服务器端的钩子对项目强制执行各种类型的策略。 这些钩子脚本在推送到服务器之前和之后运行。 推送到服务器前运行的钩子可以在任何时候以非零值退出，拒绝推送并给客户端返回错误消息，还可以依你所想设置足够复杂的推送策略。
 
@@ -81,6 +82,44 @@ update 脚本和 pre-receive 脚本十分类似，不同之处在于它会为
 #### post-receive。
 
 post-receive 挂钩在整个过程完结以后运行，可以用来更新其他系统服务或者通知用户。 它接受与 pre-receive 相同的标准输入数据。 它的用途包括给某个邮件列表发信，通知持续集成（continous integration）的服务器， 或者更新问题追踪系统（ticket-tracking system） —— 甚至可以通过分析提交信息来决定某个问题（ticket）是否应该被开启，修改或者关闭。 该脚本无法终止推送进程，不过客户端在它结束运行之前将保持连接状态， 所以如果你想做其他操作需谨慎使用它，因为它将耗费你很长的一段时间。
+
+## git hooks 安装
+
+当你用`git init`初始化一个新版本库时，Git 默认会在这个目录中放置一些示例脚本，进入`.git/hooks`后会看到一些hooks的官方示例，他们都是以`.sample`结尾的文件名。
+
+
+## git hooks存储位置
+
+git hooks被存储在Git目录下的.hooks子目录中，即绝大部分项目中的`.git/hooks`。
+
+```
+../project/.git/hooks
+```
+
+## git hooks示例
+
+`.git/hooks`目录下的示例脚本除了本身可以被调用外，它们还透露了被触发时所传入的参数。 
+
+所有的示例都是shell脚本，其中一些还混杂了Perl代码，不过，任何正确命名的可执行脚本都可以正常使用 —— 你可以用Ruby或 Python，或任何你熟悉的语言编写它们。
+
+git init后生成的示例脚本，如下图
+
+```
+applypatch-msg.sample     pre-merge-commit.sample
+commit-msg.sample         pre-push.sample
+fsmonitor-watchman.sample pre-rebase.sample
+post-commit               pre-receive.sample
+post-update.sample        prepare-commit-msg.sample
+pre-applypatch.sample     push-to-checkout.sample
+pre-commit                update.sample
+pre-commit.sample
+
+```
+
+## 调用 git hooks
+
+注意这些以.sample结尾的示例脚本默认是不会执行的，只有把一个正确命名（不带扩展名.sample）且可执行的文件放入 .git/hooks 目录中，才会激活该钩子脚本，生效且被git调用。
+
 
 
 
@@ -103,3 +142,5 @@ post-receive 挂钩在整个过程完结以后运行，可以用来更新其他
 [Git 教程](https://www.atlassian.com/git/tutorials/merging-vs-rebasing)
 
 [git hooks](https://juejin.cn/post/6974301879731748900)
+
+[iOS Code Review - Objective-C代码静态分析](https://www.jianshu.com/p/d663bec34a21)
