@@ -1,13 +1,16 @@
 ## git hooks
 git hooks是一些自定义的脚本，用于控制git工作的流程，分为客户端钩子和服务端钩子。
 
-### 1、客户端钩子
+### 一、客户端钩子
 客户端钩子分为很多种。 下面把它们分为：提交工作流钩子、电子>邮件工作流钩子和其它钩子。
 主要介绍提交工作流钩子：
 * pre-commit
 * prepare-commit-msg
 * commit-msg
 * post-commit
+
+![hooks_two](https://user-images.githubusercontent.com/17972497/190078085-4d129e68-c18f-487f-a012-5a133a32d001.png)
+
 
 #### pre-commit(常用)
 
@@ -61,7 +64,7 @@ git hooks是一些自定义的脚本，用于控制git工作的流程，分为�
 该钩子一般用于通知之类的事情。
 
 
-### 2、服务端钩子
+### 二、服务端钩子
 
 除了客户端钩子，作为系统管理员，你还可以使用若干服务器端的钩子对项目强制执行各种类型的策略。 这些钩子脚本在推送到服务器之前和之后运行。 推送到服务器前运行的钩子可以在任何时候以非零值退出，拒绝推送并给客户端返回错误消息，还可以依你所想设置足够复杂的推送策略。
 
@@ -83,12 +86,12 @@ update 脚本和 pre-receive 脚本十分类似，不同之处在于它会为
 
 post-receive 挂钩在整个过程完结以后运行，可以用来更新其他系统服务或者通知用户。 它接受与 pre-receive 相同的标准输入数据。 它的用途包括给某个邮件列表发信，通知持续集成（continous integration）的服务器， 或者更新问题追踪系统（ticket-tracking system） —— 甚至可以通过分析提交信息来决定某个问题（ticket）是否应该被开启，修改或者关闭。 该脚本无法终止推送进程，不过客户端在它结束运行之前将保持连接状态， 所以如果你想做其他操作需谨慎使用它，因为它将耗费你很长的一段时间。
 
-## git hooks 安装
+### 三、git hooks 安装
 
 当你用`git init`初始化一个新版本库时，Git 默认会在这个目录中放置一些示例脚本，进入`.git/hooks`后会看到一些hooks的官方示例，他们都是以`.sample`结尾的文件名。
 
 
-## git hooks存储位置
+### 四、git hooks存储位置
 
 git hooks被存储在Git目录下的.hooks子目录中，即绝大部分项目中的`.git/hooks`。
 
@@ -96,11 +99,15 @@ git hooks被存储在Git目录下的.hooks子目录中，即绝大部分项目�
 ../project/.git/hooks
 ```
 
-## git hooks示例
+### 五、git hooks示例
 
 `.git/hooks`目录下的示例脚本除了本身可以被调用外，它们还透露了被触发时所传入的参数。 
 
 所有的示例都是shell脚本，其中一些还混杂了Perl代码，不过，任何正确命名的可执行脚本都可以正常使用 —— 你可以用Ruby或 Python，或任何你熟悉的语言编写它们。
+
+```
+cd .git/hooks/
+```
 
 git init后生成的示例脚本，如下图
 
@@ -116,12 +123,42 @@ pre-commit.sample
 
 ```
 
-## 调用 git hooks
+### 六、调用 git hooks
 
-注意这些以.sample结尾的示例脚本默认是不会执行的，只有把一个正确命名（不带扩展名.sample）且可执行的文件放入 .git/hooks 目录中，才会激活该钩子脚本，生效且被git调用。
+Git 默认会放置一些脚本样本在这个目录中，除了可以作为挂钩使用，这些样本本身是可以独立使用的。所有的样本都是shell脚本，其中一些还包含了Perl的脚本。不过，任何正确命名的可执行脚本都可以正常使用 ，也可以用Ruby或Python，或其他脚本语言。
+
+上图是git 初始化的时候生成的默认钩子，已包含了大部分可以使用的钩子，但是 .sample 拓展名防止它们默认被执行。为了安装一个钩子，你只需要去掉 .sample 拓展名。或者你要写一个新的脚本，你只需添加一个文件名和上述匹配的新文件，去掉.sample拓展名。把一个正确命名且可执行的文件放入 Git 目录下的 hooks子目录中，可以激活该挂钩脚本，之后他一直会被 Git 调用。
+
+##### 一个简单的 Hooks 例子
+
+使用shell 这里尝试写一个简单的钩子，安装一个 prepare-commit-msg 钩子。去掉脚本的 .sample 拓展名，在文件中加上下面这两行：
+
+```
+#!/bin/sh
+
+echo "# Please include a useful commit message!" > $1
+```
+
+钩子需要能被执行，所以如果你创建了一个新的脚本文件，你需要修改它的文件权限。比如说，为了确保prepare-commit-msg可执行，运行下面这个命令：
+
+```
+钩子需要能被执行，所以如果你创建了一个新的脚本文件，你需要修改它的文件权限。比如说，为了确保prepare-commit-msg可执行，运行下面这个命令：
+```
+
+接下来你每次运行git commit时，你会看到默认的提交信息都被替换了。
+
+内置的样例脚本是非常有用的参考资料，因为每个钩子传入的参数都有非常详细的说明（不同钩子不一样）。
+
+### 七、钩子的作用域
+
+对于任何Git仓库来说钩子都是本地的，而且它不会随着git clone一起复制到新的仓库。而且，因为钩子是本地的，任何能接触得到仓库的人都可以修改。在开发团队中维护钩子是比较复杂的，因为.git/hooks目录不随你的项目一起拷贝，也不受版本控制影响。一个简单的解决办法是把你的钩子存在项目的实际目录中（在.git外）。这样你就可以像其他文件一样进行版本控制。
+
+作为备选方案，Git同样提供了一个模板目录机制来更简单地自动安装钩子。每次你使用 git init 或 git clone 时，模板目录文件夹下的所有文件和目录都会被复制到.git文件夹。
 
 
 
+
+参考：
 
 [git 原理分析与使用进阶](https://www.taijicoder.com/2020/06/01/git-fundamentals-and-pro-usages/?from=groupmessage&isappinstalled=0)
 
@@ -140,7 +177,5 @@ pre-commit.sample
 [iOSCodeChecker](https://github.com/xilankong/IosCodeChecker)
 
 [Git 教程](https://www.atlassian.com/git/tutorials/merging-vs-rebasing)
-
-[git hooks](https://juejin.cn/post/6974301879731748900)
 
 [iOS Code Review - Objective-C代码静态分析](https://www.jianshu.com/p/d663bec34a21)
